@@ -1,0 +1,280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Blood Tax Build Companion mission content v1",
+  "description": "Shape and field limits. See CODEX_HANDOFF.md for uniqueness, evidence and Atlas integrity checks.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "atlasVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "atlasBaseUrl": {
+      "const": "https://bloodtax.info/"
+    },
+    "sources": {
+      "type": "object",
+      "minProperties": 1,
+      "patternProperties": {
+        "^[EX][0-9]{2}$": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 155
+            },
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            }
+          },
+          "required": [
+            "title",
+            "url"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "missions": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "$ref": "#/$defs/mission"
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "atlasVersion",
+    "atlasBaseUrl",
+    "sources",
+    "missions"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "mission": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^M0[1-5]$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 55
+        },
+        "hobbyActivity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 70
+        },
+        "jha": {
+          "type": "object",
+          "properties": {
+            "activityId": {
+              "type": "string",
+              "pattern": "^A[0-9]{2}$"
+            },
+            "taskIds": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^A[0-9]{2}-S[0-9]{2}$"
+              }
+            },
+            "hazardIds": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^H[0-9]{2}$"
+              }
+            },
+            "controlIds": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^C[0-9]{2}$"
+              }
+            }
+          },
+          "required": [
+            "activityId",
+            "taskIds",
+            "hazardIds",
+            "controlIds"
+          ],
+          "additionalProperties": false
+        },
+        "atlasLinks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[AHT][0-9]{2}$"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 105
+              },
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "url"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "sourceIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[EX][0-9]{2}$"
+          }
+        },
+        "claimIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^CL[0-9]{2}$"
+          }
+        },
+        "evidenceStatus": {
+          "enum": [
+            "established",
+            "context",
+            "inference",
+            "gap"
+          ]
+        },
+        "objective": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 210
+        },
+        "intro": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "preparePrompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 170
+        },
+        "transitionPrompt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 155
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reflectPrompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 145
+        },
+        "responses": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 44
+              },
+              "debrief": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 230
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "debrief"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "takeaway": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 215
+        },
+        "accessibilityNote": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 215
+        },
+        "safetyNote": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 190
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "hobbyActivity",
+        "jha",
+        "atlasLinks",
+        "sourceIds",
+        "claimIds",
+        "evidenceStatus",
+        "objective",
+        "intro",
+        "preparePrompt",
+        "transitionPrompt",
+        "reflectPrompt",
+        "responses",
+        "takeaway",
+        "accessibilityNote",
+        "safetyNote"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

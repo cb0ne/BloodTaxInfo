@@ -1,0 +1,420 @@
+{
+  "schemaVersion": "1.0.0",
+  "atlasVersion": "1.4.2",
+  "atlasBaseUrl": "https://bloodtax.info/",
+  "sources": {
+    "E02": {
+      "title": "Hand tools: pliers and wire cutters",
+      "url": "https://bloodtax.info/#E02"
+    },
+    "E03": {
+      "title": "Working safely with sharp blades or edges",
+      "url": "https://bloodtax.info/#E03"
+    },
+    "E04": {
+      "title": "Good working positions",
+      "url": "https://bloodtax.info/#E04"
+    },
+    "E05": {
+      "title": "Workstation environment",
+      "url": "https://bloodtax.info/#E05"
+    },
+    "E07": {
+      "title": "Tamiya cements SDS index",
+      "url": "https://bloodtax.info/#E07"
+    },
+    "E08": {
+      "title": "Loctite Super Glue Gel SDS, IDH 1399965",
+      "url": "https://bloodtax.info/#E08"
+    },
+    "E11": {
+      "title": "Safety with Formlabs SLA products",
+      "url": "https://bloodtax.info/#E11"
+    },
+    "E14": {
+      "title": "GH-SPN-120 Ultimate Nipper 5.0",
+      "url": "https://bloodtax.info/#E14"
+    },
+    "E15": {
+      "title": "Extra-Thin Cement, item 87038",
+      "url": "https://bloodtax.info/#E15"
+    },
+    "E20": {
+      "title": "Hazard Communication Safety Data Sheets",
+      "url": "https://bloodtax.info/#E20"
+    },
+    "E21": {
+      "title": "Art and Craft Safety Guide",
+      "url": "https://bloodtax.info/#E21"
+    },
+    "E22": {
+      "title": "Safety Advice for Modellers (v1.0)",
+      "url": "https://bloodtax.info/#E22"
+    },
+    "X01": {
+      "title": "NIOSH · Hierarchy of Controls",
+      "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/index.html"
+    },
+    "X02": {
+      "title": "CCOHS · Working in a Sitting Position",
+      "url": "https://www.ccohs.ca/oshanswers/ergonomics/sitting/sitting_overview.html"
+    },
+    "X03": {
+      "title": "OSHA · Job Hazard Analysis Resource Guide",
+      "url": "https://www.osha.gov/sites/default/files/resource_jha_guide.pdf"
+    }
+  },
+  "missions": [
+    {
+      "id": "M01",
+      "title": "The Veteran’s Blind Spot",
+      "hobbyActivity": "Sprue clipping",
+      "jha": {
+        "activityId": "A01",
+        "taskIds": [
+          "A01-S01",
+          "A01-S02"
+        ],
+        "hazardIds": [
+          "H01",
+          "H02"
+        ],
+        "controlIds": [
+          "C01",
+          "C02",
+          "C03"
+        ]
+      },
+      "atlasLinks": [
+        {
+          "id": "A01",
+          "label": "Sprue clipping in the Hazard Atlas",
+          "url": "https://bloodtax.info/#A01"
+        }
+      ],
+      "sourceIds": [
+        "X03",
+        "X01",
+        "E02",
+        "E14"
+      ],
+      "claimIds": [
+        "CL01",
+        "CL02",
+        "CL03"
+      ],
+      "evidenceStatus": "inference",
+      "objective": "Name one familiar step and identify one condition that could change the way you set up.",
+      "intro": "The Bench Standards Office has reopened the file on “I always do it this way.”",
+      "preparePrompt": "Think of your usual first clip. What bench or kit change would make you set up differently?",
+      "transitionPrompt": null,
+      "reflectPrompt": "What did you notice about the way you usually set up for that step?",
+      "responses": [
+        {
+          "id": "change",
+          "label": "Something changed",
+          "debrief": "Name what changed. A different part, cutter or place to work can call for a fresh check."
+        },
+        {
+          "id": "same",
+          "label": "It felt familiar",
+          "debrief": "Pick one setup detail you can name before starting next time."
+        },
+        {
+          "id": "unsure",
+          "label": "I’m unsure",
+          "debrief": "Next time, start by checking whether the cutter is intended for that sprue."
+        }
+      ],
+      "takeaway": "A task check asks how harm could happen under today’s conditions. Check the part, tool and workspace even for a familiar step.",
+      "accessibilityNote": "Experienced and first-time builders can both answer. No memory test, movement or visual proof.",
+      "safetyNote": "Think through the step with tools set down. Never repeat a cut for the prompt."
+    },
+    {
+      "id": "M02",
+      "title": "The Last Sprue",
+      "hobbyActivity": "Sprue clipping",
+      "jha": {
+        "activityId": "A01",
+        "taskIds": [
+          "A01-S01",
+          "A01-S02",
+          "A01-S03"
+        ],
+        "hazardIds": [
+          "H01",
+          "H02"
+        ],
+        "controlIds": [
+          "C01",
+          "C02",
+          "C03",
+          "C05"
+        ]
+      },
+      "atlasLinks": [
+        {
+          "id": "A01",
+          "label": "Sprue clipping in the Hazard Atlas",
+          "url": "https://bloodtax.info/#A01"
+        },
+        {
+          "id": "H02",
+          "label": "Flying fragments in the Hazard Atlas",
+          "url": "https://bloodtax.info/#H02"
+        }
+      ],
+      "sourceIds": [
+        "E02",
+        "E03",
+        "E14"
+      ],
+      "claimIds": [
+        "CL03",
+        "CL04",
+        "CL05"
+      ],
+      "evidenceStatus": "inference",
+      "objective": "Identify a way to stabilize the work or keep the holding hand clear, and recognize potential fragment exposure.",
+      "intro": "The Offcuts Desk would like all loose pieces to remain on the premises.",
+      "preparePrompt": "With tools down, picture the cut. How will the part be supported while your holding hand stays clear of the jaws?",
+      "transitionPrompt": null,
+      "reflectPrompt": "Which part of your clipping setup would you keep or change next time?",
+      "responses": [
+        {
+          "id": "support",
+          "label": "Part support",
+          "debrief": "Use stable support when practical. Check hand clearance before closing the jaws."
+        },
+        {
+          "id": "eye",
+          "label": "Eye protection",
+          "debrief": "Use eye protection suited to flying pieces and keep nearby people clear where pieces could fly."
+        },
+        {
+          "id": "tool",
+          "label": "Cutter choice",
+          "debrief": "Check your cutter’s instructions for jaw placement, sprue material and thickness."
+        }
+      ],
+      "takeaway": "A sprue offcut could fly. Check the cutter’s limits and use eye protection suited to impact where pieces could fly.",
+      "accessibilityNote": "Use a verbal description of jaws and support. No diagram, trajectory estimate or physical demonstration is needed.",
+      "safetyNote": "Follow the cutter instructions. Use impact eye protection where pieces could fly. Never test where an offcut goes."
+    },
+    {
+      "id": "M03",
+      "title": "The Sharp End",
+      "hobbyActivity": "Mold-line removal",
+      "jha": {
+        "activityId": "A02",
+        "taskIds": [
+          "A02-S01",
+          "A02-S02",
+          "A02-S03"
+        ],
+        "hazardIds": [
+          "H01",
+          "H07"
+        ],
+        "controlIds": [
+          "C02",
+          "C04",
+          "C05",
+          "C09",
+          "C12"
+        ]
+      },
+      "atlasLinks": [
+        {
+          "id": "A02",
+          "label": "Mold-line removal in the Hazard Atlas",
+          "url": "https://bloodtax.info/#A02"
+        },
+        {
+          "id": "H01",
+          "label": "Sharp-edge and pinch contact in the Hazard Atlas",
+          "url": "https://bloodtax.info/#H01"
+        }
+      ],
+      "sourceIds": [
+        "E03",
+        "E11",
+        "E22"
+      ],
+      "claimIds": [
+        "CL06",
+        "CL07"
+      ],
+      "evidenceStatus": "context",
+      "objective": "Identify a potential blade slip path and compare a suitable support or alternative tool for the chosen part.",
+      "intro": "The Trim Office has declined to classify thumbs as bench fixtures.",
+      "preparePrompt": "Before trimming, picture where the blade could go if it slipped. Where would your supporting hand be?",
+      "transitionPrompt": "At a natural pause, set the tool down before considering a different setup for the next part.",
+      "reflectPrompt": "What would help you keep hands and body clear of the slip path?",
+      "responses": [
+        {
+          "id": "support",
+          "label": "Change the support",
+          "debrief": "Try a suitable holder or stable support if it fits the part. Plan the cut with hands and body clear."
+        },
+        {
+          "id": "tool",
+          "label": "Consider another tool",
+          "debrief": "A suitable scraper or hand file may work for this part. Check what edges or dust that method introduces."
+        },
+        {
+          "id": "pause",
+          "label": "Pause the step",
+          "debrief": "Set the tool down if you cannot find a setup that gives you clearance."
+        }
+      ],
+      "takeaway": "Plan for a slip before using a blade. Choose support and a cleanup tool suited to the part and its material.",
+      "accessibilityNote": "The prompt applies to either hand and allows adapted fixtures or skipping the task. The transition is read on demand.",
+      "safetyNote": "Keep hands and body clear of the blade’s path. Keep powered tools and resin work outside this mission."
+    },
+    {
+      "id": "M04",
+      "title": "The Ergonomic Heresy",
+      "hobbyActivity": "Assembly and brush painting posture",
+      "jha": {
+        "activityId": "A03",
+        "taskIds": [
+          "A03-S01",
+          "A03-S02",
+          "A03-S03"
+        ],
+        "hazardIds": [
+          "H03"
+        ],
+        "controlIds": [
+          "C06",
+          "C07"
+        ]
+      },
+      "atlasLinks": [
+        {
+          "id": "A03",
+          "label": "Assembly and painting posture in the Hazard Atlas",
+          "url": "https://bloodtax.info/#A03"
+        },
+        {
+          "id": "H03",
+          "label": "Static posture and precision repetition in the Hazard Atlas",
+          "url": "https://bloodtax.info/#H03"
+        }
+      ],
+      "sourceIds": [
+        "E04",
+        "E05",
+        "X02"
+      ],
+      "claimIds": [
+        "CL08",
+        "CL09"
+      ],
+      "evidenceStatus": "context",
+      "objective": "Identify a workspace condition contributing to sustained close work and choose a feasible way to vary it.",
+      "intro": "The Bench Efficiency Office has approved moving the lamp before moving your entire spine.",
+      "preparePrompt": "Think of your longest stretch of close work today. What would make the part easier to see or support?",
+      "transitionPrompt": null,
+      "reflectPrompt": "When could you change position, switch tasks or pause during another session?",
+      "responses": [
+        {
+          "id": "setup",
+          "label": "Adjust the setup",
+          "debrief": "Try moving the light or supporting the work so you can see it more comfortably."
+        },
+        {
+          "id": "pause",
+          "label": "Use a task change",
+          "debrief": "A natural stopping point can give you a chance to change position, switch tasks or take a break."
+        },
+        {
+          "id": "unsure",
+          "label": "Still figuring it out",
+          "debrief": "Start with an adjustment you can make comfortably at your bench."
+        }
+      ],
+      "takeaway": "Sustained positions and repeated fine work can contribute to fatigue or discomfort. Vary the setup, position or task as it suits you.",
+      "accessibilityNote": "Changing position can mean changing grip, support or reach. No standing, stretching, fixed posture or symptom disclosure is required.",
+      "safetyNote": "No timers or endurance goals. Take a pause whenever you want one."
+    },
+    {
+      "id": "M05",
+      "title": "The Alchemist’s Apprentice",
+      "hobbyActivity": "Joining plastic parts with adhesive",
+      "jha": {
+        "activityId": "A04",
+        "taskIds": [
+          "A04-S01",
+          "A04-S02",
+          "A04-S03"
+        ],
+        "hazardIds": [
+          "H04",
+          "H05"
+        ],
+        "controlIds": [
+          "C08",
+          "C09",
+          "C10"
+        ]
+      },
+      "atlasLinks": [
+        {
+          "id": "A04",
+          "label": "Adhesives and plastic cement in the Hazard Atlas",
+          "url": "https://bloodtax.info/#A04"
+        },
+        {
+          "id": "T07",
+          "label": "Solvent-based model cements in the Hazard Atlas",
+          "url": "https://bloodtax.info/#T07"
+        },
+        {
+          "id": "T08",
+          "label": "Cyanoacrylate and two-part adhesives in the Hazard Atlas",
+          "url": "https://bloodtax.info/#T08"
+        }
+      ],
+      "sourceIds": [
+        "E07",
+        "E08",
+        "E15",
+        "E20",
+        "E21"
+      ],
+      "claimIds": [
+        "CL10",
+        "CL11",
+        "CL12"
+      ],
+      "evidenceStatus": "context",
+      "objective": "Identify the exact adhesive and locate the handling or exposure-control instructions that apply to it.",
+      "intro": "The Joining Office has filed your bottle under “read the label before the ritual.”",
+      "preparePrompt": "Before opening the adhesive, find its exact name and one label instruction that affects your setup.",
+      "transitionPrompt": null,
+      "reflectPrompt": "What instruction would you check before using this adhesive again?",
+      "responses": [
+        {
+          "id": "setup",
+          "label": "Handling or ventilation",
+          "debrief": "Check the matching label and safety data sheet for handling and ventilation before you open it."
+        },
+        {
+          "id": "protection",
+          "label": "Eye or skin protection",
+          "debrief": "Use the instructions for this formulation to choose protection."
+        },
+        {
+          "id": "unsure",
+          "label": "Product unclear",
+          "debrief": "Keep it closed. Find the exact product and current sheet for your region before using it."
+        }
+      ],
+      "takeaway": "Some plastic cements use solvents. Some instant glues can bond skin quickly. Check the label and matching safety data sheet for your product.",
+      "accessibilityNote": "Spell out safety data sheet in user-facing copy. Allow time to enlarge label text or look up the product while it stays closed.",
+      "safetyNote": "If you cannot identify the adhesive or meet its directions, defer that step. Never ask users to smell or handle a sample to identify it."
+    }
+  ]
+}
