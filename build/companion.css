@@ -129,3 +129,37 @@ details { margin-top: 1rem; border-top: 1px solid var(--line); }
 summary { min-height: 44px; padding-block: .65rem; cursor: pointer; font-weight: 700; }
 summary::marker { color: var(--red); }
 .foot { border-top: 1px solid var(--line); color: var(--muted); padding-block: .65rem; }
+
+.pixel-art { display: block; max-width: 100%; height: auto; image-rendering: pixelated; }
+.chooser-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem 1.25rem;
+  margin-bottom: 1rem;
+}
+.chooser-intro p { flex: 1 1 18rem; margin: 0; }
+.chooser-intro .pixel-art { width: 9rem; border: 1px solid var(--line); }
+.observation { margin-block: 1rem; }
+.observation .response-label { margin-bottom: .3rem; font-weight: 700; }
+.takeaway { margin-block: 1.1rem; }
+.debrief-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .75rem;
+}
+.debrief-card { border: 1px solid var(--line); background: var(--paper); padding: .8rem; }
+.debrief-card ul { margin: 0; padding-inline-start: 1.2em; }
+.debrief-card li + li { margin-top: .3rem; }
+.bench-receipt {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .25rem .65rem .25rem .35rem;
+  background: var(--paper);
+  border: 1px dashed var(--control);
+  color: var(--muted);
+  font: .9rem / 1.4 var(--mono);
+}
+.bench-receipt p { margin: 0; }

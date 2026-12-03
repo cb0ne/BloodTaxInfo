@@ -1,7 +1,33 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "atlasVersion": "1.4.2",
   "atlasBaseUrl": "https://bloodtax.info/",
+  "activityLabels": {
+    "A01": "Sprue clipping",
+    "A02": "Mold-line removal",
+    "A03": "Assembly or brush painting",
+    "A04": "Gluing parts"
+  },
+  "hazardLabels": {
+    "H01": "Sharp-edge and pinch contact",
+    "H02": "Flying fragments",
+    "H07": "Finishing dust",
+    "H03": "Static posture and precision repetition",
+    "H04": "Adhesive contact",
+    "H05": "Vapour and ignition"
+  },
+  "controlLabels": {
+    "C01": "Check the cutter against the sprue",
+    "C02": "Stabilize the part and clear the slip path",
+    "C03": "Protect eyes from flying fragments",
+    "C05": "Cover and contain sharp tools",
+    "C04": "Use a non-knife cleanup method when feasible",
+    "C06": "Adjust the bench and lighting",
+    "C07": "Vary position and task",
+    "C08": "Match the product label and SDS",
+    "C09": "Reduce airborne exposure at the source",
+    "C10": "Select eye and skin protection for the formulation"
+  },
   "sources": {
     "E02": {
       "title": "Hand tools: pliers and wire cutters",
@@ -128,7 +154,12 @@
       ],
       "takeaway": "A task check asks how harm could happen under today’s conditions. Check the part, tool and workspace even for a familiar step.",
       "accessibilityNote": "Experienced and first-time builders can both answer. No memory test, movement or visual proof.",
-      "safetyNote": "Think through the step with tools set down. Never repeat a cut for the prompt."
+      "safetyNote": "Think through the step with tools set down. Never repeat a cut for the prompt.",
+      "debriefControlIds": [
+        "C01",
+        "C02",
+        "C03"
+      ]
     },
     {
       "id": "M02",
@@ -199,7 +230,13 @@
       ],
       "takeaway": "A sprue offcut could fly. Check the cutter’s limits and use eye protection suited to impact where pieces could fly.",
       "accessibilityNote": "Use a verbal description of jaws and support. No diagram, trajectory estimate or physical demonstration is needed.",
-      "safetyNote": "Follow the cutter instructions. Use impact eye protection where pieces could fly. Never test where an offcut goes."
+      "safetyNote": "Follow the cutter instructions. Use impact eye protection where pieces could fly. Never test where an offcut goes.",
+      "debriefControlIds": [
+        "C01",
+        "C02",
+        "C03",
+        "C05"
+      ]
     },
     {
       "id": "M03",
@@ -270,7 +307,12 @@
       ],
       "takeaway": "Plan for a slip before using a blade. Choose support and a cleanup tool suited to the part and its material.",
       "accessibilityNote": "The prompt applies to either hand and allows adapted fixtures or skipping the task. The transition is read on demand.",
-      "safetyNote": "Keep hands and body clear of the blade’s path. Keep powered tools and resin work outside this mission."
+      "safetyNote": "Keep hands and body clear of the blade’s path. Keep powered tools and resin work outside this mission.",
+      "debriefControlIds": [
+        "C02",
+        "C04",
+        "C05"
+      ]
     },
     {
       "id": "M04",
@@ -337,7 +379,11 @@
       ],
       "takeaway": "Sustained positions and repeated fine work can contribute to fatigue or discomfort. Vary the setup, position or task as it suits you.",
       "accessibilityNote": "Changing position can mean changing grip, support or reach. No standing, stretching, fixed posture or symptom disclosure is required.",
-      "safetyNote": "No timers or endurance goals. Take a pause whenever you want one."
+      "safetyNote": "No timers or endurance goals. Take a pause whenever you want one.",
+      "debriefControlIds": [
+        "C06",
+        "C07"
+      ]
     },
     {
       "id": "M05",
@@ -414,7 +460,12 @@
       ],
       "takeaway": "Some plastic cements use solvents. Some instant glues can bond skin quickly. Check the label and matching safety data sheet for your product.",
       "accessibilityNote": "Spell out safety data sheet in user-facing copy. Allow time to enlarge label text or look up the product while it stays closed.",
-      "safetyNote": "If you cannot identify the adhesive or meet its directions, defer that step. Never ask users to smell or handle a sample to identify it."
+      "safetyNote": "If you cannot identify the adhesive or meet its directions, defer that step. Never ask users to smell or handle a sample to identify it.",
+      "debriefControlIds": [
+        "C08",
+        "C09",
+        "C10"
+      ]
     }
   ]
 }

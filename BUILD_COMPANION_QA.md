@@ -2,11 +2,15 @@
 
 The Companion lives at `/build/` and uses the Hobby Hazard Atlas v1.4.2 that already ships at the site root. The Atlas navigation links to the Companion. The Companion links to the Atlas through its existing activity, hazard, tool, and evidence anchors.
 
-The five missions and their schema are copied from the approved educational package. The chooser groups missions by their mapped Atlas activity. Prompts, safety notes, debriefs, and takeaways use the approved wording and appear as plain text. The evidence ledger and research readiness document stay in the handoff package.
+The five existing missions keep the approved wording, sources, and Atlas mappings. The debrief separates the selected observation, shared takeaway, mapped hazards, and applicable Atlas controls. Control labels come from the Atlas. The mission data selects the labels relevant to the educational scope, so the manual plastic cleanup mission leaves the shared residue and airborne exposure controls to the Atlas.
+
+## Update the mission catalog
+
+Add missions to `build/missions.json` using a distinct, stable mission ID. Use an existing activity label or add one for the matching Atlas activity ID. The chooser shows only activities with missions and preserves the order in which activities and missions first appear in the catalog. Add any newly referenced sources, exact Atlas hazard and control labels, and approved claim IDs to the respective data files. Choose debrief controls from the mission's existing Atlas mapping. Run the schema and integration checks after each catalog change. The evidence ledger and research readiness document stay in the handoff package.
 
 ## Local progress
 
-The tab saves the active mission and stage in `sessionStorage`. Reload resumes progress in that tab. Reloading the prompt review restores the Build screen. Reflection selections stay in memory, so a restored Takeaway shows the shared copy and links. Finish and Choose another mission clear saved progress. If storage is unavailable, the workflow still works in the open document.
+The tab saves the active mission, stage, and optional response ID in `sessionStorage`. Reload restores a selected debrief when its response still exists. Takeaway displays its shared content when reflection was skipped, an earlier saved session lacks a response ID, or the response has since been removed. Reloading the prompt review restores Build. Finish and Choose another mission clear the saved record. The flow still works in the open document when storage is unavailable.
 
 ## Reproduce the checks
 
@@ -32,11 +36,11 @@ Run the validator with `--ledger /path/to/EVIDENCE_LEDGER.md` to compare claim I
 
 ## Verification
 
-- The shipped JSON and schema match the approved files byte for byte. JSON Schema 2020-12 validation passed. The integrity check resolved all five ordered missions, 15 sources, claim IDs, and mapped steps, hazards and controls against the approved ledger and Atlas v1.4.2.
-- Chromium exercised all five Prepare → Build → Reflect flows, 15 debriefs, five skip paths, five source disclosures, direct Finish, switching missions, and repeated sessions. Only M03 has transition copy, and it appears in the on-demand Build review.
-- Reload, new tabs, Finish, stale IDs, unavailable storage, missing JavaScript, missing mission data, and invalid mission data were exercised. In-progress Build remained on screen during a 15-second idle background check. Request checks found only same-origin static GETs during the full mission flow. The storage check found only the active mission and stage, with zero local-storage entries or cookies.
+- All approved fields in the five original mission records remain identical to the educational package. JSON Schema 2020-12 and integration validation passed for the five missions, 15 sources, claim IDs, and Atlas v1.4.2 mappings. The added catalog test validated and rendered a sixth mission in a new activity, then confirmed both validators reject duplicate mission IDs.
+- All eight Chromium tests passed. The suite exercised all five Prepare → Build → Reflect flows, 15 debriefs, five skip paths, five source disclosures, direct Finish, switching missions, and repeated sessions. Only M03 has transition copy, and it appears in the on-demand Build review.
+- Reload restored the selected debrief and the changed response. Tests also covered skipping after a selection, legacy and stale responses, corrupt state, new tabs, Finish, unavailable storage, and missing or invalid assets. In-progress Build remained on screen during a 15-second idle background check. Request checks found only same-origin static GETs during the full mission flow. The storage check found only the active mission, stage, and optional response ID, with zero local-storage entries or cookies.
 - Keyboard checks confirmed focus transfer and visible focus. Accessibility tree checks confirmed the order of prompt, safety note, and Start build. The suite exercised touch at 320 CSS pixels, the reflow width equivalent to 400% zoom from 1280 pixels, and repeated layout checks at 200% text size. The tested screens had no axe WCAG A or AA violations.
-- Chromium resolved the Atlas activity anchors and all linked Atlas hazard, tool, and evidence routes. Methods, About, worksheet, print, and browse routes also worked locally. Direct external reference hrefs matched the approved ledger. Live custom-domain access was blocked by cloud egress, so route checks used the site served locally. The checks covered Chromium and its accessibility tree. They did not include a separate screen-reader application or a physical device.
+- Chromium resolved the Atlas activity anchors and all linked Atlas hazard, tool, and evidence routes. Methods, About, worksheet, print, and browse routes also worked locally. Direct external reference hrefs matched the approved ledger. GitHub Pages reports the current production revision as built. Cloud egress blocked HTTPS requests to the public domain, so Companion and Atlas route checks ran locally against the branch. The checks covered Chromium and its accessibility tree. They did not include a separate screen-reader application or a physical device.
 
 ## Deployment after approval
 
