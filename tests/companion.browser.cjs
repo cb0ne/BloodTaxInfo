@@ -10,7 +10,7 @@ const axe = require("axe-core");
 const root = new URL(process.env.ATLAS_URL || "http://127.0.0.1:3000/");
 const app = new URL("build/", root).href;
 const catalog = require("../build/missions.json");
-const { missions, sources, activityLabels, hazardLabels, controlLabels } = catalog;
+const { missions, sources, activityLabels, activityContexts, hazardLabels, controlLabels } = catalog;
 const atlasHtml = readFileSync(join(__dirname, "../index.html"), "utf8");
 const atlas = JSON.parse(atlasHtml.match(/<script type="application\/json" id="core">([\s\S]*?)<\/script>/)[1]);
 const key = "bloodtax.build-companion.v1";
@@ -79,6 +79,12 @@ test("five missions: setup, prompt review, every response, skip and sources", as
 
     for (const mission of missions) {
       await start(page, mission);
+      const contextText = activityContexts[mission.jha.activityId];
+      await page.getByRole("heading", { name: "What you are doing" }).waitFor();
+      await page.getByText(contextText, { exact: true }).waitFor();
+      const prepareContent = await page.locator("main").innerText();
+      assert.ok(prepareContent.indexOf(contextText) < prepareContent.indexOf(mission.intro));
+      assert.ok(prepareContent.indexOf(contextText) < prepareContent.indexOf(mission.preparePrompt));
       await page.getByText(mission.intro, { exact: true }).waitFor();
       await page.getByText(mission.preparePrompt, { exact: true }).waitFor();
       await page.getByText(mission.safetyNote, { exact: true }).waitFor();
@@ -320,6 +326,7 @@ test("an additional mission and activity render and validate from data alone", a
   const expanded = {
     ...catalog,
     activityLabels: { ...activityLabels, [activity.id]: activity.name },
+    activityContexts: { ...activityContexts, [activity.id]: "This activity involves preparing a model using tools and materials suited to the task. Consider the working conditions and controls relevant to the work." },
     hazardLabels: { ...hazardLabels, [hazardId]: atlas.hazards.find(item => item.id === hazardId).name },
     controlLabels: { ...controlLabels, [controlId]: atlas.controls.find(item => item.id === controlId).name },
     missions: [extra, ...missions],
