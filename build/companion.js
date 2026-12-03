@@ -1,11 +1,6 @@
 const main = document.querySelector("#main");
 const storageKey = "bloodtax.build-companion.v1";
-const activities = new Map([
-  ["A01", "Sprue clipping"],
-  ["A02", "Mold-line removal"],
-  ["A03", "Assembly or brush painting"],
-  ["A04", "Gluing parts"],
-]);
+const savedViews = new Set(["prepare", "build", "reflect", "takeaway"]);
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -51,55 +46,102 @@ function hasText(record, fields) {
   return record && fields.every(field => typeof record[field] === "string" && record[field].trim());
 }
 
+function hasLabels(ids, labels, pattern) {
+  return Array.isArray(ids) && ids.length > 0 &&
+    ids.every(id => typeof id === "string" && pattern.test(id) &&
+      Object.hasOwn(labels, id) && typeof labels[id] === "string" && labels[id].trim());
+}
+
 function canRender(content) {
-  if (content?.schemaVersion !== "1.0.0" || !Array.isArray(content.missions) ||
-      content.missions.length !== 5 || !content.sources) return false;
-  return content.missions.every((mission, index) =>
-    mission?.id === "M0" + (index + 1) && activities.has(mission.jha?.activityId) &&
+  if (content?.schemaVersion !== "1.1.0" || !Array.isArray(content.missions) ||
+      !content.missions.length || !content.sources || !content.activityLabels ||
+      !content.hazardLabels || !content.controlLabels) return false;
+  const { missions, activityLabels, hazardLabels, controlLabels, sources } = content;
+  const validMissions = missions.every(mission =>
+    typeof mission?.id === "string" && /^M[0-9]{2,}$/.test(mission.id) &&
+    hasLabels([mission.jha?.activityId], activityLabels, /^A[0-9]{2}$/) &&
+    hasLabels(mission.jha.hazardIds, hazardLabels, /^H[0-9]{2}$/) &&
+    hasLabels(mission.debriefControlIds, controlLabels, /^C[0-9]{2}$/) &&
+    Array.isArray(mission.jha.controlIds) &&
+    mission.debriefControlIds.every(id => mission.jha.controlIds.includes(id)) &&
     hasText(mission, ["title", "intro", "preparePrompt", "safetyNote", "reflectPrompt", "takeaway"]) &&
     (mission.transitionPrompt === null || hasText(mission, ["transitionPrompt"])) &&
-    Array.isArray(mission.responses) && mission.responses.length === 3 &&
-    mission.responses.every(response => hasText(response, ["id", "label", "debrief"])) &&
+    Array.isArray(mission.responses) && mission.responses.length >= 2 && mission.responses.length <= 3 &&
+    mission.responses.every(response => hasText(response, ["id", "label", "debrief"]) &&
+      /^[a-z][a-z0-9-]*$/.test(response.id)) &&
     new Set(mission.responses.map(response => response.id)).size === mission.responses.length &&
     Array.isArray(mission.atlasLinks) && mission.atlasLinks.length > 0 &&
     mission.atlasLinks.every(link => hasText(link, ["id", "label"]) &&
-      /^[AHT]\d{2}$/.test(link.id) && link.url === "https://bloodtax.info/#" + link.id) &&
+      /^[AHT][0-9]{2}$/.test(link.id) && link.url === "https://bloodtax.info/#" + link.id) &&
     Array.isArray(mission.sourceIds) && mission.sourceIds.length > 0 &&
     mission.sourceIds.every(id => {
-      if (typeof id !== "string" || !/^[EX]\d{2}$/.test(id)) return false;
-      const source = content.sources[id];
+      if (typeof id !== "string" || !/^[EX][0-9]{2}$/.test(id)) return false;
+      const source = sources[id];
       return hasText(source, ["title"]) && isHttpsUrl(source.url);
     })
   );
+  return validMissions && new Set(missions.map(mission => mission.id)).size === missions.length;
 }
 
-function companion({ missions, sources }) {
-  const byId = new Map(missions.map(mission => [mission.id, mission]));
-  const savedViews = ["prepare", "build", "reflect", "takeaway"];
-  let state = { view: "choose", missionId: null, responseId: null };
-
+function restore(byId) {
   try {
     const saved = JSON.parse(sessionStorage.getItem(storageKey));
-    if (saved && savedViews.includes(saved.view) && byId.has(saved.missionId)) {
-      state = { view: saved.view, missionId: saved.missionId, responseId: null };
-    } else {
+    const mission = byId.get(saved?.missionId);
+    if (mission && savedViews.has(saved.view)) {
+      const response = saved.view === "takeaway"
+        ? mission.responses.find(item => item.id === saved.responseId)
+        : null;
+      return { view: saved.view, missionId: mission.id, responseId: response?.id ?? null };
+    }
+  } catch {
+    // An unreadable record has the same starting screen as an empty tab.
+  }
+  save({ view: "choose" });
+  return { view: "choose", missionId: null, responseId: null };
+}
+
+function save({ view, missionId, responseId }) {
+  try {
+    if (savedViews.has(view)) {
+      sessionStorage.setItem(storageKey, JSON.stringify({ view, missionId, responseId }));
+    } else if (view !== "review") {
       sessionStorage.removeItem(storageKey);
     }
   } catch {
-    // The current document can run with storage unavailable.
+    // The current document works when storage is unavailable.
   }
+}
+
+function pixelArt(name, width, height) {
+  const image = element("img", undefined, "pixel-art");
+  image.src = "./" + name + ".png";
+  image.alt = "";
+  image.width = width;
+  image.height = height;
+  return image;
+}
+
+function debriefList(heading, ids, labels) {
+  const section = element("section", undefined, "debrief-card");
+  const list = element("ul");
+  for (const id of ids) list.append(element("li", labels[id]));
+  section.append(element("h2", heading), list);
+  return section;
+}
+
+function companion({ missions, sources, activityLabels, hazardLabels, controlLabels }) {
+  const byId = new Map(missions.map(mission => [mission.id, mission]));
+  const groups = new Map();
+  for (const mission of missions) {
+    const id = mission.jha.activityId;
+    if (!groups.has(id)) groups.set(id, []);
+    groups.get(id).push(mission);
+  }
+  let state = restore(byId);
 
   function go(view, missionId = state.missionId, responseId = null) {
     state = { view, missionId, responseId };
-    try {
-      if (view === "choose" || view === "finish") {
-        sessionStorage.removeItem(storageKey);
-      } else if (view !== "review") {
-        sessionStorage.setItem(storageKey, JSON.stringify({ view, missionId }));
-      }
-    } catch {
-      // Navigation does not depend on the browser accepting storage writes.
-    }
+    save(state);
     render(true);
   }
 
@@ -108,21 +150,24 @@ function companion({ missions, sources }) {
   const finishButton = () => button("Finish", finish);
 
   function choosePanel(panel) {
-    panel.append(element("p", "Pick a mission that fits your task. Consider one question before you build, then reflect whenever you pause."));
+    const intro = element("div", undefined, "chooser-intro");
+    intro.append(element("p", "Pick a mission that fits your task. Consider one question before you build, then reflect whenever you pause."),
+      pixelArt("bench", 96, 56));
+    panel.append(intro);
     const label = element("label", "What are you working on?");
     const filter = element("select");
     filter.id = "activity";
     label.htmlFor = filter.id;
     filter.add(new Option("All activities", ""));
-    for (const [id, name] of activities) filter.add(new Option(name, id));
+    for (const id of groups.keys()) filter.add(new Option(activityLabels[id], id));
 
     const tasks = element("div", undefined, "tasks");
-    for (const [id, name] of activities) {
+    for (const [id, matchingMissions] of groups) {
       const group = element("section", undefined, "task");
       group.dataset.activity = id;
-      group.append(element("h2", name));
+      group.append(element("h2", activityLabels[id]));
       const list = element("ul", undefined, "choices");
-      for (const mission of missions.filter(item => item.jha.activityId === id)) {
+      for (const mission of matchingMissions) {
         const item = element("li");
         item.append(button(mission.title, () => go("prepare", mission.id)));
         list.append(item);
@@ -202,8 +247,18 @@ function companion({ missions, sources }) {
       }
       case "takeaway": {
         const response = mission.responses.find(item => item.id === state.responseId);
-        if (response) panel.append(element("p", response.debrief));
-        panel.append(element("p", mission.takeaway, "note"));
+        if (response) {
+          const observation = element("section", undefined, "note observation");
+          observation.append(element("h2", "Your reflection"),
+            element("p", response.label, "response-label"), element("p", response.debrief));
+          panel.append(observation);
+        }
+        const takeaway = element("section", undefined, "takeaway");
+        takeaway.append(element("h2", "Bench takeaway"), element("p", mission.takeaway));
+        const debrief = element("div", undefined, "debrief-grid");
+        debrief.append(debriefList("Task hazards", mission.jha.hazardIds, hazardLabels),
+          debriefList("Controls to consider", mission.debriefControlIds, controlLabels));
+        panel.append(takeaway, debrief);
         const references = element("section", undefined, "references");
         references.append(element("h2", "Hobby Hazard Atlas"), linkList(mission.atlasLinks));
         const details = element("details");
@@ -216,9 +271,13 @@ function companion({ missions, sources }) {
         actions.append(button("Back to reflection", () => go("reflect")), finishButton());
         break;
       }
-      case "finish":
+      case "finish": {
+        const receipt = element("div", undefined, "bench-receipt");
+        receipt.append(pixelArt("filed", 32, 32), element("p", "Bench paperwork filed."));
+        panel.append(receipt);
         actions.append(button("Choose another mission", choose, true));
         break;
+      }
     }
     if (actions.childElementCount) panel.append(actions);
     main.replaceChildren(panel);

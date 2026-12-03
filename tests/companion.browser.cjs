@@ -1,5 +1,7 @@
 const assert = require("node:assert/strict");
-const { readFileSync } = require("node:fs");
+const { mkdtempSync, readFileSync, rmSync, writeFileSync } = require("node:fs");
+const { execFileSync } = require("node:child_process");
+const { tmpdir } = require("node:os");
 const { join } = require("node:path");
 const { before, after, test } = require("node:test");
 const { chromium } = require("playwright");
@@ -7,7 +9,8 @@ const axe = require("axe-core");
 
 const root = new URL(process.env.ATLAS_URL || "http://127.0.0.1:3000/");
 const app = new URL("build/", root).href;
-const { missions, sources } = require("../build/missions.json");
+const catalog = require("../build/missions.json");
+const { missions, sources, activityLabels, hazardLabels, controlLabels } = catalog;
 const atlasHtml = readFileSync(join(__dirname, "../index.html"), "utf8");
 const atlas = JSON.parse(atlasHtml.match(/<script type="application\/json" id="core">([\s\S]*?)<\/script>/)[1]);
 const key = "bloodtax.build-companion.v1";
@@ -110,6 +113,14 @@ test("five missions: setup, prompt review, every response, skip and sources", as
       await button(page, "Skip to takeaway").click();
       await stage(page, "Takeaway " + mission.title);
       await page.getByText(mission.takeaway, { exact: true }).waitFor();
+      assert.equal(await page.getByRole("heading", { name: "Your reflection" }).count(), 0);
+      for (const [heading, labels] of [
+        ["Task hazards", mission.jha.hazardIds.map(id => hazardLabels[id])],
+        ["Controls to consider", mission.debriefControlIds.map(id => controlLabels[id])],
+      ]) {
+        const card = page.locator(".debrief-card").filter({ has: page.getByRole("heading", { name: heading }) });
+        assert.deepEqual(await card.getByRole("listitem").allTextContents(), labels);
+      }
       for (const response of mission.responses) {
         assert.equal(await page.getByText(response.debrief, { exact: true }).count(), 0);
       }
@@ -128,7 +139,9 @@ test("five missions: setup, prompt review, every response, skip and sources", as
     }
     assert.equal(page.url(), app);
     assert.deepEqual(errors, []);
-    assert.deepEqual(requests.sort(), ["", "companion.css", "companion.js", "missions.json"].map(path => ["GET", app + path]).sort());
+    const assetPaths = ["", "companion.css", "companion.js", "missions.json", "bench.png", "filed.png"];
+    const observed = new Set(requests.map(([method, url]) => method + " " + url));
+    assert.deepEqual(observed, new Set(assetPaths.map(path => "GET " + app + path)));
   });
 });
 
@@ -189,7 +202,11 @@ test("tab-local stage restoration, response privacy and no background requests",
       sessionEntries: sessionStorage.length,
       localEntries: localStorage.length,
     }), key);
-    assert.deepEqual(storage, { active: { view: "takeaway", missionId: "M03" }, sessionEntries: 1, localEntries: 0 });
+    assert.deepEqual(storage, {
+      active: { view: "takeaway", missionId: mission.id, responseId: mission.responses[0].id },
+      sessionEntries: 1,
+      localEntries: 0,
+    });
     assert.deepEqual(await context.cookies(), []);
     assert.equal(page.url(), app);
 
@@ -200,8 +217,17 @@ test("tab-local stage restoration, response privacy and no background requests",
     await stage(page, "Takeaway " + mission.title, false);
     await page.reload();
     await stage(page, "Takeaway " + mission.title, false);
+    await page.getByText(mission.responses[0].debrief, { exact: true }).waitFor();
+    await button(page, "Back to reflection").click();
+    await button(page, mission.responses[1].label).click();
+    await page.reload();
+    await page.getByText(mission.responses[1].debrief, { exact: true }).waitFor();
     assert.equal(await page.getByText(mission.responses[0].debrief, { exact: true }).count(), 0);
+    await button(page, "Back to reflection").click();
+    await button(page, "Skip to takeaway").click();
+    await page.reload();
     await page.getByText(mission.takeaway, { exact: true }).waitFor();
+    assert.equal(await page.getByRole("heading", { name: "Your reflection" }).count(), 0);
     await finish(page);
     await page.reload();
     await stage(page, "Build Companion", false);
@@ -219,7 +245,7 @@ test("missing script, missing data, invalid data and blocked storage", async () 
     ["missions.json", route => route.abort()],
     ["missions.json", route => route.fulfill({
       json: {
-        schemaVersion: "1.0.0", sources,
+        ...catalog,
         missions: missions.map(mission => mission.id === "M05"
           ? { ...mission, reflectPrompt: null }
           : mission),
@@ -255,6 +281,83 @@ test("missing script, missing data, invalid data and blocked storage", async () 
     await page.reload();
     await stage(page, "Build Companion", false);
     assert.equal(await page.evaluate(key => sessionStorage.getItem(key), key), null);
+  });
+});
+
+test("legacy and stale saved responses retain the shared takeaway", async () => {
+  await withPage({}, async page => {
+    const mission = missions[0];
+    await page.goto(app);
+    await button(page, mission.title).waitFor();
+    for (const response of [{}, { responseId: "removed-response" }]) {
+      const saved = { view: "takeaway", missionId: mission.id, ...response };
+      await page.evaluate(([key, saved]) => sessionStorage.setItem(key, JSON.stringify(saved)), [key, saved]);
+      await page.reload();
+      await page.getByText(mission.takeaway, { exact: true }).waitFor();
+      assert.equal(await page.getByRole("heading", { name: "Your reflection" }).count(), 0);
+    }
+    await page.evaluate(key => sessionStorage.setItem(key, "{"), key);
+    await page.reload();
+    await button(page, mission.title).waitFor();
+    assert.equal(await page.evaluate(key => sessionStorage.getItem(key), key), null);
+  });
+});
+
+test("an additional mission and activity render and validate from data alone", async () => {
+  const activity = atlas.activities.find(item => !Object.hasOwn(activityLabels, item.id));
+  const step = activity.steps.find(item => item.hazards.length && item.controls.length);
+  const [hazardId] = step.hazards;
+  const [controlId] = step.controls;
+  const extra = {
+    ...missions[0],
+    id: "M06",
+    title: "Additional catalog entry",
+    jha: { activityId: activity.id, taskIds: [step.id], hazardIds: [hazardId], controlIds: [controlId] },
+    atlasLinks: [{ id: activity.id, label: activity.name, url: catalog.atlasBaseUrl + "#" + activity.id }],
+    debriefControlIds: [controlId],
+    responses: missions[0].responses.slice(0, 2),
+  };
+  const expanded = {
+    ...catalog,
+    activityLabels: { ...activityLabels, [activity.id]: activity.name },
+    hazardLabels: { ...hazardLabels, [hazardId]: atlas.hazards.find(item => item.id === hazardId).name },
+    controlLabels: { ...controlLabels, [controlId]: atlas.controls.find(item => item.id === controlId).name },
+    missions: [extra, ...missions],
+  };
+
+  const temporary = mkdtempSync(join(tmpdir(), "bloodtax-catalog-"));
+  try {
+    const contentPath = join(temporary, "missions.json");
+    writeFileSync(contentPath, JSON.stringify(expanded));
+    const output = execFileSync("python3", [join(__dirname, "validate_companion.py"), "--content", contentPath]);
+    assert.match(output.toString(), /Validated 6 missions/);
+    writeFileSync(contentPath, JSON.stringify({ ...expanded, missions: [extra, ...expanded.missions] }));
+    assert.throws(() => execFileSync("python3",
+      [join(__dirname, "validate_companion.py"), "--content", contentPath], { stdio: "pipe" }),
+    /Duplicate mission ID/);
+  } finally {
+    rmSync(temporary, { recursive: true, force: true });
+  }
+
+  await withPage({}, async page => {
+    await page.route("**/missions.json", route => route.fulfill({ json: expanded }));
+    await page.goto(app);
+    await page.getByLabel("What are you working on?").selectOption({ label: activity.name });
+    assert.equal(await page.getByRole("button").count(), 1);
+    await start(page, extra);
+    await button(page, "Start build").click();
+    await button(page, "Reflect").click();
+    assert.equal(await page.locator(".choices button").count(), 2);
+    await button(page, extra.responses[0].label).click();
+    await page.getByText(extra.responses[0].debrief, { exact: true }).waitFor();
+  });
+
+  await withPage({}, async page => {
+    await page.route("**/missions.json", route =>
+      route.fulfill({ json: { ...expanded, missions: [extra, ...expanded.missions] } }));
+    await page.goto(app);
+    await page.getByRole("link", { name: "Open Hobby Hazard Atlas" }).waitFor();
+    assert.equal(await page.locator("main button").count(), 0);
   });
 });
 
