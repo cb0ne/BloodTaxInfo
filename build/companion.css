@@ -166,3 +166,5 @@ summary::marker { color: var(--red); }
   font: .9rem / 1.4 var(--mono);
 }
 .bench-receipt p { margin: 0; }
+
+.mission-title { margin: 0.3rem 0 0; font-size: 0.875rem; }
