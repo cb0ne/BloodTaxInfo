@@ -16,15 +16,19 @@ function button(label, action, primary = false) {
   return node;
 }
 
+function referenceLink({ label, url }) {
+  const link = element("a", label);
+  const destination = new URL(url);
+  const atlasLink = destination.origin === "https://bloodtax.info" && destination.pathname === "/";
+  link.href = atlasLink ? "../" + destination.hash : destination.href;
+  if (!atlasLink) link.referrerPolicy = "no-referrer";
+  return link;
+}
+
 function linkList(links) {
   const list = element("ul", undefined, "links");
   for (const { label, url } of links) {
-    const link = element("a", label);
-    const destination = new URL(url);
-    link.href = destination.origin === "https://bloodtax.info" && destination.pathname === "/"
-      ? "../" + destination.hash
-      : destination.href;
-    if (destination.origin !== "https://bloodtax.info") link.referrerPolicy = "no-referrer";
+    const link = referenceLink({ label, url });
     const item = element("li");
     item.append(link);
     list.append(item);
@@ -53,7 +57,7 @@ function hasLabels(ids, labels, pattern) {
 }
 
 function canRender(content) {
-  if (content?.schemaVersion !== "1.2.0" || !Array.isArray(content.missions) ||
+  if (content?.schemaVersion !== "1.3.0" || !Array.isArray(content.missions) ||
       !content.missions.length || !content.sources || !content.activityLabels ||
       !content.activityContexts || !content.hazardLabels || !content.controlLabels) return false;
   const { missions, activityLabels, activityContexts, hazardLabels, controlLabels, sources } = content;
@@ -65,7 +69,12 @@ function canRender(content) {
     hasLabels(mission.debriefControlIds, controlLabels, /^C[0-9]{2}$/) &&
     Array.isArray(mission.jha.controlIds) &&
     mission.debriefControlIds.every(id => mission.jha.controlIds.includes(id)) &&
-    hasText(mission, ["title", "intro", "preparePrompt", "safetyNote", "reflectPrompt", "takeaway"]) &&
+    hasText(mission, ["title", "label", "intro", "preparePrompt", "setupDecision", "safetyNote", "reflectPrompt", "takeaway", "evidenceNote"]) &&
+    hasText(mission.prepareGuide, ["label", "url"]) &&
+    Array.isArray(mission.jha.taskIds) && mission.jha.taskIds.some(id =>
+      typeof id === "string" && id.startsWith(mission.jha.activityId + "-S") && /^A\d{2}-S\d{2}$/.test(id) &&
+      mission.prepareGuide.url === "https://bloodtax.info/#" + id) &&
+    ["inference", "context"].includes(mission.evidenceStatus) &&
     (mission.transitionPrompt === null || hasText(mission, ["transitionPrompt"])) &&
     Array.isArray(mission.responses) && mission.responses.length >= 2 && mission.responses.length <= 3 &&
     mission.responses.every(response => hasText(response, ["id", "label", "debrief"]) &&
@@ -138,10 +147,21 @@ function companion({ missions, sources, activityLabels, activityContexts, hazard
     if (!groups.has(id)) groups.set(id, []);
     groups.get(id).push(mission);
   }
+  const activity = new URLSearchParams(location.search).get("activity");
+  let activityFilter = groups.has(activity) ? activity : "";
   let state = restore(byId);
+  if (activityFilter) {
+    state = { view: "choose", missionId: null, responseId: null };
+    save(state);
+  }
 
   function go(view, missionId = state.missionId, responseId = null) {
     state = { view, missionId, responseId };
+    if (activity) {
+      const url = new URL(location.href);
+      url.searchParams.delete("activity");
+      if (url.href !== location.href) history.replaceState(history.state, "", url);
+    }
     save(state);
     render(true);
   }
@@ -170,29 +190,39 @@ function companion({ missions, sources, activityLabels, activityContexts, hazard
       const list = element("ul", undefined, "choices");
       for (const mission of matchingMissions) {
         const item = element("li");
-        item.append(button(mission.title, () => go("prepare", mission.id)));
+        item.append(button(mission.label, () => go("prepare", mission.id)),
+          element("p", mission.title, "mission-title"));
         list.append(item);
       }
       group.append(list);
       tasks.append(group);
     }
-    filter.addEventListener("change", () => {
+    function applyFilter() {
+      activityFilter = filter.value;
       for (const group of tasks.children) {
-        group.hidden = filter.value !== "" && group.dataset.activity !== filter.value;
+        group.hidden = activityFilter !== "" && group.dataset.activity !== activityFilter;
       }
-    });
-    panel.append(label, filter, tasks);
+    }
+    filter.value = activityFilter;
+    filter.addEventListener("change", applyFilter);
+    applyFilter();
+    const more = element("section", undefined, "references");
+    more.append(element("h2", "More task guides in the Atlas"), linkList([
+      { label: "Resin preparation and sanding", url: "https://bloodtax.info/#A06" },
+      { label: "Airbrushing and aerosol priming", url: "https://bloodtax.info/#A05" },
+    ]));
+    panel.append(label, filter, tasks, more);
   }
 
   function render(moveFocus = false) {
     const mission = byId.get(state.missionId);
     const headings = {
       choose: ["", "Build Companion"],
-      prepare: ["Prepare", mission?.title],
+      prepare: ["Prepare", mission?.label],
       build: ["Build", "Build at your own pace."],
       review: ["Build", "Review your prompt"],
-      reflect: ["Reflect", mission?.title],
-      takeaway: ["Takeaway", mission?.title],
+      reflect: ["Reflect", mission?.label],
+      takeaway: ["Takeaway", mission?.label],
       finish: ["", "Session complete."],
     };
     const [stage, title] = headings[state.view];
@@ -221,8 +251,10 @@ function companion({ missions, sources, activityLabels, activityContexts, hazard
         const context = element("section", undefined, "activity-context");
         context.append(element("h2", "What you are doing"),
           element("p", activityContexts[mission.jha.activityId]));
-        panel.append(context, element("p", mission.intro),
-          element("p", mission.preparePrompt, "prompt"), note);
+        const setup = element("section", undefined, "activity-context");
+        setup.append(element("h2", "Decide before you start"), element("p", mission.setupDecision),
+          referenceLink(mission.prepareGuide));
+        panel.append(note, setup, element("p", mission.preparePrompt, "prompt"), context);
         actions.append(button("Start build", () => go("build"), true),
           button("Choose another mission", choose), finishButton());
         break;
@@ -263,7 +295,11 @@ function companion({ missions, sources, activityLabels, activityContexts, hazard
         const debrief = element("div", undefined, "debrief-grid");
         debrief.append(debriefList("Task hazards", mission.jha.hazardIds, hazardLabels),
           debriefList("Controls to consider", mission.debriefControlIds, controlLabels));
-        panel.append(takeaway, debrief);
+        const evidence = element("section", undefined, "activity-context");
+        const evidenceHeading = mission.evidenceStatus === "inference"
+          ? "What we infer from the evidence" : "Where the evidence applies";
+        evidence.append(element("h2", evidenceHeading), element("p", mission.evidenceNote));
+        panel.append(takeaway, evidence, debrief);
         const references = element("section", undefined, "references");
         references.append(element("h2", "Hobby Hazard Atlas"), linkList(mission.atlasLinks));
         const details = element("details");
