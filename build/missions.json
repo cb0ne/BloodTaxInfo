@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "1.2.0",
-  "atlasVersion": "1.4.2",
+  "schemaVersion": "1.3.0",
+  "atlasVersion": "1.4.3",
   "atlasBaseUrl": "https://bloodtax.info/",
   "activityLabels": {
     "A01": "Sprue clipping",
@@ -94,6 +94,10 @@
     "X03": {
       "title": "OSHA · Job Hazard Analysis Resource Guide",
       "url": "https://www.osha.gov/sites/default/files/resource_jha_guide.pdf"
+    },
+    "E17": {
+      "title": "Nipper cutting-load response in polystyrene bars",
+      "url": "https://bloodtax.info/#E17"
     }
   },
   "missions": [
@@ -165,7 +169,14 @@
         "C01",
         "C02",
         "C03"
-      ]
+      ],
+      "label": "Check a familiar clipping setup",
+      "setupDecision": "Compare the cutter’s instructions with the material and thickness of the sprue gate you plan to cut.",
+      "evidenceNote": "General hand-tool guidance informs the setup check. The material limits in the GodHand listing apply to the GH-SPN-120.",
+      "prepareGuide": {
+        "label": "Read the task guide · Set up the cut",
+        "url": "https://bloodtax.info/#A01-S01"
+      }
     },
     {
       "id": "M02",
@@ -204,7 +215,8 @@
       "sourceIds": [
         "E02",
         "E03",
-        "E14"
+        "E14",
+        "E17"
       ],
       "claimIds": [
         "CL03",
@@ -242,7 +254,14 @@
         "C02",
         "C03",
         "C05"
-      ]
+      ],
+      "label": "Plan how to support the part",
+      "setupDecision": "Choose how to support the part with your holding hand clear of the cutter jaws.",
+      "evidenceNote": "The cited study measured cutting force and work on polystyrene bars. The reviewed evidence leaves hobby offcut frequency, speed, and direction unresolved.",
+      "prepareGuide": {
+        "label": "Read the task guide · Support and separate",
+        "url": "https://bloodtax.info/#A01-S02"
+      }
     },
     {
       "id": "M03",
@@ -318,7 +337,14 @@
         "C02",
         "C04",
         "C05"
-      ]
+      ],
+      "label": "Check where a blade could slip",
+      "setupDecision": "Choose a way to secure the part with your supporting hand clear of the blade’s possible slip path.",
+      "evidenceNote": "General blade guidance and modelling advice support planning for slips. The reviewed sources leave the injury risk for this specific task uncertain.",
+      "prepareGuide": {
+        "label": "Read the task guide · Secure and trim",
+        "url": "https://bloodtax.info/#A02-S02"
+      }
     },
     {
       "id": "M04",
@@ -389,7 +415,14 @@
       "debriefControlIds": [
         "C06",
         "C07"
-      ]
+      ],
+      "label": "Adjust your bench for close work",
+      "setupDecision": "Pick one change to lighting or part support that would make the work easier to see.",
+      "evidenceNote": "Workstation guidance informs this check. It does not establish how much a specific adjustment changes miniature-building injury risk.",
+      "prepareGuide": {
+        "label": "Read the task guide · Set light and working height",
+        "url": "https://bloodtax.info/#A03-S01"
+      }
     },
     {
       "id": "M05",
@@ -466,12 +499,19 @@
       ],
       "takeaway": "Some plastic cements use solvents. Some instant glues can bond skin quickly. Check the label and matching safety data sheet for your product.",
       "accessibilityNote": "Spell out safety data sheet in user-facing copy. Allow time to enlarge label text or look up the product while it stays closed.",
-      "safetyNote": "If you cannot identify the adhesive or meet its directions, defer that step. Never ask users to smell or handle a sample to identify it.",
+      "safetyNote": "If you cannot identify the adhesive or meet its directions, defer that step.",
       "debriefControlIds": [
         "C08",
         "C09",
         "C10"
-      ]
+      ],
+      "label": "Check your adhesive before opening it",
+      "setupDecision": "Identify the exact product and find one label instruction that changes how you set up.",
+      "evidenceNote": "The cement and instant-glue sources describe specific formulations. Use the label and matching safety data sheet for the product on your bench.",
+      "prepareGuide": {
+        "label": "Read the task guide · Identify the adhesive",
+        "url": "https://bloodtax.info/#A04-S01"
+      }
     }
   ]
 }
