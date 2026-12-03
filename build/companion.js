@@ -53,13 +53,14 @@ function hasLabels(ids, labels, pattern) {
 }
 
 function canRender(content) {
-  if (content?.schemaVersion !== "1.1.0" || !Array.isArray(content.missions) ||
+  if (content?.schemaVersion !== "1.2.0" || !Array.isArray(content.missions) ||
       !content.missions.length || !content.sources || !content.activityLabels ||
-      !content.hazardLabels || !content.controlLabels) return false;
-  const { missions, activityLabels, hazardLabels, controlLabels, sources } = content;
+      !content.activityContexts || !content.hazardLabels || !content.controlLabels) return false;
+  const { missions, activityLabels, activityContexts, hazardLabels, controlLabels, sources } = content;
   const validMissions = missions.every(mission =>
     typeof mission?.id === "string" && /^M[0-9]{2,}$/.test(mission.id) &&
     hasLabels([mission.jha?.activityId], activityLabels, /^A[0-9]{2}$/) &&
+    hasText(activityContexts, [mission.jha.activityId]) &&
     hasLabels(mission.jha.hazardIds, hazardLabels, /^H[0-9]{2}$/) &&
     hasLabels(mission.debriefControlIds, controlLabels, /^C[0-9]{2}$/) &&
     Array.isArray(mission.jha.controlIds) &&
@@ -129,7 +130,7 @@ function debriefList(heading, ids, labels) {
   return section;
 }
 
-function companion({ missions, sources, activityLabels, hazardLabels, controlLabels }) {
+function companion({ missions, sources, activityLabels, activityContexts, hazardLabels, controlLabels }) {
   const byId = new Map(missions.map(mission => [mission.id, mission]));
   const groups = new Map();
   for (const mission of missions) {
@@ -217,7 +218,11 @@ function companion({ missions, sources, activityLabels, hazardLabels, controlLab
       case "prepare": {
         const note = element("section", undefined, "note");
         note.append(element("h2", "Safety note"), element("p", mission.safetyNote));
-        panel.append(element("p", mission.intro), element("p", mission.preparePrompt, "prompt"), note);
+        const context = element("section", undefined, "activity-context");
+        context.append(element("h2", "What you are doing"),
+          element("p", activityContexts[mission.jha.activityId]));
+        panel.append(context, element("p", mission.intro),
+          element("p", mission.preparePrompt, "prompt"), note);
         actions.append(button("Start build", () => go("build"), true),
           button("Choose another mission", choose), finishButton());
         break;

@@ -84,6 +84,9 @@ p { margin: .65rem 0 1rem; max-width: 64ch; }
   letter-spacing: .045em;
 }
 .prompt { font-size: 1.125rem; font-weight: 650; }
+.activity-context { border-bottom: 1px solid var(--line); padding-bottom: .8rem; margin-bottom: 1rem; }
+.activity-context h2 { font-size: 1rem; margin-bottom: .35rem; }
+.activity-context p { color: var(--muted); margin: 0; }
 .note {
   padding: .7rem 1rem;
   border-left: 3px solid var(--red);

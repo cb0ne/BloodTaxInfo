@@ -57,6 +57,8 @@ def main():
     hazards = {record["id"]: record["name"] for record in atlas["hazards"]}
     controls = {record["id"]: record["name"] for record in atlas["controls"]}
     require(content["activityLabels"].keys() <= activities.keys(), "Unknown activity label ID")
+    require(content["activityContexts"].keys() == content["activityLabels"].keys(),
+            "Activity context IDs must match activity labels")
     for field, labels in (("hazardLabels", hazards), ("controlLabels", controls)):
         for record_id, label in content[field].items():
             require(labels.get(record_id) == label, f"{record_id}: {field} differs from the Atlas")
