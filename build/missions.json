@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "atlasVersion": "1.4.2",
   "atlasBaseUrl": "https://bloodtax.info/",
   "activityLabels": {
@@ -7,6 +7,12 @@
     "A02": "Mold-line removal",
     "A03": "Assembly or brush painting",
     "A04": "Gluing parts"
+  },
+  "activityContexts": {
+    "A01": "Plastic miniature parts are often attached to a molded frame called a sprue. Builders use side cutters to separate them before cleanup and assembly. The way the part is supported and the cutter positioned matters because cutting edges and small offcuts can create hazards.",
+    "A02": "After clipping, builders tidy attachment marks and thin seams left by molding. This may involve a scraper, hobby knife, or file, often while holding a small part close to the tool. Workpiece support and the possible path of a slipping tool are worth considering.",
+    "A03": "Assembling and brush painting miniatures involve close visual work, repeated small movements, and time spent holding a model in place. Lighting, seating, work-surface height, and ways of supporting the miniature can influence comfort and how long one position is maintained.",
+    "A04": "Builders join miniature parts using products such as plastic cement or cyanoacrylate glue. These adhesives work differently and have different handling requirements. Identifying the exact product and reading its label helps determine which precautions and workspace conditions are appropriate before opening it."
   },
   "hazardLabels": {
     "H01": "Sharp-edge and pinch contact",
