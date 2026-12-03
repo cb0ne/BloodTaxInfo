@@ -191,14 +191,17 @@ function hazard(id) {
     <p><strong>Possible harm</strong> · ${esc(item.consequences)}</p><p>${esc(item.limitations)}</p>${refs(item.evidence)}</div>`;
 }
 
-function activityView(item) {
+const companionActivities = new Set(["A01", "A02", "A03", "A04"]);
+const companionBase = location.protocol === "file:" ? "https://bloodtax.info/build/" : "./build/";
+
+function activityView(item, selectedStep) {
   const firstStep = item.steps[0];
   return `${back("activities","Browse activities")}<div class="activity-heading">${heading(item.name,item.description,item.category)}${icon(item.id)}</div>
-    <div class="actions"><a class="button" href="#print-${item.id}">Print this safety checklist</a><button id="expand" type="button" aria-expanded="false">Expand all steps</button></div>
+    <div class="actions">${companionActivities.has(item.id) ? `<a class="button primary" href="${companionBase}?activity=${item.id}">Try a 30-second bench check</a>` : ""}<a class="button" href="#print-${item.id}">Print this safety checklist</a><button id="expand" type="button" aria-expanded="false">Expand all steps</button></div>
     <section class="panel before-start"><h2>Before you start</h2><p>${esc(firstStep.description)}</p>
     ${item.scope ? `<p>${esc(item.scope)}</p>` : ""}${refs(firstStep.evidence)}</section>
     <div class="detail-grid"><section><h2>Steps at the hobby bench</h2><p>Open a step to see what to check, what could go wrong, and what you can change.</p>
-    ${item.steps.map((step, index) => `<details class="task" ${index === 0 ? "open" : ""}><summary>${esc(step.name)}</summary>
+    ${item.steps.map((step, index) => `<details class="task" id="${esc(step.id)}" ${(selectedStep ? step.id === selectedStep : index === 0) ? "open" : ""}><summary>${esc(step.name)}</summary>
     <h3>What you’re doing</h3><p>${esc(step.description)}</p>
     <h3>What could go wrong</h3>${step.hazards.map(hazard).join("")}
     <h3>What you can change</h3>${step.controls.map(control).join("")}
@@ -253,7 +256,10 @@ function referencePage(route) {
 function render(moveFocus = true) {
   const target = location.hash.slice(1) || "activities";
   const choosingActivity = target === "choose-activity";
-  const route = choosingActivity ? "activities" : target;
+  const stepMatch = /^(A\d{2})-S\d{2}$/.exec(target);
+  const stepActivity = stepMatch && records.get(stepMatch[1]);
+  const selectedStep = stepActivity?.steps.some(step => step.id === target) ? target : null;
+  const route = choosingActivity ? "activities" : selectedStep ? stepActivity.id : target;
   if (choosingActivity) {
     state.query = "";
     state.category = "";
@@ -277,7 +283,7 @@ function render(moveFocus = true) {
       }
     });
   } else if (item && route.startsWith("A")) {
-    main.innerHTML = activityView(item);
+    main.innerHTML = activityView(item, selectedStep);
     const button = document.querySelector("#expand");
     const steps = [...main.querySelectorAll(".task")];
     function syncExpand() {
@@ -306,6 +312,10 @@ function render(moveFocus = true) {
     const browseHeading = document.querySelector("#browse-heading");
     browseHeading.focus();
     browseHeading.scrollIntoView({ block: "start" });
+  } else if (selectedStep) {
+    const summary = document.getElementById(selectedStep).querySelector("summary");
+    summary.focus({ preventScroll: true });
+    summary.scrollIntoView({ block: "start" });
   } else if (moveFocus) {
     window.scrollTo(0, 0);
     main.focus();
