@@ -45,8 +45,8 @@ async function stage(page, name, focused = true) {
 }
 
 async function start(page, mission) {
-  await button(page, mission.title).click();
-  await stage(page, "Prepare " + mission.title);
+  await button(page, mission.label).click();
+  await stage(page, "Prepare " + mission.label);
 }
 
 async function finish(page) {
@@ -82,10 +82,10 @@ test("five missions: setup, prompt review, every response, skip and sources", as
       const contextText = activityContexts[mission.jha.activityId];
       await page.getByRole("heading", { name: "What you are doing" }).waitFor();
       await page.getByText(contextText, { exact: true }).waitFor();
-      const prepareContent = await page.locator("main").innerText();
-      assert.ok(prepareContent.indexOf(contextText) < prepareContent.indexOf(mission.intro));
-      assert.ok(prepareContent.indexOf(contextText) < prepareContent.indexOf(mission.preparePrompt));
-      await page.getByText(mission.intro, { exact: true }).waitFor();
+      await page.getByRole("heading", { name: "Decide before you start" }).waitFor();
+      const guide = page.getByRole("link", { name: mission.prepareGuide.label, exact: true });
+      assert.equal(await guide.evaluate(link => link.href), expectedUrl(mission.prepareGuide.url));
+      await page.getByText(mission.setupDecision, { exact: true }).waitFor();
       await page.getByText(mission.preparePrompt, { exact: true }).waitFor();
       await page.getByText(mission.safetyNote, { exact: true }).waitFor();
       await button(page, "Start build").click();
@@ -101,23 +101,23 @@ test("five missions: setup, prompt review, every response, skip and sources", as
       await button(page, "Back to build").click();
       await stage(page, "Build at your own pace.");
       await button(page, "Reflect").click();
-      await stage(page, "Reflect " + mission.title);
+      await stage(page, "Reflect " + mission.label);
       await page.getByText(mission.reflectPrompt, { exact: true }).waitFor();
 
       for (const response of mission.responses) {
         await button(page, response.label).click();
-        await stage(page, "Takeaway " + mission.title);
+        await stage(page, "Takeaway " + mission.label);
         await page.getByText(response.debrief, { exact: true }).waitFor();
         await page.getByText(mission.takeaway, { exact: true }).waitFor();
         for (const other of mission.responses.filter(item => item !== response)) {
           assert.equal(await page.getByText(other.debrief, { exact: true }).count(), 0);
         }
         await button(page, "Back to reflection").click();
-        await stage(page, "Reflect " + mission.title);
+        await stage(page, "Reflect " + mission.label);
       }
 
       await button(page, "Skip to takeaway").click();
-      await stage(page, "Takeaway " + mission.title);
+      await stage(page, "Takeaway " + mission.label);
       await page.getByText(mission.takeaway, { exact: true }).waitFor();
       assert.equal(await page.getByRole("heading", { name: "Your reflection" }).count(), 0);
       for (const [heading, labels] of [
@@ -153,9 +153,10 @@ test("five missions: setup, prompt review, every response, skip and sources", as
 
 test("direct Finish, choose another mission, and accessible Atlas entry", async () => {
   await withPage({}, async page => {
-    await page.goto(root.href);
-    await page.getByRole("link", { name: "Build Companion", exact: true }).click();
+    await page.goto(new URL("#A01", root).href);
+    await page.getByRole("link", { name: "Try a 30-second bench check", exact: true }).click();
     await stage(page, "Build Companion", false);
+    assert.equal(await page.getByLabel("What are you working on?").inputValue(), "A01");
     const mission = missions[0];
     await start(page, mission);
     await button(page, "Choose another mission").click();
@@ -180,7 +181,7 @@ test("tab-local stage restoration, response privacy and no background requests",
     const mission = missions[2];
     await start(page, mission);
     await page.reload();
-    await stage(page, "Prepare " + mission.title, false);
+    await stage(page, "Prepare " + mission.label, false);
     await button(page, "Start build").click();
 
     const otherTab = await context.newPage();
@@ -201,7 +202,7 @@ test("tab-local stage restoration, response privacy and no background requests",
     await stage(page, "Build at your own pace.", false);
     await button(page, "Reflect").click();
     await page.reload();
-    await stage(page, "Reflect " + mission.title, false);
+    await stage(page, "Reflect " + mission.label, false);
     await button(page, mission.responses[0].label).click();
     const storage = await page.evaluate(key => ({
       active: JSON.parse(sessionStorage.getItem(key)),
@@ -220,9 +221,9 @@ test("tab-local stage restoration, response privacy and no background requests",
     await atlasLink.click();
     await page.getByRole("heading", { name: "Mold-line removal", level: 1 }).waitFor();
     await page.goBack();
-    await stage(page, "Takeaway " + mission.title, false);
+    await stage(page, "Takeaway " + mission.label, false);
     await page.reload();
-    await stage(page, "Takeaway " + mission.title, false);
+    await stage(page, "Takeaway " + mission.label, false);
     await page.getByText(mission.responses[0].debrief, { exact: true }).waitFor();
     await button(page, "Back to reflection").click();
     await button(page, mission.responses[1].label).click();
@@ -294,7 +295,7 @@ test("legacy and stale saved responses retain the shared takeaway", async () => 
   await withPage({}, async page => {
     const mission = missions[0];
     await page.goto(app);
-    await button(page, mission.title).waitFor();
+    await button(page, mission.label).waitFor();
     for (const response of [{}, { responseId: "removed-response" }]) {
       const saved = { view: "takeaway", missionId: mission.id, ...response };
       await page.evaluate(([key, saved]) => sessionStorage.setItem(key, JSON.stringify(saved)), [key, saved]);
@@ -304,7 +305,7 @@ test("legacy and stale saved responses retain the shared takeaway", async () => 
     }
     await page.evaluate(key => sessionStorage.setItem(key, "{"), key);
     await page.reload();
-    await button(page, mission.title).waitFor();
+    await button(page, mission.label).waitFor();
     assert.equal(await page.evaluate(key => sessionStorage.getItem(key), key), null);
   });
 });
@@ -318,6 +319,8 @@ test("an additional mission and activity render and validate from data alone", a
     ...missions[0],
     id: "M06",
     title: "Additional catalog entry",
+    label: "Test a new task",
+    prepareGuide: { label: "Read the task guide", url: catalog.atlasBaseUrl + "#" + step.id },
     jha: { activityId: activity.id, taskIds: [step.id], hazardIds: [hazardId], controlIds: [controlId] },
     atlasLinks: [{ id: activity.id, label: activity.name, url: catalog.atlasBaseUrl + "#" + activity.id }],
     debriefControlIds: [controlId],
@@ -396,19 +399,21 @@ test("keyboard focus, accessible output, phone touch and enlarged text at 320 CS
     await page.keyboard.press("ArrowDown");
     await page.keyboard.press("ArrowDown");
     await page.keyboard.press("Tab");
-    assert.ok(await button(page, selected.title).evaluate(node => node === document.activeElement));
-    assert.ok(await button(page, selected.title).evaluate(node => getComputedStyle(node).outlineStyle === "solid"));
+    assert.ok(await button(page, selected.label).evaluate(node => node === document.activeElement));
+    assert.ok(await button(page, selected.label).evaluate(node => getComputedStyle(node).outlineStyle === "solid"));
     await page.keyboard.press("Enter");
-    await stage(page, "Prepare " + selected.title);
+    await stage(page, "Prepare " + selected.label);
     const output = await page.locator("main").ariaSnapshot();
     assert.ok(output.includes(selected.preparePrompt));
     assert.ok(output.includes(selected.safetyNote));
-    assert.ok(output.indexOf(selected.preparePrompt) < output.indexOf(selected.safetyNote));
-    assert.ok(output.indexOf(selected.safetyNote) < output.indexOf("Start build"));
+    assert.ok(output.indexOf(selected.safetyNote) < output.indexOf(selected.preparePrompt));
+    assert.ok(output.indexOf(selected.preparePrompt) < output.indexOf("Start build"));
 
     await page.addStyleTag({ content: "html { font-size: 200%; }" });
     await checkLayout(page);
     await checkAxe(page);
+    await page.keyboard.press("Tab");
+    assert.ok(await page.getByRole("link", { name: selected.prepareGuide.label }).evaluate(node => node === document.activeElement));
     await page.keyboard.press("Tab");
     assert.ok(await button(page, "Start build").evaluate(node => node === document.activeElement));
     await page.keyboard.press("Enter");
@@ -419,7 +424,7 @@ test("keyboard focus, accessible output, phone touch and enlarged text at 320 CS
     await checkAxe(page);
     await button(page, "Back to build").tap();
     await button(page, "Reflect").tap();
-    await stage(page, "Reflect " + selected.title);
+    await stage(page, "Reflect " + selected.label);
     await checkLayout(page);
     await checkAxe(page);
     await button(page, selected.responses[1].label).tap();

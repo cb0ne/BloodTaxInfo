@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An independent, preliminary study of competitive modelling requirements in Kill Team.">
+  <title>The Cost of Keeping Up · Blood Tax</title>
+  <link rel="stylesheet" href="../../assets/resources.css">
+  <link rel="stylesheet" href="./research.css">
+  <script type="module" src="./research.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap topline">
+      <a class="brand" href="../../"><span class="logo" aria-hidden="true"></span> BLOOD TAX</a>
+      <nav aria-label="Resources"><a href="../../">Hobby Hazard Atlas</a><a href="../../build/">Build Companion</a></nav>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <section class="intro">
+      <p class="eyebrow">Exploratory research preview · December 2026</p>
+      <h1>The Cost of Keeping Up</h1>
+      <p>How much extra modelling work does competitive flexibility require in Kill Team?</p>
+      <p>This preliminary desk review compares the extra purchases and build decisions needed for alternative operative configurations. Its reference case is a new player with no spare models, using standard retail kits, permanent assembly and an event-acceptable finish under relatively strict equipment and model-conformity requirements.</p>
+      <details>
+        <summary>Why modelling requirements matter</summary>
+        <p>In organised Kill Team, WYSIWYG (What You See Is What You Get) connects visible equipment to its rules. Model geometry, finishing standards and conversion approval are distinct requirements. Selectable abilities can give some teams flexibility without extra models, while alternative physical builds can involve extra purchases, magnetising, conversions or rework.</p>
+        <p>Proxies, existing collections, delegated labour and creative or diorama work can change or redistribute that work. Requirements vary by event. These classifications are provisional and do not measure injury incidence or predict individual safety.</p>
+      </details>
+      <p><a href="../../tools/modelling-burden/">Estimate your own time and spending</a>
+      </p>
+    </section>
+    <noscript>
+      <p>The interactive research views need JavaScript. <a href="./snapshot-v0.6.json">Read the frozen dataset</a>.</p>
+    </noscript>
+    <p id="research-error" class="error" role="status" hidden>The research snapshot could not be loaded. <a href="./snapshot-v0.6.json">Open the dataset directly</a>.</p>
+    <nav id="research" class="tabs" aria-label="Research views" hidden>
+      <button type="button" aria-pressed="true" data-nav="tiers" aria-controls="tiers">Build tiers</button>
+      <button type="button" aria-pressed="false" data-nav="results" aria-controls="results">Competitive results</button>
+      <button type="button" aria-pressed="false" data-nav="season" aria-controls="season">Armageddon outlook</button>
+      <button type="button" aria-pressed="false" data-nav="methods" aria-controls="methods">Methods &amp; sources</button>
+    </nav>
+    <section id="tiers" class="research-panel" aria-labelledby="tiers-title" hidden>
+      <h2 id="tiers-title" tabindex="-1">Competitive flexibility burden</h2>
+      <p class="note">S means fewer identified configuration constraints and D means more. Tiers describe incremental material flexibility under the reference scenario. Select a team for its rationale and confidence.</p>
+      <div class="controls">
+        <div class="field">
+          <label for="search">Find team</label><input id="search" type="search" placeholder="e.g. Deathwatch">
+        </div>
+        <div class="field">
+          <label for="scope">Study frame</label>
+          <select id="scope">
+            <option value="all">All 36 teams</option>
+            <option value="worlds">Worlds 2026</option>
+            <option value="active">Projected Armageddon field</option>
+            <option value="out">Expected outgoing</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="family">Figurine family</label>
+          <select id="family">
+            <option value="all">All families</option>
+            <option>Loyalist Astartes</option>
+            <option>Heretic Astartes</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <button id="reset">Reset</button><span class="note" id="count" aria-live="polite"></span>
+      </div>
+      <div id="tierlist">
+      </div>
+      <p class="note">Baseline complexity, affordability, finishing time and injury risk are outside the tier. Chaos Cult, for example, has substantial baseline multi-kit requirements.</p>
+      <button id="export">Download displayed teams (CSV)</button>
+    </section>
+    <section id="results" class="research-panel" aria-labelledby="results-title" hidden>
+      <h2 id="results-title" tabindex="-1">Competitive results</h2>
+      <p class="note">Worlds 2026 (3–6 December) records 33 factions from Frontline Gaming’s secondary reporting. These are descriptive results and do not establish which builds players needed. Q3 is one author’s overall 8 October assessment, rather than community consensus.</p>
+      <div class="metrics">
+        <div><b id="entrants">296</b><small>Worlds entrants</small>
+        </div>
+        <div><b id="represented">33</b><small>Represented teams</small>
+        </div>
+        <div><b id="qualifiers">32</b><small>Championship qualifiers</small>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="field">
+          <label for="rs">Sort results</label>
+          <select id="rs">
+            <option value="wr">Win rate</option>
+            <option value="n">Entrants</option>
+            <option value="conv">Bracket conversion</option>
+            <option value="qscore">Q3 strength</option>
+            <option value="t">Build tier</option>
+            <option value="name">Team name</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rq">Find team</label><input id="rq" type="search" placeholder="Search Worlds teams">
+        </div>
+        <button id="rexport">Download results CSV</button>
+      </div>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Worlds team results">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Team</th>
+              <th scope="col">Build tier</th>
+              <th scope="col">Q3 overall</th>
+              <th scope="col">Worlds WR</th>
+              <th scope="col">Entrants</th>
+              <th scope="col">Bracket</th>
+              <th scope="col">Conversion</th>
+              <th scope="col">Top 9</th>
+            </tr>
+          </thead>
+          <tbody id="resultsbody">
+          </tbody>
+        </table>
+      </div>
+      <details>
+        <summary>What changes when we compare Q3 and Worlds?</summary>
+        <p>Across the 33 factions, Spearman ρ is −0.21 for Q3 strength versus Worlds win rate; +0.05 for Q3 strength versus modelling burden; −0.02 for Worlds win rate versus burden. The earlier 14-team subset suggested +0.19 and +0.37 for the latter comparisons. Descriptive only; ordinal classifications are provisional.</p>
+        <div class="tablewrap" tabindex="0" role="region" aria-label="Q3 comparison">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Q3 tier</th>
+                <th scope="col">Teams</th>
+                <th scope="col">Entrants</th>
+                <th scope="col">Mean WR</th>
+                <th scope="col">Bracket</th>
+                <th scope="col">Conversion</th>
+              </tr>
+            </thead>
+            <tbody id="qsummary">
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Mean win rates are unweighted across factions. Q3 S/A accounted for 190/296 entrants and 21/32 qualifiers. No overall Q3 D-tier team was represented.</p>
+      </details>
+      <details>
+        <summary>Astartes comparison</summary>
+        <div id="familysummary">
+        </div>
+        <p class="note">Small groups; catalogue concentration, existing collections, team size and release cohort are potential confounders. No inference of manipulation or causal effect.</p>
+      </details>
+    </section>
+    <section id="season" class="research-panel" aria-labelledby="season-title" hidden>
+      <h2 id="season-title" tabindex="-1">Armageddon outlook</h2>
+      <p>The 8 December 2026 pre-release snapshot recorded a scheduled 19 December launch. Eligibility horizons are projections. Acquisition notes are dated observations, and Worlds results describe past play.</p>
+      <div class="metrics">
+        <div><b id="eligible">28</b><small>Projected eligible teams</small>
+        </div>
+        <div><b id="outgoing">8</b><small>Expected outgoing</small>
+        </div>
+        <div><b id="announced">2</b><small>New teams</small>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>What was announced for launch?</h3>
+        <p>Approved Ops 2026: six new Crit Ops, twelve new Tac Ops and eighteen layouts across Armageddon, Volkus and Tomb World. The omission of other killzones from the advertised layouts is not a universal terrain ban.</p>
+        <p class="note">Armageddon bundle: $240 listed MSRP ($204 advertised), two teams, 18 miniatures, 17 terrain pieces and board. Approved Ops: $35 list. Exodites: $81 standalone list, preorder allocation reported sold out at one retailer. Dated US observations only.</p>
+        <button id="seasonlist">View projected field in tier list</button>
+      </div>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Armageddon cohorts">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Cohort</th>
+              <th scope="col">Teams</th>
+              <th scope="col">Worlds entrants</th>
+              <th scope="col">Bracket</th>
+              <th scope="col">Projected horizon</th>
+            </tr>
+          </thead>
+          <tbody id="cohorts">
+          </tbody>
+        </table>
+      </div>
+      <details>
+        <summary>New teams and availability</summary>
+        <p><b>Legion of the Damned:</b> A tier; ten supplied, eight fielded. <b>Ork Nobz Mob:</b> D tier; five Nobz and three Grots with competing specialist builds. Both low confidence, based on advance reviews. Standalone dates unknown.</p>
+        <p>Exodites move from initial bundle dependency toward standalone release. Blades of Khaine depend on separate Aspect Warrior products; historical Banshee shortages are a research lead, not a measured national stock history.</p>
+        <p class="note">Stock status and projected rotation are independent of the build tier. Full team-level observations are available in profiles and CSV.</p>
+      </details>
+      <p class="note"><a href="../../tools/modelling-burden/">Estimate your personal build and rotation costs</a> in the separate calculator.</p>
+      <button id="sexport">Download season dataset (CSV)</button>
+    </section>
+    <section id="methods" class="research-panel" aria-labelledby="methods-title" hidden>
+      <h2 id="methods-title" tabindex="-1">Methods and sources</h2>
+      <p>Repeated cross-sectional research preview. Frozen v0.6 snapshot: 8 December 2026; 33 Worlds factions plus Kasrkin and two announced Armageddon teams. It is not an exhaustive catalogue of all historical Kill Teams.</p>
+      <h3>Reference scenario and classification</h3>
+      <p>New entrant, no spare models, ordinary retail kits, permanent assembly, relatively strict WYSIWYG (visible equipment), model-conformity requirements and a basic event-acceptable finish. This is a reference scenario, not a universal event policy. Review mutually exclusive builds, supplied bodies and additional product or modification requirements. The classifications are structural estimates, not verified optimal rosters.</p>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Build tier rubric">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Tier</th>
+              <th scope="col">Working rule</th>
+            </tr>
+          </thead>
+          <tbody id="rubric">
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Moderate confidence: rules, product or build-review evidence supports the mechanism. Low: incomplete, inherited or pre-release evidence. Neither implies measured exposure.</p>
+      <div class="panel">
+        <h3>Evidence boundaries</h3>
+        <p><b>Reported:</b> Worlds faction results, Q3 overall expert rankings, dated retail observations. <b>Derived:</b> conversion rates, win differentials and descriptive correlations. <b>Provisional:</b> build tiers, broad figurine-family coding, competitive configuration relevance and eligibility horizons.</p>
+        <p>Neither roster selections nor actual competitive necessity, model-specific work hours, baseline cost or injury incidence have been measured. Proxying, commissions, existing collections, aesthetic labour and local event rules may change realised costs. Multi-kit baseline requirements are excluded from the flexibility tier.</p>
+      </div>
+      <details>
+        <summary>Maintenance protocol</summary>
+        <p>Archive each quarterly snapshot. Update results and sentinel retail observations; re-audit a team only when kit contents, legal options or their competitive relevance change. Verify Classified status at launch, rules carryover at edition transition, and standalone availability as announced. No comprehensive stock history or terrain time study has been completed.</p>
+      </details>
+      <details>
+        <summary>Source ledger</summary>
+        <ul id="sources" class="links">
+        </ul>
+        <p class="note">Source links and team-specific confidence are inherited from v0.4; the v0.6 interface revision does not independently re-audit them. The Q3 author discloses an affiliate link; the separate Classified-only graphic was not used. The advance review used a GW-supplied copy.</p>
+      </details>
+    </section>
+  </main>
+  <dialog id="detail" aria-labelledby="detailtitle">
+    <button class="close" id="close" type="button" autofocus aria-label="Close team profile">Close</button>
+    <div id="detailbody">
+    </div>
+  </dialog>
+  <footer class="wrap foot"><span>Independent research preview · No affiliation with Games Workshop</span><a href="../../tools/modelling-burden/">Modelling Burden Calculator</a>
+  </footer>
+</body>
+</html>

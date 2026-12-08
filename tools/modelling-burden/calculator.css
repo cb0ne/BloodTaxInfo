@@ -1,0 +1,16 @@
+.calculator { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.estimate-column { display: grid; gap: 1rem; min-width: 0; }
+fieldset { border: 0; border-top: 1px solid var(--line); padding: .65rem 0 .85rem; margin: 0; min-width: 0; }
+legend { font-weight: 750; padding-right: .5rem; }
+.breakdown > div { display: flex; justify-content: space-between; gap: .5rem; border-bottom: 1px solid var(--line); padding: .35rem 0; }
+.breakdown dd { margin: 0; font-weight: 700; text-align: right; }
+#estimator details .fields { margin-top: .35rem; }
+#estimator [aria-invalid="true"] { border: 2px solid var(--red); }
+#totals + details { margin-bottom: .7rem; }
+#status:empty, #guidance:empty { display: none; }
+#compare th, #compare td { min-width: 5rem; }
+.estimate-jump { display: none; }
+@media (max-width: 760px) {
+  .calculator { grid-template-columns: 1fr; }
+  .estimate-jump { display: inline-flex; align-items: center; min-height: 44px; }
+}
