@@ -1,0 +1,34 @@
+.intro > p:last-child { margin-bottom: 0; }
+.tabs { gap: .45rem; border-bottom: 1px solid var(--line); padding-bottom: .75rem; }
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .55rem .8rem;
+  margin-block: .85rem;
+}
+.field { flex: 0 1 auto; max-width: 100%; }
+#count { align-self: center; }
+.tier { margin-block: .65rem; border: 1px solid var(--line); background: var(--card); }
+.tier h3 { margin: 0; padding: .55rem .8rem; background: var(--tier-color, var(--paper)); }
+.tierbody { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); gap: .5rem; padding: .6rem; }
+.team { line-height: 1.3; }
+.tag { display: inline-block; min-width: 1.7rem; padding: .1rem .25rem; text-align: center; font-weight: 750; background: var(--tier-color, var(--paper)); }
+.research-panel .panel { margin-top: .9rem; }
+th { white-space: nowrap; }
+td { min-width: 4.25rem; }
+td button { min-width: min(10rem, 48vw); }
+dialog {
+  width: min(39rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  overflow: auto;
+  padding: clamp(.75rem, 4vw, 1.4rem);
+  border: 1px solid var(--control);
+  border-top: 5px solid var(--red);
+  color: var(--ink);
+  background: var(--card);
+}
+dialog::backdrop { background: rgb(28 28 28 / 65%); }
+dialog .metrics { margin-block: .85rem; }
+dialog .close { display: block; margin-inline-start: auto; }
+@media (max-width: 525px) { .field { flex: 1 1 9rem; min-width: 0; } }

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Estimate the time and money you plan to put into a modelling project and find relevant safety guidance.">
+  <title>Modelling Burden Calculator · Blood Tax</title>
+  <link rel="stylesheet" href="../../assets/resources.css">
+  <link rel="stylesheet" href="./calculator.css">
+  <script type="module" src="./calculator.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap topline">
+      <a class="brand" href="../../"><span class="logo" aria-hidden="true"></span> BLOOD TAX</a>
+      <nav aria-label="Resources"><a href="../../">Hobby Hazard Atlas</a><a href="../../build/">Build Companion</a></nav>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <section class="intro">
+      <h1>Modelling Burden Calculator</h1>
+      <p>Estimate what a modelling project could take in time and money, then find safety guidance for the tasks you plan to do.</p>
+      <p id="teamcontext" class="note" hidden></p>
+      <div class="actions" id="input-actions" hidden>
+        <button id="example" type="button">Load illustrative example</button>
+        <button id="reset" type="button">Clear inputs</button>
+        <a class="estimate-jump" href="#estimate-title">View estimate</a>
+      </div>
+    </section>
+    <noscript><p>The calculator needs JavaScript. <a href="../../">Browse modelling guidance in the Hobby Hazard Atlas.</a></p></noscript>
+    <div class="calculator" id="calculator" hidden>
+      <form class="panel" id="estimator" autocomplete="off" novalidate>
+        <h2>Project inputs</h2>
+        <p class="note" id="input-note">Blank cost and time fields contribute zero. Actual labour may still be unknown. Enter spending in USD.</p>
+        <div class="fields">
+          <label>Scenario name <input id="scenario" maxlength="80"></label>
+          <label>Intended months of use or participation <input id="months" type="number" min="1" step="1" inputmode="numeric" aria-describedby="horizon-note"></label>
+        </div>
+        <p id="horizon-note" class="note">Enter a positive whole-month horizon for totals and monthly averages.</p>
+        <fieldset>
+          <legend>Upfront spending</legend>
+          <div class="fields">
+            <label>Baseline kits <input id="base" type="number" min="0" step="any"></label>
+            <label>Extra models <input id="extra" type="number" min="0" step="any"></label>
+            <label>Tools and supplies <input id="tools" type="number" min="0" step="any"></label>
+            <label>Commission or outsourced work <input id="commission" type="number" min="0" step="any"></label>
+            <label>Rules or other costs <input id="other" type="number" min="0" step="any"></label>
+            <label>Creative materials <input id="creativecash" type="number" min="0" step="any"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Initial modelling hours</legend>
+          <div class="fields">
+            <label>Assembly and preparation <input id="assembly" type="number" min="0" step="any"></label>
+            <label>Painting and finishing <input id="paint" type="number" min="0" step="any"></label>
+            <label>Extra builds <input id="extrahrs" type="number" min="0" step="any"></label>
+            <label>Magnetising or conversion <input id="modify" type="number" min="0" step="any"></label>
+            <label>Creative work or dioramas <input id="creativehrs" type="number" min="0" step="any"></label>
+            <label>Delegated hours, if known <input id="delegated" type="number" min="0" step="any"></label>
+          </div>
+          <p class="note">Count each hour once, even when purposes overlap. Delegation can shift the work to someone else.</p>
+        </fieldset>
+        <fieldset>
+          <legend>Continuing work</legend>
+          <div class="fields">
+            <label>Additional spend per month <input id="monthlycash" type="number" min="0" step="any"></label>
+            <label>Maintenance hours per month <input id="monthlyhrs" type="number" min="0" step="any"></label>
+          </div>
+        </fieldset>
+        <details id="shared-inputs">
+          <summary>Shared terrain or infrastructure</summary>
+          <div class="fields">
+            <label>Total shared cost <input id="shared" type="number" min="0" step="any"></label>
+            <label>People splitting the cost <input id="people" type="number" min="1" step="1" inputmode="numeric"></label>
+            <label>Group terrain hours, if known <input id="terrainhrs" type="number" min="0" step="any"></label>
+          </div>
+          <p class="note">Enter shared purchases here only. Enter total group hours separately from your own hours.</p>
+        </details>
+      </form>
+
+      <div class="estimate-column">
+        <section class="panel" aria-labelledby="estimate-title">
+          <h2 id="estimate-title" tabindex="-1">Your estimate</h2>
+          <p id="errors" class="error" role="status" hidden></p>
+          <dl class="metrics" id="totals"></dl>
+          <details>
+            <summary>Monthly averages and itemised totals</summary>
+            <dl class="breakdown" id="breakdown"></dl>
+          </details>
+          <div class="actions">
+            <button class="primary" id="save" type="button">Save as comparison A</button>
+            <button id="copy" type="button">Copy estimate</button>
+          </div>
+          <p id="status" class="note" role="status"></p>
+          <label id="copy-fallback" hidden>Estimate text <textarea id="copy-text" readonly rows="8"></textarea></label>
+        </section>
+        <section class="panel" id="compare" aria-labelledby="compare-title" hidden>
+          <h2 id="compare-title">Compare saved A with current B</h2>
+          <p class="note">Edit the inputs to model an alternative. Compare scenarios with the same period and target build coverage.</p>
+          <label class="check"><input type="checkbox" id="coverage"> Both scenarios cover the same build options</label>
+          <p class="note" id="compare-note" role="status"></p>
+          <div class="tablewrap" tabindex="0" role="region" aria-label="Scenario comparison table">
+            <table>
+              <thead><tr><th scope="col">Measure</th><th scope="col">Saved A</th><th scope="col">Current B</th><th scope="col">B − A</th></tr></thead>
+              <tbody id="comparebody"></tbody>
+            </table>
+          </div>
+          <button id="cleara" type="button">Clear comparison</button>
+        </section>
+        <section class="panel" aria-labelledby="guidance-title">
+          <h2 id="guidance-title">Relevant safety guidance</h2>
+          <p class="note">Use the Atlas for the tasks you plan. Task time does not quantify exposure or injury risk.</p>
+          <details>
+            <summary>Choose activities for more guidance</summary>
+            <label class="check"><input type="checkbox" value="assembly"> Assembly and preparation</label>
+            <label class="check"><input type="checkbox" value="resin"> Resin preparation or sanding</label>
+            <label class="check"><input type="checkbox" value="glue"> Gluing or adhesive use when magnetising</label>
+            <label class="check"><input type="checkbox" value="paint"> Painting or close bench work</label>
+            <label class="check"><input type="checkbox" value="spray"> Aerosol priming or airbrushing</label>
+            <label class="check"><input type="checkbox" value="drill"> Drilling</label>
+            <p class="note">For scenic work, choose the tasks and materials that apply.</p>
+          </details>
+          <ul class="links" id="guidance"></ul>
+          <p id="drill-note" class="note" hidden>The Atlas has no dedicated drilling guide.</p>
+          <p id="guidance-empty" class="note">Enter assembly or painting hours, or select activities to see matched topics.</p>
+        </section>
+      </div>
+    </div>
+    <details>
+      <summary>How the calculator works</summary>
+      <p>Upfront spending adds purchases, commissions and your share of any group cost. Your share is the shared total divided by the number of people splitting it. Total spending adds monthly spending multiplied by the intended months. Total personal hours add monthly maintenance multiplied by the intended months to your initial hours. Monthly averages divide those totals by the same horizon. Delegated and group hours are shown separately.</p>
+      <p>The calculator uses your estimates. Modelling can be part of the enjoyment of a project. Inputs and comparisons stay in page memory and clear when you reload. Nothing is sent for research or analytics.</p>
+    </details>
+  </main>
+  <footer class="wrap foot"><span>Blood Tax</span><a href="../../research/cost-of-keeping-up/">The Cost of Keeping Up · Kill Team research preview</a></footer>
+</body>
+</html>

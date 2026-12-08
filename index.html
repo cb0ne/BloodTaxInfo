@@ -144,6 +144,10 @@ function browse(mode) {
     <h1>Hobby Hazard Atlas</h1><p>Pick an activity to see what can go wrong at each step, what you can change, and where the guidance comes from.</p>
     <div class="actions"><a class="button primary" href="#choose-activity">Choose an activity</a><a href="#A01">See an example: Sprue clipping</a></div>
     </div><div class="hero-art">${icon("A01")}</div></section>
+    <nav class="actions" aria-label="More Blood Tax resources">
+    <a href="./tools/modelling-burden/">Modelling Burden Calculator</a>
+    <a href="./research/cost-of-keeping-up/">The Cost of Keeping Up <small>(research preview)</small></a>
+    </nav>
     <section class="browse" aria-label="Browse the Atlas"><nav class="tabs" aria-label="Browse by">
     ${Object.entries(modes).map(([key, value]) => `<a href="#${key}" ${key === mode ? 'aria-current="page"' : ""}>${value.label}</a>`).join("")}
     </nav><div class="filters"><label class="searchfield">Search the whole Atlas<input type="search" id="search" value="${esc(state.query)}" placeholder="Try dust, sprue or cement"></label>

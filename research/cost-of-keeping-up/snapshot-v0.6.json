@@ -1,0 +1,928 @@
+{
+  "version": "0.6",
+  "date": "2026-12-08",
+  "buildTiers": {
+    "S": {
+      "color": "#b5caa5",
+      "title": "Materially complete",
+      "rule": "No identified material loadout trade-off for competitive options."
+    },
+    "A": {
+      "color": "#ced6a4",
+      "title": "Limited trade-offs",
+      "rule": "Broad coverage from standard kit; minor residual constraints."
+    },
+    "B": {
+      "color": "#dfca92",
+      "title": "Assembly decisions",
+      "rule": "Meaningful trade-offs; supplied bodies may cover many relevant options."
+    },
+    "C": {
+      "color": "#dfae88",
+      "title": "Expansion incentive",
+      "rule": "Additional purchases or modification may support relevant options."
+    },
+    "D": {
+      "color": "#ce9292",
+      "title": "Substantial expansion",
+      "rule": "Broad coverage may require several kits or extensive modification."
+    }
+  },
+  "teams": {
+    "exaction-squad": {
+      "name": "Exaction Squad",
+      "buildTier": "C",
+      "family": "Other",
+      "rationale": "Alternative gunners and Subductor compositions.",
+      "evidence": {
+        "confidence": "Low",
+        "sources": [],
+        "origin": "Carried forward from v0.3; not a new kit audit"
+      }
+    },
+    "farstalker-kinband": {
+      "name": "Farstalker Kinband",
+      "buildTier": "B",
+      "family": "Other",
+      "rationale": "Alternative weapon builds; baseline model count matters.",
+      "evidence": {
+        "confidence": "Low",
+        "sources": [],
+        "origin": "Carried forward from v0.3; not a new kit audit"
+      }
+    },
+    "fellgor-ravagers": {
+      "name": "Fellgor Ravagers",
+      "buildTier": "A",
+      "family": "Other",
+      "rationale": "Ten-body kit accommodates the named specialists; Ironhorn weapon options and warrior substitutions create limited residual flexibility.",
+      "evidence": {
+        "confidence": "Moderate",
+        "sources": [
+          "https://www.warhammer-community.com/en-us/articles/qlu1xaks/sunday-preview-kill-team-gets-brutal-and-cunning/",
+          "https://ktdash.app/killteams/CHAOS-FELL",
+          "https://www.reddit.com/r/killteam/comments/1oqw08l/one_box_teams/"
+        ],
+        "origin": "v0.4 desk review"
+      }
+    },
+    "hand-of-the-archon": {
+      "name": "Hand of the Archon",
+      "buildTier": "B",
+      "family": "Other",
+      "rationale": "One kit supplies the specialist bodies, but alternative leader and gunner weapons create permanent build choices. Full flexibility may require extra bodies; stock is assessed separately.",
+      "evidence": {
+        "confidence": "Moderate",
+        "sources": [
+          "https://sectorhungaricus.hu/en/kill-team/choose-a-team/",
+          "https://www.reddit.com/r/killteam/comments/1oqw08l/one_box_teams/"
+        ],
+        "origin": "v0.4 desk review"
+      }
+    },
+    "hearthkyn-salvagers": {
+      "name": "Hearthkyn Salvagers",
+      "buildTier": "C",
+      "family": "Other",
+      "rationale": "Multiple gunner weapons and specialist/basic warrior choices compete for ten bodies. Expanding beyond a legal one-box build may require spare bodies or reversible builds.",
+      "evidence": {
+        "confidence": "Moderate",
+        "sources": [
+          "https://ktdash.app/killteams/VOT-HKS",
+          "https://www.reddit.com/r/killteam/comments/1oqw08l/one_box_teams/"
+        ],
+        "origin": "v0.4 desk review"
+      }
+    },
+    "hierotek-circle": {
+      "name": "Hierotek Circle",
+      "buildTier": "D",
+      "family": "Other",
+      "rationale": "Different Cryptek leaders are separate model types; Immortal/Deathmark and specialist builds compete for infantry bodies. Broad physical coverage extends substantially beyond the standard Technomancer kit.",
+      "evidence": {
+        "confidence": "Moderate",
+        "sources": [
+          "https://www.warhammer-community.com/en-gb/articles/qlu1xaks/saturday-pre-orders-get-sneaking-and-smashing-with-the-new-kill-team-expansion/",
+          "https://sectorhungaricus.hu/en/kill-team/choose-a-team/"
+        ],
+        "origin": "v0.4 desk review"
+      }
+    },
+    "imperial-navy-breachers": {
+      "name": "Imperial Navy Breachers",
+      "buildTier": "C",
+      "family": "Other",
+      "rationale": "Alternative gunner weapons and Armsman versus support composition create additional body requirements. Community reports a second gunner conversion or expansion; competitive necessity not established.",
+      "evidence": {
+        "confidence": "Moderate",
+        "sources": [
+          "https://www.reddit.com/r/killteam/comments/1oqw08l/one_box_teams/",
+          "https://sectorhungaricus.hu/en/kill-team/choose-a-team/"
+        ],
+        "origin": "v0.4 desk review"
+      }
+    },
+    "kasrkin": {
+      "name": "Kasrkin",
+      "buildTier": "C",
+      "family": "Other",
+      "rationale": "Ten bodies with multiple gunner and Sergeant weapon alternatives; additional models or modification can extend configuration coverage beyond a conventional one-box roster.",
+      "evidence": {
+        "confidence": "Moderate",
+        "sources": [
+          "https://ktdash.app/killteams/IMP-KAS",
+          "https://www.reddit.com/r/killteam/comments/1oqw08l/one_box_teams/"
+        ],
+        "origin": "v0.4 desk review"
+      }
+    },
+    "blades-of-khaine": {
+      "name": "Blades of Khaine",
+      "buildTier": "D",
+      "family": "Other",
+      "rationale": "Multiple Aspect Warrior products support broader composition choices.",
+      "evidence": {
+        "confidence": "Moderate",
+        "sources": [
+          "https://sectorhungaricus.hu/en/kill-team/choose-a-team/"
+        ],
+        "origin": "Carried forward from v0.3; not a new kit audit"
+      }
+    },
+    "brood-brothers": {
+      "name": "Brood Brothers",
+      "buildTier": "D",
+      "family": "Other",
+      "rationale": "Alternative gunner and leader weapons plus optional Broodcoven leaders and other separately sourced operatives create a broad multi-product flexibility burden. Common baseline builds need not contain every option.",
+      "evidence": {
+        "confidence": "Moderate",
+        "sources": [
+          "https://ktdash.app/killteams/TYR-BBRO",
+          "https://sectorhungaricus.hu/en/kill-team/choose-a-team/",
+          "https://www.reddit.com/r/killteam/comments/1oqw08l/one_box_teams/"
+        ],
+        "origin": "v0.4 desk review"
+      }
+    },
+    "chaos-cult": {
+      "name": "Chaos Cult",
+      "buildTier": "S",
+      "family": "Other",
+      "rationale": "Fixed starting roles and mutation models; gifts are selected through rules. Three product types (Cultists, Accursed Cultists, Dark Commune) make baseline acquisition and assembly substantial, but that is not an incremental loadout premium.",
+      "evidence": {
+        "confidence": "Moderate",
+        "sources": [
+          "https://www.warhammer-community.com/en-gb/articles/qxy8w6Z6/chaos-kill-teams-let-the-galaxy-burn/",
+          "https://sectorhungaricus.hu/en/kill-team/choose-a-team/"
+        ],
+        "origin": "v0.4 desk review"
+      }
+    },
+    "hernkyn-yaegirs": {
+      "name": "Hernkyn Yaegirs",
+      "buildTier": "A",
+      "family": "Other",
+      "rationale": "Candidate one-box coverage with some assembly decisions.",
+      "evidence": {
+        "confidence": "Low",
+        "sources": [],
+        "origin": "Carried forward from v0.3; not a new kit audit"
+      }
+    },
+    "inquisitorial-agents": {
+      "name": "Inquisitorial Agents",
+      "buildTier": "D",
+      "family": "Other",
+      "rationale": "Alternative specialists and requisitioned operatives may require additional kits.",
+      "evidence": {
+        "confidence": "Moderate",
+        "sources": [
+          "https://sectorhungaricus.hu/en/kill-team/choose-a-team/",
+          "https://www.reddit.com/r/killteam/comments/1oqw08l/one_box_teams/"
+        ],
+        "origin": "Carried forward from v0.3; not a new kit audit"
+      }
+    },
+    "mandrakes": {
+      "name": "Mandrakes",
+      "buildTier": "S",
+      "family": "Other",
+      "rationale": "Candidate one-box specialist coverage; custom proxies can add discretionary work.",
+      "evidence": {
+        "confidence": "Low",
+        "sources": [],
+        "origin": "Carried forward from v0.3; not a new kit audit"
+      }
+    },
+    "nemesis-claw": {
+      "name": "Nemesis Claw",
+      "buildTier": "B",
+      "family": "Heretic Astartes",
+      "rationale": "Surplus bodies may accommodate alternative gunner and leader builds.",
+      "evidence": {
+        "confidence": "Low",
+        "sources": [],
+        "origin": "Carried forward from v0.3; not a new kit audit"
+      }
+    },
+    "scout-squad": {
+      "name": "Scout Squad",
+      "buildTier": "A",
+      "family": "Loyalist Astartes",
+      "rationale": "Two repeated five-model sprues support all named specialist roles and multiple weapon choices; residual constraints concern preferred warrior/leader mix rather than an inherent second-box requirement.",
+      "evidence": {
+        "confidence": "Moderate",
+        "sources": [
+          "https://www.warhammer-community.com/en-gb/articles/dd1aYLCB/space-marine-scout-squad-kit-focus-anatomy-of-a-novitiate/"
+        ],
+        "origin": "v0.4 desk review"
+      }
+    },
+    "angels-of-death": {
+      "name": "Angels of Death",
+      "buildTier": "C",
+      "family": "Loyalist Astartes",
+      "rationale": "Alternative Intercessor and specialist configurations may require extra bodies.",
+      "evidence": {
+        "confidence": "Low",
+        "sources": [],
+        "origin": "Carried forward from v0.3; not a new kit audit"
+      }
+    },
+    "battleclade": {
+      "name": "Battleclade",
+      "buildTier": "B",
+      "family": "Other",
+      "rationale": "Alternative servitor weapons; rules may partially decouple equipment.",
+      "evidence": {
+        "confidence": "Low",
+        "sources": [],
+        "origin": "Carried forward from v0.3; not a new kit audit"
+      }
+    },
+    "goremongers": {
+      "name": "Goremongers",
+      "buildTier": "S",
+      "family": "Other",
+      "rationale": "Eight-model kit supports named specialists; little identified material loadout choice. Additional Aspirants are not assumed competitively required.",
+      "evidence": {
+        "confidence": "Moderate",
+        "sources": [
+          "https://ktdash.app/killteams/CHAOS-GORE",
+          "https://www.reddit.com/r/killteam/comments/1oqw08l/one_box_teams/"
+        ],
+        "origin": "v0.4 desk review"
+      }
+    },
+    "plague-marines": {
+      "name": "Plague Marines",
+      "buildTier": "S",
+      "family": "Heretic Astartes",
+      "rationale": "Dedicated starter-set sculpts cover the fixed six-operative selection; little identified incremental loadout labour. Starter-set acquisition and product sourcing remain separate.",
+      "evidence": {
+        "confidence": "Moderate",
+        "sources": [
+          "https://www.reddit.com/r/killteam/comments/1oqw08l/one_box_teams/",
+          "https://sectorhungaricus.hu/en/kill-team/choose-a-team/"
+        ],
+        "origin": "v0.4 desk review"
+      }
+    },
+    "ratlings": {
+      "name": "Ratlings",
+      "buildTier": "C",
+      "family": "Other",
+      "rationale": "Standard kit covers small specialists; optional Ogryn/Bullgryn and alternative loadouts require separately sourced bodies to realise mixed compositions. Pure Ratling entry is distinct.",
+      "evidence": {
+        "confidence": "Moderate",
+        "sources": [
+          "https://ktdash.app/killteams/IMP-RAT",
+          "https://www.warhammer-community.com/en-gb/articles/vwginx7i/saturday-pre-orders-faith-and-fury-come-to-kill-team/",
+          "https://sectorhungaricus.hu/en/kill-team/choose-a-team/"
+        ],
+        "origin": "v0.4 desk review"
+      }
+    },
+    "raveners": {
+      "name": "Raveners",
+      "buildTier": "S",
+      "family": "Other",
+      "rationale": "Candidate fixed-configuration five-operative team; verify sprues.",
+      "evidence": {
+        "confidence": "Low",
+        "sources": [],
+        "origin": "Carried forward from v0.3; not a new kit audit"
+      }
+    },
+    "sanctifiers": {
+      "name": "Sanctifiers",
+      "buildTier": "B",
+      "family": "Other",
+      "rationale": "Eleven-model kit supplies specialists but alternative Missionary builds and Preacher composition may create residual choices. Extent of expansion for competitive coverage is unresolved.",
+      "evidence": {
+        "confidence": "Low",
+        "sources": [
+          "https://ktdash.app/killteams/IMP-SANC",
+          "https://www.battlehammer.com/products/kill-team-sanctifiers",
+          "https://www.reddit.com/r/killteam/comments/1oqw08l/one_box_teams/"
+        ],
+        "origin": "v0.4 desk review"
+      }
+    },
+    "tempestus-aquilons": {
+      "name": "Tempestus Aquilons",
+      "buildTier": "B",
+      "family": "Other",
+      "rationale": "One kit is broadly playable, with Tempestor equipment, melta/plasma gunners and servo-sentry weapon choices. Verify whether interchangeable parts or extra bodies are needed for full coverage.",
+      "evidence": {
+        "confidence": "Moderate",
+        "sources": [
+          "https://ktdash.app/killteams/IMP-TEMPAQ",
+          "https://www.reddit.com/r/killteam/comments/1oqw08l/one_box_teams/"
+        ],
+        "origin": "v0.4 desk review"
+      }
+    },
+    "vespid-stingwings": {
+      "name": "Vespid Stingwings",
+      "buildTier": "S",
+      "family": "Other",
+      "rationale": "One-box specialist coverage is reported, with no identified materially exclusive core weapon alternatives. Extra warriors or scenic conversions are outside this reference scenario.",
+      "evidence": {
+        "confidence": "Moderate",
+        "sources": [
+          "https://www.reddit.com/r/killteam/comments/1oqw08l/one_box_teams/",
+          "https://sectorhungaricus.hu/en/kill-team/choose-a-team/"
+        ],
+        "origin": "v0.4 desk review"
+      }
+    },
+    "wrecka-krew": {
+      "name": "Wrecka Krew",
+      "buildTier": "C",
+      "family": "Other",
+      "rationale": "Different melee and ranged specialists, basic fighters/gunners and leader weapons compete for supplied Ork bodies. Additional bodies or magnetising can extend matchup coverage.",
+      "evidence": {
+        "confidence": "Moderate",
+        "sources": [
+          "https://www.warhammer-community.com/en-gb/articles/vwginx7i/saturday-pre-orders-faith-and-fury-come-to-kill-team/",
+          "https://www.reddit.com/r/killteam/comments/1pt0bsn/what_is_the_meta_build_for_wrecka_krew/"
+        ],
+        "origin": "v0.4 desk review"
+      }
+    },
+    "canoptek-circle": {
+      "name": "Canoptek Circle",
+      "buildTier": "A",
+      "family": "Other",
+      "rationale": "Candidate lower flexibility burden; assembly complexity not audited.",
+      "evidence": {
+        "confidence": "Low",
+        "sources": [],
+        "origin": "Carried forward from v0.3; not a new kit audit"
+      }
+    },
+    "celestian-insidiants": {
+      "name": "Celestian Insidiants",
+      "buildTier": "B",
+      "family": "Other",
+      "rationale": "Ten supplied bodies support broad specialist coverage for nine fielded; Superior weapons and alternative specialist/warrior compositions introduce residual build choices. Extreme warrior-heavy lists are not assumed essential.",
+      "evidence": {
+        "confidence": "Moderate",
+        "sources": [
+          "https://spruesandbrews.com/2026/01/24/kill-team-shadowhunt-review-and-unboxing-warhammer-40k/",
+          "https://www.reddit.com/r/killteam/comments/1y9uhi3/celestian_insidiants_list_building/"
+        ],
+        "origin": "v0.4 desk review"
+      }
+    },
+    "deathwatch": {
+      "name": "Deathwatch",
+      "buildTier": "D",
+      "family": "Loyalist Astartes",
+      "rationale": "Five bodies and eleven specialist builds; up to three identical boxes for complete permanent coverage.",
+      "evidence": {
+        "confidence": "Moderate",
+        "sources": [
+          "https://www.warhammer-community.com/en-gb/articles/8lkeojyq/saturday-pre-order-scouts-and-stealth-suits-sneak-into-kill-team/"
+        ],
+        "origin": "Carried forward from v0.3; not a new kit audit"
+      }
+    },
+    "exodite-dragon-masters": {
+      "name": "Exodite Dragon Masters",
+      "buildTier": "S",
+      "family": "Other",
+      "rationale": "Five fixed bodies; selectable abilities do not require alternative physical loadouts. Geometry and baseline complexity remain separate.",
+      "evidence": {
+        "confidence": "Moderate",
+        "sources": [
+          "https://www.warhammer-community.com/en-gb/articles/sjakqi0j/how-do-exodite-dragon-masters-fight-in-kill-team/"
+        ],
+        "origin": "Carried forward from v0.3; not a new kit audit"
+      }
+    },
+    "murderwing": {
+      "name": "Murderwing",
+      "buildTier": "C",
+      "family": "Heretic Astartes",
+      "rationale": "Alternative Raptor/specialist composition and Chaos Lord equipment create reasons to source additional bodies; community build planning documents expansion beyond one kit.",
+      "evidence": {
+        "confidence": "Moderate",
+        "sources": [
+          "https://spruesandbrews.com/2026/01/24/kill-team-shadowhunt-review-and-unboxing-warhammer-40k/",
+          "https://www.reddit.com/r/killteam/comments/1qybsmt/psa_costefficient_way_to_build_murderwing_with_1x/",
+          "https://sectorhungaricus.hu/en/kill-team/choose-a-team/"
+        ],
+        "origin": "v0.4 desk review"
+      }
+    },
+    "spectre-squad": {
+      "name": "Spectre Squad",
+      "buildTier": "B",
+      "family": "Other",
+      "rationale": "Ten human bodies and a vox-relay beacon; alternative gunner weapons and trooper weapon profiles create build choices. Broad one-kit coverage is plausible; verify body conflicts.",
+      "evidence": {
+        "confidence": "Moderate",
+        "sources": [
+          "https://taleofpainters.com/2026/05/red-terror-respawned-kill-team-terror-on-devlan-unboxing/",
+          "https://ktdash.app/killteams/IMP-SPECT"
+        ],
+        "origin": "v0.4 desk review"
+      }
+    },
+    "wolf-scouts": {
+      "name": "Wolf Scouts",
+      "buildTier": "C",
+      "family": "Loyalist Astartes",
+      "rationale": "Five Scout bodies plus wolf, against seven Scout operative types; specialist alternatives compete for the limited bodies. Additional Scouts or modification extend coverage.",
+      "evidence": {
+        "confidence": "Moderate",
+        "sources": [
+          "https://www.tabletopbattles.com/kill-team-dead-silence-wolf-scouts-kill-team-review",
+          "https://www.warhammer-community.com/en-gb/articles/8lkeojyq/saturday-pre-order-scouts-and-stealth-suits-sneak-into-kill-team/"
+        ],
+        "origin": "v0.4 desk review"
+      }
+    },
+    "xv26-stealth-battlesuits": {
+      "name": "XV26 Stealth Battlesuits",
+      "buildTier": "C",
+      "family": "Other",
+      "rationale": "Alternative fusion and burst cannon configurations.",
+      "evidence": {
+        "confidence": "Low",
+        "sources": [],
+        "origin": "Carried forward from v0.3; not a new kit audit"
+      }
+    },
+    "legion-of-the-damned": {
+      "name": "Legion of the Damned",
+      "buildTier": "A",
+      "family": "Loyalist Astartes",
+      "rationale": "Pre-release review reports that ten supplied bodies cover the specialist roles aside from special-weapon alternatives. Eight fielded; verify leader choices and actual kit after release.",
+      "evidence": {
+        "confidence": "Low",
+        "sources": [
+          "https://spruesandbrews.com/2026/12/05/kill-team-armageddon-unboxing-and-review-warhammer-40000/"
+        ],
+        "origin": "v0.4 desk review"
+      }
+    },
+    "ork-nobz-mob": {
+      "name": "Ork Nobz Mob",
+      "buildTier": "D",
+      "family": "Other",
+      "rationale": "Five Nobz plus three Grots; four selectable Nob slots after the Killa Boss draw from five specialists and basic Nob options. Broad coverage may need multiple sets or extensive reversible assembly. Pre-release inference; no competitive necessity established.",
+      "evidence": {
+        "confidence": "Low",
+        "sources": [
+          "https://spruesandbrews.com/2026/12/05/kill-team-armageddon-unboxing-and-review-warhammer-40000/",
+          "https://www.warhammer-community.com/en-gb/articles/1ddtlkam/just-another-kill-team-podcast-chat-armageddon/"
+        ],
+        "origin": "v0.4 desk review"
+      }
+    }
+  },
+  "worlds": {
+    "startDate": "2026-12-03",
+    "endDate": "2026-12-06",
+    "records": {
+      "exaction-squad": {
+        "entrants": 6,
+        "winPercent": 59.4,
+        "bracket": 3,
+        "placement": null
+      },
+      "xv26-stealth-battlesuits": {
+        "entrants": 4,
+        "winPercent": 56.8,
+        "bracket": 0,
+        "placement": null
+      },
+      "nemesis-claw": {
+        "entrants": 20,
+        "winPercent": 56.6,
+        "bracket": 2,
+        "placement": null
+      },
+      "hand-of-the-archon": {
+        "entrants": 7,
+        "winPercent": 55.9,
+        "bracket": 0,
+        "placement": null
+      },
+      "spectre-squad": {
+        "entrants": 6,
+        "winPercent": 55.5,
+        "bracket": 2,
+        "placement": null
+      },
+      "fellgor-ravagers": {
+        "entrants": 3,
+        "winPercent": 54.5,
+        "bracket": 0,
+        "placement": null
+      },
+      "farstalker-kinband": {
+        "entrants": 7,
+        "winPercent": 54,
+        "bracket": 2,
+        "placement": 3
+      },
+      "battleclade": {
+        "entrants": 10,
+        "winPercent": 53.9,
+        "bracket": 2,
+        "placement": null
+      },
+      "chaos-cult": {
+        "entrants": 8,
+        "winPercent": 53.5,
+        "bracket": 1,
+        "placement": 7
+      },
+      "blades-of-khaine": {
+        "entrants": 15,
+        "winPercent": 53.2,
+        "bracket": 3,
+        "placement": null
+      },
+      "plague-marines": {
+        "entrants": 9,
+        "winPercent": 53.1,
+        "bracket": 0,
+        "placement": null
+      },
+      "hernkyn-yaegirs": {
+        "entrants": 8,
+        "winPercent": 53,
+        "bracket": 1,
+        "placement": 1
+      },
+      "wrecka-krew": {
+        "entrants": 10,
+        "winPercent": 52.8,
+        "bracket": 0,
+        "placement": null
+      },
+      "deathwatch": {
+        "entrants": 13,
+        "winPercent": 52.6,
+        "bracket": 1,
+        "placement": null
+      },
+      "mandrakes": {
+        "entrants": 10,
+        "winPercent": 52.5,
+        "bracket": 2,
+        "placement": 4
+      },
+      "inquisitorial-agents": {
+        "entrants": 10,
+        "winPercent": 52.4,
+        "bracket": 0,
+        "placement": null
+      },
+      "tempestus-aquilons": {
+        "entrants": 5,
+        "winPercent": 50,
+        "bracket": 1,
+        "placement": null
+      },
+      "ratlings": {
+        "entrants": 3,
+        "winPercent": 50,
+        "bracket": 1,
+        "placement": 9
+      },
+      "vespid-stingwings": {
+        "entrants": 7,
+        "winPercent": 48.5,
+        "bracket": 1,
+        "placement": null
+      },
+      "exodite-dragon-masters": {
+        "entrants": 6,
+        "winPercent": 48.5,
+        "bracket": 1,
+        "placement": 8
+      },
+      "hierotek-circle": {
+        "entrants": 3,
+        "winPercent": 48.5,
+        "bracket": 1,
+        "placement": null
+      },
+      "celestian-insidiants": {
+        "entrants": 21,
+        "winPercent": 47.7,
+        "bracket": 0,
+        "placement": null
+      },
+      "goremongers": {
+        "entrants": 15,
+        "winPercent": 47.3,
+        "bracket": 1,
+        "placement": null
+      },
+      "sanctifiers": {
+        "entrants": 8,
+        "winPercent": 47.2,
+        "bracket": 3,
+        "placement": 6
+      },
+      "wolf-scouts": {
+        "entrants": 18,
+        "winPercent": 46.6,
+        "bracket": 2,
+        "placement": 5
+      },
+      "brood-brothers": {
+        "entrants": 7,
+        "winPercent": 46.1,
+        "bracket": 0,
+        "placement": null
+      },
+      "angels-of-death": {
+        "entrants": 14,
+        "winPercent": 45.6,
+        "bracket": 1,
+        "placement": 2
+      },
+      "murderwing": {
+        "entrants": 21,
+        "winPercent": 44.6,
+        "bracket": 1,
+        "placement": null
+      },
+      "canoptek-circle": {
+        "entrants": 7,
+        "winPercent": 42,
+        "bracket": 0,
+        "placement": null
+      },
+      "raveners": {
+        "entrants": 11,
+        "winPercent": 40.4,
+        "bracket": 0,
+        "placement": null
+      },
+      "hearthkyn-salvagers": {
+        "entrants": 1,
+        "winPercent": 36.4,
+        "bracket": 0,
+        "placement": null
+      },
+      "scout-squad": {
+        "entrants": 2,
+        "winPercent": 34.1,
+        "bracket": 0,
+        "placement": null
+      },
+      "imperial-navy-breachers": {
+        "entrants": 1,
+        "winPercent": 31.8,
+        "bracket": 0,
+        "placement": null
+      }
+    }
+  },
+  "q3": {
+    "date": "2026-10-08",
+    "overallTiers": {
+      "exaction-squad": "A",
+      "xv26-stealth-battlesuits": "A",
+      "nemesis-claw": "A",
+      "hand-of-the-archon": "B",
+      "spectre-squad": "C",
+      "fellgor-ravagers": "B",
+      "farstalker-kinband": "A",
+      "battleclade": "B",
+      "chaos-cult": "A",
+      "blades-of-khaine": "A",
+      "plague-marines": "B",
+      "hernkyn-yaegirs": "C",
+      "wrecka-krew": "B",
+      "deathwatch": "B",
+      "mandrakes": "A",
+      "inquisitorial-agents": "S",
+      "tempestus-aquilons": "B",
+      "ratlings": "B",
+      "vespid-stingwings": "A",
+      "exodite-dragon-masters": "B",
+      "hierotek-circle": "B",
+      "celestian-insidiants": "A",
+      "goremongers": "S",
+      "sanctifiers": "A",
+      "wolf-scouts": "A",
+      "brood-brothers": "A",
+      "angels-of-death": "A",
+      "murderwing": "B",
+      "canoptek-circle": "S",
+      "raveners": "A",
+      "hearthkyn-salvagers": "A",
+      "scout-squad": "C",
+      "imperial-navy-breachers": "A"
+    }
+  },
+  "armageddon": {
+    "projectedLaunch": "2026-12-19",
+    "cohorts": {
+      "Gallowdark": 0,
+      "Bheta-Decima": 12,
+      "Volkus": 24,
+      "Tomb World": 36,
+      "Armageddon": 48
+    },
+    "records": {
+      "exaction-squad": {
+        "cohort": "Gallowdark",
+        "acquisitionObservation": "Not audited"
+      },
+      "farstalker-kinband": {
+        "cohort": "Gallowdark",
+        "acquisitionObservation": "Not audited"
+      },
+      "fellgor-ravagers": {
+        "cohort": "Gallowdark",
+        "acquisitionObservation": "Not audited"
+      },
+      "hand-of-the-archon": {
+        "cohort": "Gallowdark",
+        "acquisitionObservation": "Not audited"
+      },
+      "hearthkyn-salvagers": {
+        "cohort": "Gallowdark",
+        "acquisitionObservation": "Not audited"
+      },
+      "hierotek-circle": {
+        "cohort": "Gallowdark",
+        "acquisitionObservation": "Not audited"
+      },
+      "imperial-navy-breachers": {
+        "cohort": "Gallowdark",
+        "acquisitionObservation": "Not audited"
+      },
+      "kasrkin": {
+        "cohort": "Gallowdark",
+        "acquisitionObservation": "Not audited"
+      },
+      "blades-of-khaine": {
+        "cohort": "Bheta-Decima",
+        "acquisitionObservation": "Multiple SKU dependencies; current stock unknown"
+      },
+      "brood-brothers": {
+        "cohort": "Bheta-Decima",
+        "acquisitionObservation": "Not audited"
+      },
+      "chaos-cult": {
+        "cohort": "Bheta-Decima",
+        "acquisitionObservation": "Not audited"
+      },
+      "hernkyn-yaegirs": {
+        "cohort": "Bheta-Decima",
+        "acquisitionObservation": "Prior single-store in stock 6 Dec; $72 list (CMO)"
+      },
+      "inquisitorial-agents": {
+        "cohort": "Bheta-Decima",
+        "acquisitionObservation": "Not audited"
+      },
+      "mandrakes": {
+        "cohort": "Bheta-Decima",
+        "acquisitionObservation": "Prior single-store in stock 6 Dec; $84 list (CMO)"
+      },
+      "nemesis-claw": {
+        "cohort": "Bheta-Decima",
+        "acquisitionObservation": "$81 list (CMO); stock not checked"
+      },
+      "scout-squad": {
+        "cohort": "Bheta-Decima",
+        "acquisitionObservation": "$84 list (CMO); stock not checked"
+      },
+      "angels-of-death": {
+        "cohort": "Volkus",
+        "acquisitionObservation": "Prior single-store out of stock 6 Dec"
+      },
+      "battleclade": {
+        "cohort": "Volkus",
+        "acquisitionObservation": "Not audited"
+      },
+      "goremongers": {
+        "cohort": "Volkus",
+        "acquisitionObservation": "Not audited"
+      },
+      "plague-marines": {
+        "cohort": "Volkus",
+        "acquisitionObservation": "Not audited"
+      },
+      "ratlings": {
+        "cohort": "Volkus",
+        "acquisitionObservation": "Not audited"
+      },
+      "raveners": {
+        "cohort": "Volkus",
+        "acquisitionObservation": "Not audited"
+      },
+      "sanctifiers": {
+        "cohort": "Volkus",
+        "acquisitionObservation": "Not audited"
+      },
+      "tempestus-aquilons": {
+        "cohort": "Volkus",
+        "acquisitionObservation": "Not audited"
+      },
+      "vespid-stingwings": {
+        "cohort": "Volkus",
+        "acquisitionObservation": "Not audited"
+      },
+      "wrecka-krew": {
+        "cohort": "Volkus",
+        "acquisitionObservation": "Not audited"
+      },
+      "canoptek-circle": {
+        "cohort": "Tomb World",
+        "acquisitionObservation": "Not audited"
+      },
+      "celestian-insidiants": {
+        "cohort": "Tomb World",
+        "acquisitionObservation": "Not audited"
+      },
+      "deathwatch": {
+        "cohort": "Tomb World",
+        "acquisitionObservation": "Not audited"
+      },
+      "exodite-dragon-masters": {
+        "cohort": "Tomb World",
+        "acquisitionObservation": "Standalone preorder · $81 MSRP / $68.85 listed, FLG sold out"
+      },
+      "murderwing": {
+        "cohort": "Tomb World",
+        "acquisitionObservation": "Not audited"
+      },
+      "spectre-squad": {
+        "cohort": "Tomb World",
+        "acquisitionObservation": "Not audited"
+      },
+      "wolf-scouts": {
+        "cohort": "Tomb World",
+        "acquisitionObservation": "Not audited"
+      },
+      "xv26-stealth-battlesuits": {
+        "cohort": "Tomb World",
+        "acquisitionObservation": "Not audited"
+      },
+      "legion-of-the-damned": {
+        "cohort": "Armageddon",
+        "acquisitionObservation": "Bundle preorder · $240 MSRP / $204 listed; standalone TBA"
+      },
+      "ork-nobz-mob": {
+        "cohort": "Armageddon",
+        "acquisitionObservation": "Same shared bundle (do not double-count); standalone TBA"
+      }
+    }
+  },
+  "sources": {
+    "Can You Roll A Crit? · Q3 2026, 8 Oct 2026": "https://canyourollacrit.com/2026/10/08/kill-team-tier-list-q3-2026/",
+    "Frontline Gaming · Worlds Day 4, 6 Dec 2026": "https://store.frontlinegaming.org/blogs/news/flg-worlds-tracker-day-4-kill-team",
+    "Frontline Gaming · Worlds Day 3, 5 Dec 2026": "https://store.frontlinegaming.org/blogs/news/flg-worlds-tracker-day-3-kill-team",
+    "Warhammer Community · Deathwatch kit design": "https://www.warhammer-community.com/en-gb/articles/ernhblyw/the-new-deathwatch-kill-team-is-packed-with-specialists-and-shoulder-pads/",
+    "Warhammer Community · Exodite rules": "https://www.warhammer-community.com/en-gb/articles/sjakqi0j/how-do-exodite-dragon-masters-fight-in-kill-team/",
+    "Warhammer Community · Exodite boxed expansion": "https://www.warhammer-community.com/en-gb/articles/cfauyhwi/sunday-preview-exodites-leap-from-the-jungle/",
+    "Gamers Guild USA · scheduled standalone release": "https://www.gamersguildusa.com/products/warhammer-40k-kill-team-exodite-dragon-masters",
+    "Warhammer Community · Aeldari Kill Teams": "https://www.warhammer-community.com/en-gb/articles/3ZdZdi4d/kill-teams-of-the-aeldari-outwit-outmaneuver-and-overwhelm/",
+    "Warhammer Community · managing the range": "https://www.warhammer-community.com/en-gb/articles/oEk5abZ8/kill-team-managing-the-range-of-kill-teams-in-the-new-edition/",
+    "Community discussion · Exodite modelling incident": "https://www.reddit.com/r/killteam/comments/1yfhnux/my_own_perspective_on_the_exodite_modelling_issues/",
+    "Approved Ops announcement, Dec 4": "https://www.warhammer-community.com/en-gb/articles/kgxjgcwa/shake-up-your-games-with-kill-team-approved-ops-2026/",
+    "Balance update, Dec 2": "https://www.warhammer-community.com/en-gb/articles/nvmk1oyg/the-kill-team-rules-update-december-2026/",
+    "Bundle contents": "https://www.miniaturemarket.com/Kill-Team-Armageddon-Preorder/GW-103-10-2026",
+    "Advance build review": "https://spruesandbrews.com/2026/12/05/kill-team-armageddon-unboxing-and-review-warhammer-40000/",
+    "official-hosted community preview": "https://www.warhammer-community.com/en-gb/articles/1ddtlkam/just-another-kill-team-podcast-chat-armageddon/",
+    "Miniature Market": "https://www.miniaturemarket.com/Kill-Team-Armageddon-Preorder/GW-103-10-2026",
+    "CMO Games": "https://cmogames.com/kill-team-armageddon/",
+    "FLG preorders": "https://store.frontlinegaming.org/collections/pre-order",
+    "Official tournament companion, pp. 3–4": "https://assets.warhammer-community.com/eng_kt_approved_ops_2025_tournament_companion-vzhkxcroju-703pddn5jk.pdf",
+    "Community cohort tracker": "https://canishoot.it/rotation",
+    "Lifecycle policy": "https://www.warhammer-community.com/en-gb/articles/oEk5abZ8/kill-team-managing-the-range-of-kill-teams-in-the-new-edition/"
+  }
+}

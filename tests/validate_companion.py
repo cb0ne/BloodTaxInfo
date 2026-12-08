@@ -105,6 +105,10 @@ def main():
         activity = activities[jha["activityId"]]
         steps = {step["id"]: step for step in activity["steps"]}
         require(set(jha["taskIds"]) <= steps.keys(), f"{mission_id}: steps outside the activity")
+        require(
+            mission["prepareGuide"]["url"] in {BASE + "#" + task for task in jha["taskIds"]},
+            f"{mission_id}: prepare guide must lead to a mapped step",
+        )
         for field, records in (("hazards", hazards), ("controls", controls)):
             ids = set(jha[field[:-1] + "Ids"])
             mapped = {entry for task in jha["taskIds"] for entry in steps[task][field]}
