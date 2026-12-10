@@ -64,7 +64,8 @@ def dataset():
             total = None
             if baseline is not None and extra is not None and dmcc_status.endswith("_point"):
                 total = baseline + extra
-            coverage = measurement(total, dmcc_status, "baseline_plus_increment")
+            coverage_origin = "baseline_plus_increment" if total is not None else REFERENCE
+            coverage = measurement(total, dmcc_status, coverage_origin)
             increment = measurement(extra, dmcc_status, REFERENCE)
             if key == "blades_of_khaine" and unit == "models":
                 coverage.update(lowerBound=21, origin=GATE, scope="Rules only")

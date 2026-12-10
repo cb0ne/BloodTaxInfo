@@ -31,7 +31,7 @@
           "coverage": {
             "value": null,
             "status": "conditional_lower_bound",
-            "origin": "baseline_plus_increment"
+            "origin": "retrospective/reference.csv"
           },
           "additional": {
             "value": null,
@@ -138,7 +138,7 @@
           "coverage": {
             "value": null,
             "status": "conditional_lower_bound",
-            "origin": "baseline_plus_increment"
+            "origin": "retrospective/reference.csv"
           },
           "additional": {
             "value": null,
@@ -622,7 +622,7 @@
           "coverage": {
             "value": null,
             "status": "conditional_lower_bound",
-            "origin": "baseline_plus_increment"
+            "origin": "retrospective/reference.csv"
           },
           "additional": {
             "value": null,
