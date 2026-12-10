@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An independent, preliminary study of competitive modelling requirements in Kill Team.">
+  <meta name="description" content="An independent, exploratory study of the material requirements for entering Kill Team and covering its distinct legal configurations.">
   <title>The Cost of Keeping Up · Blood Tax</title>
   <link rel="stylesheet" href="../../assets/resources.css">
   <link rel="stylesheet" href="./research.css">
@@ -21,8 +21,7 @@
     <section class="intro">
       <p class="eyebrow">Exploratory research preview · December 2026</p>
       <h1>The Cost of Keeping Up</h1>
-      <p>How much extra modelling work does competitive flexibility require in Kill Team?</p>
-      <p>This preliminary desk review compares the extra purchases and build decisions needed for alternative operative configurations. Its reference case is a new player with no spare models, using standard retail kits, permanent assembly and an event-acceptable finish under relatively strict equipment and model-conformity requirements.</p>
+      <p>What does it take to build one legal Kill Team, and what extra products and figures are needed to cover its distinct legal configurations?</p>
       <details>
         <summary>Why modelling requirements matter</summary>
         <p>In organised Kill Team, WYSIWYG (What You See Is What You Get) connects visible equipment to its rules. Model geometry, finishing standards and conversion approval are distinct requirements. Selectable abilities can give some teams flexibility without extra models, while alternative physical builds can involve extra purchases, magnetising, conversions or rework.</p>
@@ -31,11 +30,42 @@
       <p><a href="../../tools/modelling-burden/">Estimate your own time and spending</a>
       </p>
     </section>
+    <section class="panel" aria-labelledby="update-title">
+      <h2 id="update-title">Research update · v0.7</h2>
+      <p>The 9 December 2026 audit covers 26 released teams listed in the December Classified companion. The projected 28-team Armageddon field in the historical explorer includes two announced teams outside this audit.</p>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="DMCC audit medians and denominators">
+        <table>
+          <thead>
+            <tr><th scope="col">Requirement</th><th scope="col">Median</th><th scope="col">Teams</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Baseline retail products</th><td>1</td><td>26 of 26</td></tr>
+            <tr><th scope="row">Additional retail products</th><td>1</td><td>23 of 26</td></tr>
+            <tr><th scope="row">Baseline physical models</th><td>8.5</td><td>26 of 26</td></tr>
+            <tr><th scope="row">Additional physical models</th><td>2</td><td>25 of 26</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Medians use available point estimates, including conditional estimates. Bounds and missing values are excluded from each denominator.</p>
+      <p><b>Distinct Material Configuration Coverage (DMCC)</b> estimates the minimum products and physical models needed to represent each materially distinct legal configuration at least once while keeping one complete legal inventory. The reference is a new entrant without faction-specific spares, using official products, standalone kits where available, and conventional permanent assembly.</p>
+      <h3>Q3–Q4 2026 competitive comparison</h3>
+      <p>Teams requiring more baseline physical models tended to have lower pick rates across the examined specifications. Associations between additional material requirements and win or placing rates were sensitive to the quarter, cohort and strength of the evidence. Historical continuity was inferred or assumed. These team-level associations do not establish causality, individual purchasing behaviour or injury risk.</p>
+      <p>Competitive data are from Pretentious Plastic Ops, developed by Eric Basham. <a href="https://www.pretentiousplasticops.com/stats/rankings">PPO rankings</a> · <a href="https://github.com/cb0ne/BloodTaxInfo/blob/5cc39a1/research_pipeline/retrospective/reference.csv">DMCC audit reference</a> · <a href="https://github.com/cb0ne/BloodTaxInfo/blob/5cc39a1/research_pipeline/retrospective/FINAL_REVIEW.md">Retrospective findings</a> · <a href="https://github.com/cb0ne/BloodTaxInfo/blob/5cc39a1/research_pipeline/retrospective/final-results/spearman.csv">Correlation tables</a> · <a href="https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3">December Classified companion</a></p>
+      <details>
+        <summary>Version history</summary>
+        <ul>
+          <li><b>v0.7:</b> Adds the DMCC audit summary and the Q3–Q4 retrospective findings.</li>
+          <li><b>v0.6 · 8 December 2026 snapshot:</b> Preserves the historical tier explorer, Worlds results, Can You Roll A Crit? comparisons, team profiles and CSV exports.</li>
+        </ul>
+      </details>
+    </section>
+    <h2 id="historical-title">Historical explorer · v0.6</h2>
+    <p class="note">The views, team profiles and CSV downloads below use the frozen v0.6 research snapshot. Build tiers are the historical classifications.</p>
     <noscript>
-      <p>The interactive research views need JavaScript. <a href="./snapshot-v0.6.json">Read the frozen dataset</a>.</p>
+      <p>The interactive research views need JavaScript. <a href="./snapshot-v0.6.json">Read the frozen v0.6 dataset</a>.</p>
     </noscript>
-    <p id="research-error" class="error" role="status" hidden>The research snapshot could not be loaded. <a href="./snapshot-v0.6.json">Open the dataset directly</a>.</p>
-    <nav id="research" class="tabs" aria-label="Research views" hidden>
+    <p id="research-error" class="error" role="status" hidden>The research snapshot could not be loaded. <a href="./snapshot-v0.6.json">Open the v0.6 dataset directly</a>.</p>
+    <nav id="research" class="tabs" aria-labelledby="historical-title" hidden>
       <button type="button" aria-pressed="true" data-nav="tiers" aria-controls="tiers">Build tiers</button>
       <button type="button" aria-pressed="false" data-nav="results" aria-controls="results">Competitive results</button>
       <button type="button" aria-pressed="false" data-nav="season" aria-controls="season">Armageddon outlook</button>
@@ -75,7 +105,7 @@
     </section>
     <section id="results" class="research-panel" aria-labelledby="results-title" hidden>
       <h2 id="results-title" tabindex="-1">Competitive results</h2>
-      <p class="note">Worlds 2026 (3–6 December) records 33 factions from Frontline Gaming’s secondary reporting. These are descriptive results and do not establish which builds players needed. Q3 is one author’s overall 8 October assessment, rather than community consensus.</p>
+      <p class="note">Historical v0.6 results. Worlds 2026 (3–6 December) records 33 factions from Frontline Gaming’s secondary reporting. These are descriptive results and do not establish which builds players needed. The Q3 comparison uses the 8 October assessment from Can You Roll A Crit? (CYRAC), a single author’s ranking.</p>
       <div class="metrics">
         <div><b id="entrants">296</b><small>Worlds entrants</small>
         </div>
@@ -120,7 +150,7 @@
         </table>
       </div>
       <details>
-        <summary>What changes when we compare Q3 and Worlds?</summary>
+        <summary>Historical v0.6 · CYRAC Q3 and Worlds comparison</summary>
         <p>Across the 33 factions, Spearman ρ is −0.21 for Q3 strength versus Worlds win rate; +0.05 for Q3 strength versus modelling burden; −0.02 for Worlds win rate versus burden. The earlier 14-team subset suggested +0.19 and +0.37 for the latter comparisons. Descriptive only; ordinal classifications are provisional.</p>
         <div class="tablewrap" tabindex="0" role="region" aria-label="Q3 comparison">
           <table>
