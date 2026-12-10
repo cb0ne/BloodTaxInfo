@@ -11,7 +11,7 @@
   <a class="skip" href="#tiers">Skip to tier rankings</a>
   <header class="site-header">
     <div class="wrap masthead">
-      <div class="brand"><span class="mark" aria-hidden="true"></span> The Cost of Keeping Up</div>
+      <div class="brand"><span class="mark" aria-hidden="true"></span> <span>BLOOD TAX <small>RESEARCH</small></span></div>
       <nav aria-label="Research sections">
         <a href="#tiers">Tier rankings</a><a href="#getting-in">Getting in</a><a href="#outcomes">PPO evidence</a><a href="#method">Methods &amp; data</a>
       </nav>
@@ -23,7 +23,7 @@
       <div class="wrap">
         <p class="eyebrow">Kill Team · DMCC v1.0.0</p>
         <h1 id="title">The Cost of Keeping Up</h1>
-        <p class="intro">Compare how many extra kits and figures it takes to cover a Kill Team’s distinct legal builds. The tiers describe material flexibility. Competitive performance and the requirements to field one legal team have their own sections.</p>
+        <p class="intro">A Kill Team tier list for the extra kits and figures needed to cover distinct legal builds.</p>
       </div>
     </section>
 
@@ -32,23 +32,43 @@
         <h2 id="tier-title">Material flexibility tier rankings</h2>
         <p>26 December Classified candidates · Select a team to see its build and evidence.</p>
       </div>
+      <form id="overlay" class="overlay">
+        <label class="overlay-switch"><input type="checkbox" name="enabled" aria-controls="overlay-options"> Show competitive overlay</label>
+        <div id="overlay-options" hidden>
+          <div class="overlay-fields">
+            <label>2026 slate<select name="slate"><option value="2026-3">Q3</option><option value="2026-4" selected>Q4</option></select></label>
+            <label>PPO rate<select name="rate"><option value="ppo_pick_rate">Pick rate</option><option value="raw_win_rate">Raw win rate</option><option value="placing_rate">Placing rate</option></select></label>
+            <label>DMCC measure<select name="measure"><option value="baseline_models">Baseline models</option><option value="baseline_retail">Baseline products</option><option value="increment_models">Additional models</option><option value="increment_retail">Additional products</option></select></label>
+            <label>Historical screen<select name="screen"><option value="evidence_supported">Evidence-supported</option><option value="restricted">Restricted</option><option value="broad">Broad exploratory</option></select></label>
+          </div>
+          <p id="overlay-status" role="status"></p>
+          <p>GT+ Classified · <a href="#ppo-screen">How the screen works</a></p>
+        </div>
+      </form>
       <div id="tier-board"></div>
-      <p class="tier-note"><strong>† Conditional bound.</strong> The three marked D placements depend on the named acquisition routes in their team profiles. The other 23 placements are provisional points from the audit.</p>
+      <p class="tier-note"><strong>† Conditional bound.</strong> The three marked D placements depend on the named acquisition routes in their team profiles. The other 23 are provisional points, some conditional on specific assumptions.</p>
     </section>
 
     <section class="wrap explorer" id="getting-in" aria-labelledby="baseline-title">
-      <div class="section-heading"><h2 id="baseline-title">Getting in</h2><p>Baseline requirements for one complete legal inventory, including required auxiliary or replacement figures.</p></div>
+      <div class="section-heading"><h2 id="baseline-title">Getting in</h2><p>Baseline requirements count what it takes to field one legal inventory. The tiers use incremental requirements beyond that baseline to cover distinct legal builds.</p></div>
       <div id="baseline-cards" class="baseline-cards"></div>
       <p class="tier-note"><a href="#method" id="open-table">See all baseline and coverage measurements</a></p>
     </section>
 
     <section class="wrap explorer" id="outcomes" aria-labelledby="ppo-title">
-      <div class="section-heading"><h2 id="ppo-title">Competitive outcomes</h2><p>Pretentious Plastic Ops (PPO) records event results. The published retrospective compared DMCC measures with competitive outcomes on the Q3 and Q4 2026 GT+ Classified slates.</p></div>
+      <div class="section-heading"><h2 id="ppo-title">Competitive outcomes</h2><p>This exploratory retrospective links DMCC measures with Pretentious Plastic Ops (PPO) outcomes for the Q3 and Q4 2026 Classified slates.</p></div>
       <div class="ppo-card">
-        <h3>Additional products and raw win rate</h3>
-        <p>In the nine-team evidence-supported panel, the Spearman correlation was −0.65 in Q3 and −0.31 in Q4. Restricting the pooled comparison to documented DMCC points changed it to +0.25 across four teams. The results vary with the quarter and evidence subset.</p>
-        <p><a href="https://www.pretentiousplasticops.com/stats/rankings">PPO rankings by Eric Basham</a> · <a id="ppo-findings">Retrospective findings and limitations</a></p>
+        <h3>Teams requiring more starting figures tended to be picked less</h3>
+        <p>In the nine-team, evidence-supported GT+ Classified panel, baseline physical models and pick rate had Spearman correlations of −0.85 in Q3 and −0.81 in Q4. The pooled estimate was −0.81 across 18 team-quarter observations. It weakened to −0.55 in the broader 26-team screen. These associations do not establish why players chose a team.</p>
+        <p>Incremental configuration requirements showed a different pattern. Pooled pick-rate correlations in the nine-team screen were −0.03 for additional products and +0.35 for additional models. Additional products and raw win rate also varied by quarter and evidence subset.</p>
+        <p><a href="https://www.pretentiousplasticops.com/stats/rankings">Pretentious Plastic Ops, developed by Eric Basham</a> · <a id="ppo-findings">Exploratory research notes</a> · <a id="ppo-results">Final retrospective results</a></p>
       </div>
+      <details id="ppo-screen">
+        <summary>Historical inclusion and missing observations</summary>
+        <p>The overlay shows the primary GT+ Classified cohort. Each rate appears only when the selected DMCC measure has a point included in that quarter and historical screen. Restricted uses carried cases. Evidence-supported adds reviewed documented equivalence or supported inference from the autumn log. Broad exploratory also allows assumed continuity. Pick rates retain PPO’s original cohort denominator.</p>
+        <p>“Incompatible” marks a material incompatibility. “Unresolved” marks a historical conflict. “Unavailable” marks a missing rate, an excluded point or a measure with no usable point in the selected screen. Current December listings do not establish historical event eligibility.</p>
+        <p><a id="ppo-screened">Measurement-level screened rows</a></p>
+      </details>
     </section>
 
     <section class="wrap methodology" id="method" aria-labelledby="method-title">
@@ -99,7 +119,7 @@
       <details open>
         <summary>What the measures capture</summary>
         <p>Distinct Material Configuration Coverage (DMCC) estimates requirements for a new entrant using official products, standalone kits where available, and conventional permanent assembly. Retail products count acquisition units. Physical models count assembled figures. Each measure is minimised independently. Coverage totals use the baseline and increment for the same unit. Across units, the estimates can have different product or assembly witnesses.</p>
-        <p>DMCC describes structural coverage. Competitive necessity, personal expenditure, realised modelling labour and injury risk fall outside these measures. Classified eligibility is dated context. Check the relevant event rules for actual eligibility.</p>
+        <p>The tiers describe structural material flexibility. They do not rank competitive strength, recommend purchases or classify injury risk. Competitive necessity, personal expenditure, realised modelling labour and injury risk fall outside these measures. Classified eligibility is dated context. Check the relevant event rules for actual eligibility.</p>
       </details>
       <details>
         <summary>How to read evidence</summary>
@@ -112,7 +132,7 @@
       </details>
     </section>
   </main>
-  <footer><div class="wrap">Independent research prototype · DMCC v1.0.0</div></footer>
+  <footer><div class="wrap">Blood Tax Research · DMCC v1.0.0</div></footer>
 
   <dialog id="team-detail" aria-labelledby="detail-name">
     <div class="dialog-top">
@@ -123,6 +143,7 @@
   </dialog>
 
   <script type="application/json" id="dmcc-data"><!-- DATA --></script>
+  <script type="application/json" id="presentation-data"><!-- PRESENTATION --></script>
   <script><!-- APP --></script>
 </body>
 </html>

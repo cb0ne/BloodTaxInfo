@@ -33,3 +33,11 @@ Allow 12–15 minutes per participant. Recruit a mix of newer and experienced Ki
 | Find the information that would help you check if Exodite Dragon Masters can enter your event. | Finds the companion and notices that effective eligibility timing remains uncertain. |
 
 After the tasks, ask which numbers they would use when planning a build and what uncertainty they would verify first. Capture their wording before explaining the method.
+
+## Visual identity and competitive overlay
+
+The compact Blood Tax Research masthead brings the board into the first screen. Original miniature silhouette tiles are the fallback. To add a photograph with permission, place a local JPEG, PNG or WebP in `photos/` and add a record to `team-photos.json` keyed by the stable team ID. Each record has `file`, `alt`, `credit`, and `rights`, with an optional HTTPS `source`. Use the license name or contributor permission in `rights`. The build embeds the image for offline use, and the team profile shows the credit. The review build uses the original silhouettes.
+
+The optional overlay uses the pinned final retrospective's GT+ Classified screened rows for Q3 and Q4 2026. Choose a rate, DMCC measure and historical screen. A displayed rate requires an included DMCC point for that specific measure and a PPO observation. Labels distinguish unavailable values, unresolved historical conflicts and material incompatibility. The team profile shows the historical attribution, game and pick counts and the original cohort denominator when the rate is included. Opening or changing the overlay leaves tier placements and team order as in the audit.
+
+The overlay reads original PPO rates, including original pick-rate denominators, without rerunning the retrospective. Research narrative values are from the final Spearman results. See `review/overlay-*` for this iteration's desktop and mobile renderings.

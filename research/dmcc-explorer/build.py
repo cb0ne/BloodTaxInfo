@@ -1,9 +1,11 @@
 """Generate the versioned frontend dataset and a portable HTML rendering."""
 import argparse
+import base64
 import csv
 import hashlib
 import json
 import subprocess
+from urllib.parse import urlparse
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -114,6 +116,37 @@ def dataset(audit_path):
     }
 
 
+def presentation_assets(team_ids):
+    screened = "retrospective/final-results/screened.csv"
+    results = "retrospective/final-results/spearman.csv"
+    rows = [
+        row for row in csv.DictReader(read_source(screened).splitlines())
+        if row["cohort"] == "GT+ Classified"
+    ]
+    provenance = json.loads(read_source("retrospective/final-results/provenance.json"))
+    photos = json.loads((HERE / "team-photos.json").read_text())
+    for team_id, photo in photos.items():
+        path = (HERE / "photos" / photo["file"]).resolve()
+        types = {".jpg": "jpeg", ".jpeg": "jpeg", ".png": "png", ".webp": "webp"}
+        if team_id not in team_ids or path.parent != HERE / "photos" or path.suffix.lower() not in types:
+            raise ValueError(f"Invalid photo for {team_id}")
+        if not all(photo[field].strip() for field in ("credit", "rights", "alt")):
+            raise ValueError(f"Incomplete photo attribution for {team_id}")
+        if photo.get("source") and urlparse(photo["source"]).scheme != "https":
+            raise ValueError(f"Photo source must be HTTPS for {team_id}")
+        contents = base64.b64encode(path.read_bytes()).decode("ascii")
+        photo["image"] = f"data:image/{types[path.suffix.lower()]};base64,{contents}"
+    return {
+        "ppo": {
+            "rows": rows,
+            "provenance": provenance,
+            "screened": source_url(screened),
+            "results": source_url(results),
+        },
+        "photos": photos,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--audit", type=Path, help="regenerate the dataset from the original audit CSV")
@@ -122,10 +155,12 @@ def main():
     dataset_file = HERE / "dmcc-v1.0.0.json"
     raw = (json.dumps(dataset(args.audit), ensure_ascii=False, indent=2) if args.audit
            else dataset_file.read_text().rstrip("\n"))
+    presentation = presentation_assets({team["id"] for team in json.loads(raw)["teams"]})
     html = (HERE / "page.html").read_text()
     for token, content in {
         "STYLE": (HERE / "styles.css").read_text(),
         "DATA": raw.replace("<", "\\u003c"),
+        "PRESENTATION": json.dumps(presentation, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"),
         "APP": (HERE / "explorer.js").read_text(),
     }.items():
         html = html.replace(f"<!-- {token} -->", content)

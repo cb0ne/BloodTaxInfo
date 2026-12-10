@@ -135,7 +135,6 @@ dialog p + a { display: inline-block; margin-top: .4rem; }
 .team-tile { display: flex; align-items: center; gap: .35rem; width: 100%; min-height: 55px; border: 1px solid #686e63; background: #202420; border-radius: .25rem; color: #fffcf2; text-align: left; font: 700 .76rem/1.2 system-ui, sans-serif; padding: .26rem .34rem; cursor: pointer; }
 .team-tile:hover { border-color: var(--tier); background: #3e463d; }
 .team-tile:focus-visible, .site-header a:focus-visible { outline-color: #f1cf84; z-index: 1; }
-.team-monogram { display: grid; flex: 0 0 2.05rem; min-height: 2.15rem; place-items: center; border: 1px solid hsl(var(--hue) 24% 68%); border-radius: .2rem; color: #fffaf2; background: repeating-linear-gradient(135deg, hsl(var(--hue) 33% 28%) 0 4px, hsl(var(--hue) 33% 23%) 4px 7px); font: 800 .75rem/1 system-ui, sans-serif; letter-spacing: -.02em; }
 .tile-name { overflow-wrap: anywhere; }
 .tile-name sup { margin-left: .15em; color: #ffbc89; }
 .tier-note { color: var(--muted); font-size: .86rem; margin-top: .8rem; }
@@ -154,5 +153,67 @@ dialog p + a { display: inline-block; margin-top: .4rem; }
   .tier-body { padding: .4rem; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .team-tile { min-height: 57px; }
-  .team-monogram { flex-basis: 1.7rem; }
 }
+
+/* Blood Tax research masthead and miniature roster */
+.brand { letter-spacing: .1em; white-space: nowrap; font-size: .88rem; }
+.brand small { font-size: .67rem; color: #d2c6ac; margin-left: .25rem; }
+.mark { width: .62rem; height: 1.18rem; border-radius: 0; background: #d98269; transform: skew(-12deg); }
+.masthead { min-height: 51px; }
+.hero { padding-block: .8rem 1rem; border-bottom-width: 2px; }
+.hero h1 { font-size: clamp(2.1rem, 5vw, 4.25rem); margin: .15rem 0 .35rem; }
+.hero .intro { max-width: 75ch; }
+#tiers { padding-top: 1.15rem; }
+#tiers .section-heading h2 { font-size: clamp(1.55rem, 3vw, 2.45rem); }
+#tiers .section-heading { margin-bottom: .6rem; }
+.overlay { margin-bottom: .65rem; }
+.overlay-switch { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; font-size: .88rem; font-weight: 700; cursor: pointer; }
+.overlay-switch input { width: 1.12rem; height: 1.12rem; accent-color: #315446; }
+#overlay-options { background: #fffdf7; border: 1px solid var(--rule); border-radius: .4rem; padding: .6rem .7rem; font-size: .82rem; }
+.overlay-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .55rem; margin-bottom: .4rem; }
+.overlay-fields label { font-weight: 700; display: grid; gap: .2rem; }
+#overlay-status { font-weight: 650; }
+
+.team-tile { display: grid; grid-template-columns: 3.1rem 1fr; align-items: center; gap: .15rem .42rem; min-height: 66px; padding: .24rem; }
+.tile-portrait {
+  position: relative; isolation: isolate; display: block; grid-row: span 2; width: 3.1rem; height: 3.15rem;
+  overflow: hidden; border-radius: .21rem; border: 1px solid hsl(var(--hue) 28% 51%);
+  background: radial-gradient(ellipse at 52% 35%, hsl(var(--hue) 31% 42%), hsl(var(--hue) 25% 17%) 79%);
+}
+.tile-portrait::before {
+  content: ""; position: absolute; inset: .15rem .25rem .3rem;
+  background: linear-gradient(145deg, hsl(var(--hue) 37% 75%), hsl(var(--hue) 39% 31%) 54%, #151713 90%);
+  clip-path: polygon(38% 11%, 62% 11%, 68% 33%, 86% 41%, 90% 63%, 75% 72%, 65% 70%, 75% 92%, 24% 92%, 33% 66%, 13% 72%, 6% 61%, 15% 42%, 32% 34%);
+}
+.tile-portrait[data-shape=armour]::before {
+  clip-path: polygon(38% 12%, 64% 12%, 70% 31%, 89% 31%, 99% 57%, 88% 76%, 74% 69%, 85% 94%, 15% 94%, 25% 70%, 9% 75%, 1% 56%, 10% 31%, 31% 30%);
+}
+.tile-portrait[data-shape=machine]::before {
+  clip-path: polygon(18% 18%, 36% 18%, 45% 4%, 57% 4%, 67% 20%, 83% 14%, 99% 42%, 89% 64%, 74% 68%, 91% 91%, 63% 91%, 49% 76%, 40% 91%, 12% 91%, 24% 66%, 5% 59%, 0% 43%);
+}
+.tile-portrait[data-shape=creature]::before {
+  clip-path: polygon(32% 6%, 49% 21%, 69% 5%, 65% 36%, 95% 25%, 80% 54%, 94% 77%, 69% 65%, 78% 94%, 19% 94%, 32% 63%, 5% 76%, 18% 52%, 3% 22%, 38% 35%);
+}
+.tile-portrait::after {
+  content: ""; position: absolute; inset: auto .27rem .24rem; height: .39rem;
+  border: 1px solid hsl(var(--hue) 25% 54%); border-radius: 50%; background: #151713; z-index: -1;
+}
+.portrait-code { position: absolute; left: .1rem; bottom: .03rem; font: 700 .56rem/1.2 system-ui, sans-serif; letter-spacing: .04em; color: #fffdf4; text-shadow: 0 1px 2px #000; }
+.tile-portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tile-rate { grid-column: 2; align-self: start; color: #e7d0bd; font-size: .68rem; }
+.tile-rate.available { color: #e1edba; font-size: .81rem; font-variant-numeric: tabular-nums; }
+.tile-rate[hidden] { display: none; }
+.tiles { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
+.tier-body { padding-block: .37rem .48rem; }
+.tier-note + .tier-note, .photo-credit, #ppo-screen { margin-top: .7rem; }
+@media (max-width: 700px) {
+  .masthead { padding-top: .48rem; }
+  .masthead nav a { min-height: 39px; }
+  .hero { padding-block: .62rem .75rem; }
+  .hero .intro { font-size: .9rem; line-height: 1.4; }
+  .overlay-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .team-tile { grid-template-columns: 2.1rem 1fr; }
+  .tile-portrait { width: 2.1rem; height: 2.65rem; }
+}
+.team-tile:has(.tile-rate[hidden]) .tile-name { grid-row: span 2; }

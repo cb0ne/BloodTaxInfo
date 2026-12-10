@@ -1,6 +1,7 @@
 "use strict";
 
 const data = JSON.parse(document.querySelector("#dmcc-data").textContent);
+const presentation = JSON.parse(document.querySelector("#presentation-data").textContent);
 const units = { retail: "Retail products", models: "Physical models" };
 const evidence = {
   documented_point: ["Documented point", "The original audit reports a point supported by documented evidence in the audit scope."],
@@ -134,7 +135,7 @@ function showTeam(team) {
   if (tier) {
     const caption = isBound(team)
       ? "Provisional D placement · Conditional bound under the audit acquisition assumptions. Exact product requirements remain unresolved."
-      : `Tier ${tier} · Provisional placement from the original audit.`;
+      : `Tier ${tier} · Provisional ${team.audit.audit_evidence_status === "conditional_point" ? "conditional point" : "documented point"} from the original audit.`;
     details.append(node("p", caption, "profile-tier"));
   }
   const table = node("table", undefined, "detail-table");
@@ -156,12 +157,26 @@ function showTeam(team) {
     }
   }
   details.append(table, node("h3", "Product and assembly constraints"));
-  details.append(node("p", team.audit.team_rationale_and_uncertainty));
-  if (team.audit.reconciliation_note) {
-    const qualifications = node("details");
-    qualifications.open = isBound(team);
-    qualifications.append(node("summary", "Audit qualifications"), node("p", team.audit.reconciliation_note));
-    details.append(qualifications);
+  const audit = team.audit;
+  const reconciled = audit.reconciliation_note && audit.audit_evidence_status !== "documented_point";
+  details.append(node("p", reconciled ? audit.reconciliation_note : audit.team_rationale_and_uncertainty));
+  if (reconciled && audit.team_rationale_and_uncertainty) {
+    const original = node("details");
+    original.append(
+      node("summary", "Original audit notes before reconciliation"),
+      node("p", team.audit.team_rationale_and_uncertainty),
+    );
+    details.append(original);
+  }
+  if (overlay.elements.enabled.checked) {
+    const observation = overlayObservation(team, overlaySelection());
+    details.append(node("h3", "PPO overlay"), node("p", observation.detail));
+  }
+  const photo = presentation.photos[team.id];
+  if (photo) {
+    const credit = node("p", `Team photograph by ${photo.credit} · ${photo.rights}. `, "photo-credit");
+    if (photo.source) credit.append(link("Photo source", photo.source));
+    details.append(credit);
   }
   details.append(node("h3", "Team sources"));
   const sources = node("ul");
@@ -231,6 +246,92 @@ const monograms = {
   mandrake: "MD", murderwing: "MW", ratling: "RT", ravener: "RV",
   sanctifier: "SF", scout_squad: "SC", spectre_squad: "SP", xv26_stealth_suit: "XV",
 };
+const silhouettes = {
+  battleclade: "machine", canoptek: "machine", xv26_stealth_suit: "machine",
+  angel_of_death: "armour", deathwatch: "armour", plague_marine: "armour",
+  nemesis_claw: "armour", wolf_scout: "armour", murderwing: "armour", wrecka_krew: "armour",
+  ravener: "creature", vespid_stingwing: "creature", exodite: "creature",
+  mandrake: "creature", goremonger: "creature",
+};
+function tilePortrait(team, initials) {
+  const portrait = node("span", undefined, "tile-portrait");
+  portrait.dataset.shape = silhouettes[team.id] ?? "operative";
+  portrait.style.setProperty("--hue", (team.ppoTeamId * 137.5) % 360);
+  portrait.append(node("span", monograms[team.id] ?? initials, "portrait-code"));
+  const photo = presentation.photos[team.id];
+  if (photo) {
+    const image = node("img");
+    image.src = photo.image;
+    image.alt = photo.alt;
+    portrait.append(image);
+  } else {
+    portrait.setAttribute("aria-hidden", "true");
+  }
+  return portrait;
+}
+
+const overlay = document.querySelector("#overlay");
+const tilesByTeam = new Map();
+const history = new Map(presentation.ppo.rows.map(row => [
+  [row.specification, row.slate, row.ppo_team_id].join("/"), row,
+]));
+const percent = new Intl.NumberFormat("en", {
+  style: "percent", maximumFractionDigits: 2,
+});
+const rateNames = {
+  ppo_pick_rate: "Pick rate", raw_win_rate: "Raw win rate", placing_rate: "Placing rate",
+};
+
+function overlaySelection() {
+  return Object.fromEntries(new FormData(overlay));
+}
+
+function overlayObservation(team, { screen, slate, measure, rate }) {
+  const row = history.get([screen, slate, team.ppoTeamId].join("/"));
+  const broad = history.get(["broad", slate, team.ppoTeamId].join("/"));
+  const attribution = (row ?? broad)?.[measure + "_historical_attribution"];
+  const prefix = `${rateNames[rate]} · Q${slate.at(-1)} 2026 · GT+ Classified. `;
+  if (attribution === "material_incompatibility") {
+    return { label: "Incompatible", detail: prefix + "The audit identified a historical material incompatibility." };
+  }
+  if (attribution === "unresolved_conflict") {
+    return { label: "Unresolved", detail: prefix + "Historical attribution remains unresolved for this measure." };
+  }
+  if (!row?.[measure]) {
+    return { label: "Unavailable", detail: prefix + "The selected screen has no included DMCC point for this measure." };
+  }
+  if (!row[rate]) {
+    return { label: "Unavailable", detail: prefix + "The selected PPO rate is missing." };
+  }
+  const label = percent.format(Number(row[rate]));
+  const origin = attribution.replaceAll("_", " ");
+  return {
+    label,
+    available: true,
+    detail: prefix + `${label}. Historical attribution: ${origin}. PPO recorded ${row.games} games and ${row.picks} picks, with ${row.ppo_entry_denominator} player entries across the original cohort.`,
+  };
+}
+
+function updateOverlay() {
+  const enabled = overlay.elements.enabled.checked;
+  document.querySelector("#overlay-options").hidden = !enabled;
+  const selection = overlaySelection();
+  let count = 0;
+  for (const team of data.teams) {
+    const badge = tilesByTeam.get(team.id);
+    badge.hidden = !enabled;
+    if (!enabled) continue;
+    const observation = overlayObservation(team, selection);
+    badge.textContent = observation.label;
+    badge.title = observation.detail;
+    badge.setAttribute("aria-label", observation.detail);
+    badge.classList.toggle("available", Boolean(observation.available));
+    if (observation.available) count += 1;
+  }
+  document.querySelector("#overlay-status").textContent = enabled
+    ? `${count} of ${data.teams.length} teams have an included rate for this measure and screen.` : "";
+}
+
 const board = document.querySelector("#tier-board");
 const orderedTeams = [...data.teams].sort((a, b) => collator.compare(a.name, b.name));
 for (const [tier, description] of Object.entries(tierDescriptions)) {
@@ -249,15 +350,16 @@ for (const [tier, description] of Object.entries(tierDescriptions)) {
     button.type = "button";
     button.setAttribute("aria-haspopup", "dialog");
     const initials = team.name.split(" ").filter(word => word !== "of").map(word => word[0]).join("").slice(0, 3);
-    const badge = node("span", monograms[team.id] ?? initials, "team-monogram");
-    badge.setAttribute("aria-hidden", "true");
-    badge.style.setProperty("--hue", (team.ppoTeamId * 137.5) % 360);
+    const portrait = tilePortrait(team, initials);
+    const rate = node("span", undefined, "tile-rate");
+    tilesByTeam.set(team.id, rate);
     const label = node("span", team.name, "tile-name");
     if (isBound(team)) {
       label.append(node("sup", "†"));
-      button.setAttribute("aria-label", `${team.name}, conditional D-tier bound`);
+      label.append(node("span", ", conditional D-tier bound", "visually-hidden"));
+      label.querySelector("sup").setAttribute("aria-hidden", "true");
     }
-    button.append(badge, label);
+    button.append(portrait, label, rate);
     button.addEventListener("click", () => showTeam(team));
     item.append(button);
     tiles.append(item);
@@ -282,3 +384,9 @@ document.querySelector("#open-table").addEventListener("click", () => {
   document.querySelector("#comparison").open = true;
 });
 document.querySelector("#ppo-findings").href = data.provenance.findings;
+
+overlay.addEventListener("submit", event => event.preventDefault());
+overlay.addEventListener("change", updateOverlay);
+updateOverlay();
+document.querySelector("#ppo-results").href = presentation.ppo.results;
+document.querySelector("#ppo-screened").href = presentation.ppo.screened;
