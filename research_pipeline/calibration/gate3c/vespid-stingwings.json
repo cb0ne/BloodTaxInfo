@@ -1,0 +1,468 @@
+{
+  "schema_version": "1.1.0",
+  "packet_revision": 1,
+  "team_id": "vespid-stingwings",
+  "scope": {
+    "rules_version": null,
+    "rules_as_of": null,
+    "classified": "unknown",
+    "eligibility_as_of": null,
+    "region": "US",
+    "retail_as_of": null,
+    "reference_scenario": "new_entrant_official_permanent_no_spares",
+    "observation_date": "2026-12-09",
+    "release_status": "unverified"
+  },
+  "evidence_status": "conditional",
+  "evidence": {
+    "rules": false,
+    "legal_rosters": false,
+    "retail_scope": false,
+    "build_groups": false,
+    "search_bounds": false
+  },
+  "source_ledger": {
+    "legacy": {
+      "url": "https://github.com/cb0ne/BloodTaxInfo/blob/9e419f0/research/cost-of-keeping-up/snapshot-v0.6.json",
+      "kind": "legacy",
+      "checked_on": "2026-12-09",
+      "published_on": null,
+      "locator": "teams.vespid-stingwings",
+      "status": "verified",
+      "claim": "Legacy project summary records reported one-box specialist coverage. Exact current rules and recipes remain unverified."
+    },
+    "rules-lead": {
+      "url": "https://www.warhammer-community.com/en-gb/downloads/kill-team/",
+      "kind": "official_rules",
+      "checked_on": "2026-12-09",
+      "published_on": null,
+      "locator": "Team Rules download index",
+      "status": "unverified",
+      "claim": "Official rules retrieval was blocked in the workspace."
+    }
+  },
+  "evidence_needs": [
+    "Retrieve the applicable official selection card and confirm the leader, nine operatives and drone requirement.",
+    "Verify standalone US kit and assembly manual body assignments. Review each specialist and its Warrior alternative."
+  ],
+  "bounds_basis": "Hypothesis: one leader or Warrior body, four specialist or Warrior bodies, five other Warrior bodies and one drone per pack. Two packs suffice under those assumptions.",
+  "variants": {
+    "strain-leader": {
+      "kind": "operative",
+      "label": "Strain Leader",
+      "sources": []
+    },
+    "longsting": {
+      "kind": "operative",
+      "label": "Longsting",
+      "sources": []
+    },
+    "shadestrain": {
+      "kind": "operative",
+      "label": "Shadestrain",
+      "sources": []
+    },
+    "skyblast": {
+      "kind": "operative",
+      "label": "Skyblast",
+      "sources": []
+    },
+    "swarmguard": {
+      "kind": "operative",
+      "label": "Swarmguard",
+      "sources": []
+    },
+    "warrior": {
+      "kind": "operative",
+      "label": "Warrior",
+      "sources": []
+    },
+    "oversight-drone": {
+      "kind": "auxiliary",
+      "label": "Oversight Drone",
+      "sources": []
+    }
+  },
+  "resources": {
+    "leader-body": "body",
+    "longsting-body": "body",
+    "shadestrain-body": "body",
+    "skyblast-body": "body",
+    "swarmguard-body": "body",
+    "other-body": "body",
+    "drone-body": "body"
+  },
+  "products": {
+    "assumed-standalone": {
+      "provides": {
+        "leader-body": 1,
+        "longsting-body": 1,
+        "shadestrain-body": 1,
+        "skyblast-body": 1,
+        "swarmguard-body": 1,
+        "other-body": 5,
+        "drone-body": 1
+      },
+      "requires": {},
+      "max_units": 2,
+      "msrp_cents": null,
+      "price_as_of": null,
+      "availability": "unknown",
+      "availability_as_of": null,
+      "sources": [
+        "legacy"
+      ],
+      "acquisition_role": "primary"
+    }
+  },
+  "rosters": {
+    "candidate-1": {
+      "operatives": {
+        "strain-leader": 1,
+        "warrior": 9
+      },
+      "auxiliaries": {
+        "oversight-drone": 1
+      },
+      "informational": [],
+      "sources": []
+    },
+    "candidate-2": {
+      "operatives": {
+        "strain-leader": 1,
+        "longsting": 1,
+        "warrior": 8
+      },
+      "auxiliaries": {
+        "oversight-drone": 1
+      },
+      "informational": [],
+      "sources": []
+    },
+    "candidate-3": {
+      "operatives": {
+        "strain-leader": 1,
+        "shadestrain": 1,
+        "warrior": 8
+      },
+      "auxiliaries": {
+        "oversight-drone": 1
+      },
+      "informational": [],
+      "sources": []
+    },
+    "candidate-4": {
+      "operatives": {
+        "strain-leader": 1,
+        "skyblast": 1,
+        "warrior": 8
+      },
+      "auxiliaries": {
+        "oversight-drone": 1
+      },
+      "informational": [],
+      "sources": []
+    },
+    "candidate-5": {
+      "operatives": {
+        "strain-leader": 1,
+        "swarmguard": 1,
+        "warrior": 8
+      },
+      "auxiliaries": {
+        "oversight-drone": 1
+      },
+      "informational": [],
+      "sources": []
+    },
+    "candidate-6": {
+      "operatives": {
+        "strain-leader": 1,
+        "longsting": 1,
+        "shadestrain": 1,
+        "warrior": 7
+      },
+      "auxiliaries": {
+        "oversight-drone": 1
+      },
+      "informational": [],
+      "sources": []
+    },
+    "candidate-7": {
+      "operatives": {
+        "strain-leader": 1,
+        "longsting": 1,
+        "skyblast": 1,
+        "warrior": 7
+      },
+      "auxiliaries": {
+        "oversight-drone": 1
+      },
+      "informational": [],
+      "sources": []
+    },
+    "candidate-8": {
+      "operatives": {
+        "strain-leader": 1,
+        "longsting": 1,
+        "swarmguard": 1,
+        "warrior": 7
+      },
+      "auxiliaries": {
+        "oversight-drone": 1
+      },
+      "informational": [],
+      "sources": []
+    },
+    "candidate-9": {
+      "operatives": {
+        "strain-leader": 1,
+        "shadestrain": 1,
+        "skyblast": 1,
+        "warrior": 7
+      },
+      "auxiliaries": {
+        "oversight-drone": 1
+      },
+      "informational": [],
+      "sources": []
+    },
+    "candidate-10": {
+      "operatives": {
+        "strain-leader": 1,
+        "shadestrain": 1,
+        "swarmguard": 1,
+        "warrior": 7
+      },
+      "auxiliaries": {
+        "oversight-drone": 1
+      },
+      "informational": [],
+      "sources": []
+    },
+    "candidate-11": {
+      "operatives": {
+        "strain-leader": 1,
+        "skyblast": 1,
+        "swarmguard": 1,
+        "warrior": 7
+      },
+      "auxiliaries": {
+        "oversight-drone": 1
+      },
+      "informational": [],
+      "sources": []
+    },
+    "candidate-12": {
+      "operatives": {
+        "strain-leader": 1,
+        "longsting": 1,
+        "shadestrain": 1,
+        "skyblast": 1,
+        "warrior": 6
+      },
+      "auxiliaries": {
+        "oversight-drone": 1
+      },
+      "informational": [],
+      "sources": []
+    },
+    "candidate-13": {
+      "operatives": {
+        "strain-leader": 1,
+        "longsting": 1,
+        "shadestrain": 1,
+        "swarmguard": 1,
+        "warrior": 6
+      },
+      "auxiliaries": {
+        "oversight-drone": 1
+      },
+      "informational": [],
+      "sources": []
+    },
+    "candidate-14": {
+      "operatives": {
+        "strain-leader": 1,
+        "longsting": 1,
+        "skyblast": 1,
+        "swarmguard": 1,
+        "warrior": 6
+      },
+      "auxiliaries": {
+        "oversight-drone": 1
+      },
+      "informational": [],
+      "sources": []
+    },
+    "candidate-15": {
+      "operatives": {
+        "strain-leader": 1,
+        "shadestrain": 1,
+        "skyblast": 1,
+        "swarmguard": 1,
+        "warrior": 6
+      },
+      "auxiliaries": {
+        "oversight-drone": 1
+      },
+      "informational": [],
+      "sources": []
+    },
+    "candidate-16": {
+      "operatives": {
+        "strain-leader": 1,
+        "longsting": 1,
+        "shadestrain": 1,
+        "skyblast": 1,
+        "swarmguard": 1,
+        "warrior": 5
+      },
+      "auxiliaries": {
+        "oversight-drone": 1
+      },
+      "informational": [],
+      "sources": []
+    }
+  },
+  "pathways": {
+    "permanent": {
+      "kind": "primary",
+      "acceptance": "unknown",
+      "assembly_mode": "permanent",
+      "recipes": [
+        {
+          "id": "longsting-longsting-body",
+          "variant": "longsting",
+          "consumes": {
+            "longsting-body": 1
+          },
+          "operation": "M0",
+          "sources": []
+        },
+        {
+          "id": "shadestrain-shadestrain-body",
+          "variant": "shadestrain",
+          "consumes": {
+            "shadestrain-body": 1
+          },
+          "operation": "M0",
+          "sources": []
+        },
+        {
+          "id": "skyblast-skyblast-body",
+          "variant": "skyblast",
+          "consumes": {
+            "skyblast-body": 1
+          },
+          "operation": "M0",
+          "sources": []
+        },
+        {
+          "id": "swarmguard-swarmguard-body",
+          "variant": "swarmguard",
+          "consumes": {
+            "swarmguard-body": 1
+          },
+          "operation": "M0",
+          "sources": []
+        },
+        {
+          "id": "strain-leader-leader-body",
+          "variant": "strain-leader",
+          "consumes": {
+            "leader-body": 1
+          },
+          "operation": "M0",
+          "sources": []
+        },
+        {
+          "id": "oversight-drone-drone-body",
+          "variant": "oversight-drone",
+          "consumes": {
+            "drone-body": 1
+          },
+          "operation": "M0",
+          "sources": []
+        },
+        {
+          "id": "warrior-leader-body",
+          "variant": "warrior",
+          "consumes": {
+            "leader-body": 1
+          },
+          "operation": "M0",
+          "sources": []
+        },
+        {
+          "id": "warrior-longsting-body",
+          "variant": "warrior",
+          "consumes": {
+            "longsting-body": 1
+          },
+          "operation": "M0",
+          "sources": []
+        },
+        {
+          "id": "warrior-shadestrain-body",
+          "variant": "warrior",
+          "consumes": {
+            "shadestrain-body": 1
+          },
+          "operation": "M0",
+          "sources": []
+        },
+        {
+          "id": "warrior-skyblast-body",
+          "variant": "warrior",
+          "consumes": {
+            "skyblast-body": 1
+          },
+          "operation": "M0",
+          "sources": []
+        },
+        {
+          "id": "warrior-swarmguard-body",
+          "variant": "warrior",
+          "consumes": {
+            "swarmguard-body": 1
+          },
+          "operation": "M0",
+          "sources": []
+        },
+        {
+          "id": "warrior-other-body",
+          "variant": "warrior",
+          "consumes": {
+            "other-body": 1
+          },
+          "operation": "M0",
+          "sources": []
+        }
+      ]
+    }
+  },
+  "competitive": {
+    "review": "pending",
+    "targets": [],
+    "search_log": []
+  },
+  "change_ledger": [
+    {
+      "revision": 1,
+      "on": "2026-12-09",
+      "decision": "Targeted conditional Gate 3C contrast case."
+    }
+  ],
+  "ppo_crosswalk": [],
+  "demand_maxima": {
+    "strain-leader": 1,
+    "longsting": 1,
+    "shadestrain": 1,
+    "skyblast": 1,
+    "swarmguard": 1,
+    "warrior": 9,
+    "oversight-drone": 1
+  },
+  "unresolved_recipes": {}
+}

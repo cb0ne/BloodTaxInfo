@@ -88,3 +88,11 @@ See the [findings, completeness matrix and unresolved evidence register](FINDING
 The [conditional witnesses](conditional-witnesses-v1.1.json) record the
 allocation of documented variants. Use the default command to see the
 evidence gate and `--conditional` to reproduce a conditional result.
+
+## Gate 3C proposal
+
+The CLI defaults to the proposed distinct material coverage measure.
+Use `--measure exhaustive` to reproduce the earlier sensitivity results.
+The Python `assess` API retains its exhaustive default for existing callers.
+See the [seven-case Gate 3C comparison](gate3c/REVIEW.md) for definitions,
+conditional results and outstanding evidence.
