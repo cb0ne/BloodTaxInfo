@@ -1,0 +1,657 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Kill Team calibration evidence packet v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "packet_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "team_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "rules_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "rules_as_of": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "classified": {
+          "enum": [
+            "eligible",
+            "ineligible",
+            "unknown",
+            "synthetic"
+          ]
+        },
+        "eligibility_as_of": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "region": {
+          "const": "US"
+        },
+        "retail_as_of": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "reference_scenario": {
+          "const": "new_entrant_official_permanent_no_spares"
+        }
+      },
+      "required": [
+        "rules_version",
+        "rules_as_of",
+        "classified",
+        "eligibility_as_of",
+        "region",
+        "retail_as_of",
+        "reference_scenario"
+      ],
+      "additionalProperties": false
+    },
+    "evidence_status": {
+      "enum": [
+        "synthetic",
+        "conditional",
+        "verified",
+        "insufficient"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "rules": {
+          "type": "boolean"
+        },
+        "legal_rosters": {
+          "type": "boolean"
+        },
+        "retail_scope": {
+          "type": "boolean"
+        },
+        "build_groups": {
+          "type": "boolean"
+        },
+        "search_bounds": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "rules",
+        "legal_rosters",
+        "retail_scope",
+        "build_groups",
+        "search_bounds"
+      ],
+      "additionalProperties": false
+    },
+    "source_ledger": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "evidence_needs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "bounds_basis": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "variants": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/variant"
+      }
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": [
+          "body",
+          "component",
+          "other"
+        ]
+      }
+    },
+    "products": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/product"
+      }
+    },
+    "rosters": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/roster"
+      }
+    },
+    "pathways": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/pathway"
+      }
+    },
+    "competitive": {
+      "type": "object",
+      "properties": {
+        "review": {
+          "enum": [
+            "pending",
+            "complete"
+          ]
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/target"
+          }
+        },
+        "search_log": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minutes": {
+                "type": "number",
+                "minimum": 0
+              },
+              "checked_on": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "required": [
+              "query",
+              "minutes",
+              "checked_on",
+              "sources"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "review",
+        "targets",
+        "search_log"
+      ],
+      "additionalProperties": false
+    },
+    "change_ledger": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "decision": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "revision",
+          "on",
+          "decision"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ppo_crosswalk": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ppo_team_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dataslate_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "candidate",
+              "reviewed"
+            ]
+          },
+          "rules_equivalence_sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "retail_equivalence_sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "ppo_team_id",
+          "dataslate_id",
+          "status",
+          "rules_equivalence_sources",
+          "retail_equivalence_sources"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "packet_revision",
+    "team_id",
+    "scope",
+    "evidence_status",
+    "evidence",
+    "source_ledger",
+    "evidence_needs",
+    "bounds_basis",
+    "variants",
+    "resources",
+    "products",
+    "rosters",
+    "pathways",
+    "competitive",
+    "change_ledger",
+    "ppo_crosswalk"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "counts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "kind": {
+          "enum": [
+            "official_rules",
+            "official_build",
+            "official_retail",
+            "official_eligibility",
+            "competitive",
+            "legacy",
+            "synthetic"
+          ]
+        },
+        "checked_on": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "published_on": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "unverified",
+            "superseded",
+            "synthetic"
+          ]
+        },
+        "claim": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "url",
+        "kind",
+        "checked_on",
+        "published_on",
+        "locator",
+        "status",
+        "claim"
+      ],
+      "additionalProperties": false
+    },
+    "variant": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "operative",
+            "auxiliary"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "label",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "roster": {
+      "type": "object",
+      "properties": {
+        "operatives": {
+          "$ref": "#/$defs/counts"
+        },
+        "auxiliaries": {
+          "$ref": "#/$defs/counts"
+        },
+        "informational": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "operatives",
+        "auxiliaries",
+        "informational",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "product": {
+      "type": "object",
+      "properties": {
+        "provides": {
+          "$ref": "#/$defs/counts"
+        },
+        "requires": {
+          "$ref": "#/$defs/counts"
+        },
+        "max_units": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "msrp_cents": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "price_as_of": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "availability": {
+          "enum": [
+            "unknown",
+            "in_stock",
+            "out_of_stock",
+            "discontinued",
+            "announced"
+          ]
+        },
+        "availability_as_of": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "provides",
+        "requires",
+        "max_units",
+        "msrp_cents",
+        "price_as_of",
+        "availability",
+        "availability_as_of",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "recipe": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "variant": {
+          "type": "string",
+          "minLength": 1
+        },
+        "consumes": {
+          "$ref": "#/$defs/counts"
+        },
+        "operation": {
+          "enum": [
+            "M0",
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "id",
+        "variant",
+        "consumes",
+        "operation",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "pathway": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "primary",
+            "alternative"
+          ]
+        },
+        "acceptance": {
+          "enum": [
+            "official",
+            "accepted",
+            "not_accepted",
+            "unknown",
+            "synthetic"
+          ]
+        },
+        "recipes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/recipe"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "acceptance",
+        "recipes"
+      ],
+      "additionalProperties": false
+    },
+    "target": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "roster"
+            },
+            "roster_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "grade": {
+              "enum": [
+                "E1",
+                "E2",
+                "E3",
+                "E4",
+                "E5",
+                "EU"
+              ]
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "roster_id",
+            "grade",
+            "sources"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "variants"
+            },
+            "variants": {
+              "$ref": "#/$defs/counts"
+            },
+            "grade": {
+              "enum": [
+                "E1",
+                "E2",
+                "E3",
+                "E4",
+                "E5",
+                "EU"
+              ]
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "variants",
+            "grade",
+            "sources"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

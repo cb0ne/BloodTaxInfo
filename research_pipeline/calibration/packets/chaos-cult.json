@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "packet_revision": 1,
+  "team_id": "chaos-cult",
+  "scope": {
+    "rules_version": null,
+    "rules_as_of": null,
+    "classified": "unknown",
+    "eligibility_as_of": null,
+    "region": "US",
+    "retail_as_of": null,
+    "reference_scenario": "new_entrant_official_permanent_no_spares"
+  },
+  "evidence_status": "insufficient",
+  "evidence": {
+    "rules": false,
+    "legal_rosters": false,
+    "retail_scope": false,
+    "build_groups": false,
+    "search_bounds": false
+  },
+  "source_ledger": {
+    "rules-index": {
+      "url": "https://www.warhammer-community.com/en-gb/downloads/kill-team/",
+      "kind": "official_rules",
+      "checked_on": null,
+      "published_on": null,
+      "locator": "Kill Team download index",
+      "status": "unverified",
+      "claim": "Discovery lead for current rules, errata and Classified list."
+    }
+  },
+  "evidence_needs": [
+    "Record compulsory models introduced by mutation and the maximum simultaneous Torment and Mutant demand.",
+    "Trace Cultists, Accursed Cultists and Dark Commune products, current US SKUs and any official bundle overlap.",
+    "Check whether transformations consume or replace models and what must be available in one game.",
+    "Log a bounded competitive search and retain dated E1\u2013E3 roster or variant-only evidence separately.",
+    "Record source checks and independent coding effort. Keep practitioner identities outside this packet."
+  ],
+  "bounds_basis": null,
+  "variants": {},
+  "resources": {},
+  "products": {},
+  "rosters": {},
+  "pathways": {},
+  "competitive": {
+    "review": "pending",
+    "targets": [],
+    "search_log": []
+  },
+  "change_ledger": [
+    {
+      "revision": 1,
+      "on": "2026-12-09",
+      "decision": "Initial Gate 3 evidence packet."
+    }
+  ],
+  "ppo_crosswalk": []
+}

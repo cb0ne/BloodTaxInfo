@@ -1,0 +1,310 @@
+{
+  "schema_version": "1.0.0",
+  "packet_revision": 1,
+  "team_id": "deathwatch",
+  "scope": {
+    "rules_version": null,
+    "rules_as_of": null,
+    "classified": "unknown",
+    "eligibility_as_of": null,
+    "region": "US",
+    "retail_as_of": null,
+    "reference_scenario": "new_entrant_official_permanent_no_spares"
+  },
+  "evidence_status": "conditional",
+  "evidence": {
+    "rules": false,
+    "legal_rosters": false,
+    "retail_scope": false,
+    "build_groups": false,
+    "search_bounds": false
+  },
+  "source_ledger": {
+    "rules-index": {
+      "url": "https://www.warhammer-community.com/en-gb/downloads/kill-team/",
+      "kind": "official_rules",
+      "checked_on": null,
+      "published_on": null,
+      "locator": "Kill Team download index",
+      "status": "unverified",
+      "claim": "Discovery lead for current rules, errata and Classified list."
+    },
+    "legacy-count": {
+      "url": "https://github.com/cb0ne/BloodTaxInfo/blob/9e419f0/research/cost-of-keeping-up/snapshot-v0.6.json",
+      "kind": "legacy",
+      "checked_on": "2026-12-09",
+      "published_on": null,
+      "locator": "teams.deathwatch.rationale",
+      "status": "verified",
+      "claim": "Legacy rationale reports five bodies and eleven specialist builds. The current rules and per-group splits are unverified."
+    },
+    "official-group-lead": {
+      "url": "https://www.warhammer-community.com/en-gb/articles/ernhblyw/the-new-deathwatch-kill-team-is-packed-with-specialists-and-shoulder-pads/",
+      "kind": "official_build",
+      "checked_on": null,
+      "published_on": null,
+      "locator": "Design article; confirm against official assembly instructions",
+      "status": "unverified",
+      "claim": "Lead for official build groups. Cloud HTTPS access was denied."
+    }
+  },
+  "evidence_needs": [
+    "Transcribe official build group membership and body, arm, weapon and shared-component exclusions with instruction step locators.",
+    "Check current official rules and errata for roster size, loadouts, limits, duplicate operatives and mandatory auxiliaries.",
+    "Verify US SKU, per-pack sprues, bundle and standalone products, region and dated Classified eligibility.",
+    "Replace the five assumed groups and hypothetical selection set with a complete audited model and bounded-search justification.",
+    "Log a bounded competitive search and retain dated E1\u2013E3 roster or variant-only evidence separately.",
+    "Record source checks and independent coding effort. Keep practitioner identities outside this packet."
+  ],
+  "bounds_basis": "Hypothesis only: one body per group per box; groups split 3/2/2/2/2; three illustrative five-model selections collectively covering every assumed variant; no shared component restrictions beyond bodies. Three boxes suffice within these assumptions.",
+  "variants": {
+    "g1-option-1": {
+      "kind": "operative",
+      "label": "Assumed g1-option-1",
+      "sources": []
+    },
+    "g1-option-2": {
+      "kind": "operative",
+      "label": "Assumed g1-option-2",
+      "sources": []
+    },
+    "g1-option-3": {
+      "kind": "operative",
+      "label": "Assumed g1-option-3",
+      "sources": []
+    },
+    "g2-option-1": {
+      "kind": "operative",
+      "label": "Assumed g2-option-1",
+      "sources": []
+    },
+    "g2-option-2": {
+      "kind": "operative",
+      "label": "Assumed g2-option-2",
+      "sources": []
+    },
+    "g3-option-1": {
+      "kind": "operative",
+      "label": "Assumed g3-option-1",
+      "sources": []
+    },
+    "g3-option-2": {
+      "kind": "operative",
+      "label": "Assumed g3-option-2",
+      "sources": []
+    },
+    "g4-option-1": {
+      "kind": "operative",
+      "label": "Assumed g4-option-1",
+      "sources": []
+    },
+    "g4-option-2": {
+      "kind": "operative",
+      "label": "Assumed g4-option-2",
+      "sources": []
+    },
+    "g5-option-1": {
+      "kind": "operative",
+      "label": "Assumed g5-option-1",
+      "sources": []
+    },
+    "g5-option-2": {
+      "kind": "operative",
+      "label": "Assumed g5-option-2",
+      "sources": []
+    }
+  },
+  "resources": {
+    "group-1-body": "body",
+    "group-2-body": "body",
+    "group-3-body": "body",
+    "group-4-body": "body",
+    "group-5-body": "body"
+  },
+  "products": {
+    "assumed-deathwatch-box": {
+      "provides": {
+        "group-1-body": 1,
+        "group-2-body": 1,
+        "group-3-body": 1,
+        "group-4-body": 1,
+        "group-5-body": 1
+      },
+      "requires": {},
+      "max_units": 3,
+      "msrp_cents": null,
+      "price_as_of": null,
+      "availability": "unknown",
+      "availability_as_of": null,
+      "sources": [
+        "legacy-count"
+      ]
+    }
+  },
+  "rosters": {
+    "hypothesis-1": {
+      "operatives": {
+        "g1-option-1": 1,
+        "g2-option-1": 1,
+        "g3-option-1": 1,
+        "g4-option-1": 1,
+        "g5-option-1": 1
+      },
+      "auxiliaries": {},
+      "informational": [],
+      "sources": []
+    },
+    "hypothesis-2": {
+      "operatives": {
+        "g1-option-2": 1,
+        "g2-option-2": 1,
+        "g3-option-2": 1,
+        "g4-option-2": 1,
+        "g5-option-2": 1
+      },
+      "auxiliaries": {},
+      "informational": [],
+      "sources": []
+    },
+    "hypothesis-3": {
+      "operatives": {
+        "g1-option-3": 1,
+        "g2-option-1": 1,
+        "g3-option-1": 1,
+        "g4-option-1": 1,
+        "g5-option-1": 1
+      },
+      "auxiliaries": {},
+      "informational": [],
+      "sources": []
+    }
+  },
+  "pathways": {
+    "conditional-group-model": {
+      "kind": "primary",
+      "acceptance": "unknown",
+      "recipes": [
+        {
+          "id": "g1-option-1",
+          "variant": "g1-option-1",
+          "consumes": {
+            "group-1-body": 1
+          },
+          "operation": "M0",
+          "sources": []
+        },
+        {
+          "id": "g1-option-2",
+          "variant": "g1-option-2",
+          "consumes": {
+            "group-1-body": 1
+          },
+          "operation": "M0",
+          "sources": []
+        },
+        {
+          "id": "g1-option-3",
+          "variant": "g1-option-3",
+          "consumes": {
+            "group-1-body": 1
+          },
+          "operation": "M0",
+          "sources": []
+        },
+        {
+          "id": "g2-option-1",
+          "variant": "g2-option-1",
+          "consumes": {
+            "group-2-body": 1
+          },
+          "operation": "M0",
+          "sources": []
+        },
+        {
+          "id": "g2-option-2",
+          "variant": "g2-option-2",
+          "consumes": {
+            "group-2-body": 1
+          },
+          "operation": "M0",
+          "sources": []
+        },
+        {
+          "id": "g3-option-1",
+          "variant": "g3-option-1",
+          "consumes": {
+            "group-3-body": 1
+          },
+          "operation": "M0",
+          "sources": []
+        },
+        {
+          "id": "g3-option-2",
+          "variant": "g3-option-2",
+          "consumes": {
+            "group-3-body": 1
+          },
+          "operation": "M0",
+          "sources": []
+        },
+        {
+          "id": "g4-option-1",
+          "variant": "g4-option-1",
+          "consumes": {
+            "group-4-body": 1
+          },
+          "operation": "M0",
+          "sources": []
+        },
+        {
+          "id": "g4-option-2",
+          "variant": "g4-option-2",
+          "consumes": {
+            "group-4-body": 1
+          },
+          "operation": "M0",
+          "sources": []
+        },
+        {
+          "id": "g5-option-1",
+          "variant": "g5-option-1",
+          "consumes": {
+            "group-5-body": 1
+          },
+          "operation": "M0",
+          "sources": []
+        },
+        {
+          "id": "g5-option-2",
+          "variant": "g5-option-2",
+          "consumes": {
+            "group-5-body": 1
+          },
+          "operation": "M0",
+          "sources": []
+        }
+      ]
+    }
+  },
+  "competitive": {
+    "review": "pending",
+    "targets": [],
+    "search_log": []
+  },
+  "change_ledger": [
+    {
+      "revision": 1,
+      "on": "2026-12-09",
+      "decision": "Initial Gate 3 evidence packet."
+    }
+  ],
+  "ppo_crosswalk": [
+    {
+      "ppo_team_id": "45",
+      "dataslate_id": "2026-4",
+      "status": "candidate",
+      "rules_equivalence_sources": [],
+      "retail_equivalence_sources": []
+    }
+  ]
+}
