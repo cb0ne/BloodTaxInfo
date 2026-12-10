@@ -1,0 +1,49 @@
+slate,cohort,anchor,publication_date,evidence_type,lag_days,assumed_effective_date,reported_window_start,reported_window_end,relation,ppo_exception,ppo_totals_source_id
+2024-4,GT+,2024-4,,edition_boundary,0,,2024-10-05,2025-01-29,unknown,,ppo:d9d2465b094182eb56ec0406
+2024-4,GT+,2024-4,,edition_boundary,7,,2024-10-05,2025-01-29,unknown,,ppo:d9d2465b094182eb56ec0406
+2024-4,GT+,2024-4,,edition_boundary,14,,2024-10-05,2025-01-29,unknown,,ppo:d9d2465b094182eb56ec0406
+2024-4,GT+,2024-4,,edition_boundary,21,,2024-10-05,2025-01-29,unknown,,ppo:d9d2465b094182eb56ec0406
+2025-1,GT+,2025-1,,unverified,0,,2025-01-30,2025-04-30,unknown,,ppo:f13b426480c93726e60c4037
+2025-1,GT+,2025-1,,unverified,7,,2025-01-30,2025-04-30,unknown,,ppo:f13b426480c93726e60c4037
+2025-1,GT+,2025-1,,unverified,14,,2025-01-30,2025-04-30,unknown,,ppo:f13b426480c93726e60c4037
+2025-1,GT+,2025-1,,unverified,21,,2025-01-30,2025-04-30,unknown,,ppo:f13b426480c93726e60c4037
+2025-2,GT+,2025-2,,unverified,0,,2025-05-01,2025-07-28,unknown,,ppo:d115af62247e11e941903e9a
+2025-2,GT+,2025-2,,unverified,7,,2025-05-01,2025-07-28,unknown,,ppo:d115af62247e11e941903e9a
+2025-2,GT+,2025-2,,unverified,14,,2025-05-01,2025-07-28,unknown,,ppo:d115af62247e11e941903e9a
+2025-2,GT+,2025-2,,unverified,21,,2025-05-01,2025-07-28,unknown,,ppo:d115af62247e11e941903e9a
+2025-3,GT+,2025-3,,unverified,0,,2025-07-23,2025-10-27,unknown,,ppo:2c81520a6358f8b0faeccf9f
+2025-3,GT+,2025-3,,unverified,7,,2025-07-23,2025-10-27,unknown,,ppo:2c81520a6358f8b0faeccf9f
+2025-3,GT+,2025-3,,unverified,14,,2025-07-23,2025-10-27,unknown,,ppo:2c81520a6358f8b0faeccf9f
+2025-3,GT+,2025-3,,unverified,21,,2025-07-23,2025-10-27,unknown,,ppo:2c81520a6358f8b0faeccf9f
+2025-4,GT+,2025-4,,unverified,0,,2025-10-24,2026-02-02,unknown,,ppo:1771d28cb1a66ef3f28aaeff
+2025-4,GT+,2025-4,,unverified,7,,2025-10-24,2026-02-02,unknown,,ppo:1771d28cb1a66ef3f28aaeff
+2025-4,GT+,2025-4,,unverified,14,,2025-10-24,2026-02-02,unknown,,ppo:1771d28cb1a66ef3f28aaeff
+2025-4,GT+,2025-4,,unverified,21,,2025-10-24,2026-02-02,unknown,,ppo:1771d28cb1a66ef3f28aaeff
+2026-1,GT+,2026-1,,unverified,0,,2026-01-28,2026-04-27,unknown,,ppo:b425e95fadfa8f00b8fc0c73
+2026-1,GT+,2026-1,,unverified,7,,2026-01-28,2026-04-27,unknown,,ppo:b425e95fadfa8f00b8fc0c73
+2026-1,GT+,2026-1,,unverified,14,,2026-01-28,2026-04-27,unknown,,ppo:b425e95fadfa8f00b8fc0c73
+2026-1,GT+,2026-1,,unverified,21,,2026-01-28,2026-04-27,unknown,,ppo:b425e95fadfa8f00b8fc0c73
+2026-1,GT+,2026-1-emergency,2026-04-01,ppo_documented_exception,0,,2026-01-28,2026-04-27,source_specific_version_split,,ppo:b425e95fadfa8f00b8fc0c73
+2026-1,GT+,2026-1-emergency,2026-04-01,ppo_documented_exception,7,,2026-01-28,2026-04-27,source_specific_version_split,,ppo:b425e95fadfa8f00b8fc0c73
+2026-1,GT+,2026-1-emergency,2026-04-01,ppo_documented_exception,14,,2026-01-28,2026-04-27,source_specific_version_split,,ppo:b425e95fadfa8f00b8fc0c73
+2026-1,GT+,2026-1-emergency,2026-04-01,ppo_documented_exception,21,,2026-01-28,2026-04-27,source_specific_version_split,,ppo:b425e95fadfa8f00b8fc0c73
+2026-2,GT+,2026-2,2026-04-29,dated_team_rules_anchor,0,2026-04-29,2026-04-30,2026-08-26,cutoff_before_or_on_window_start,,ppo:2cfd4e60c5ac1f41155fe34c
+2026-2,GT+,2026-2,2026-04-29,dated_team_rules_anchor,7,2026-05-06,2026-04-30,2026-08-26,window_straddles_cutoff,,ppo:2cfd4e60c5ac1f41155fe34c
+2026-2,GT+,2026-2,2026-04-29,dated_team_rules_anchor,14,2026-05-13,2026-04-30,2026-08-26,window_straddles_cutoff,,ppo:2cfd4e60c5ac1f41155fe34c
+2026-2,GT+,2026-2,2026-04-29,dated_team_rules_anchor,21,2026-05-20,2026-04-30,2026-08-26,window_straddles_cutoff,,ppo:2cfd4e60c5ac1f41155fe34c
+2026-3,All Events,2026-3,2026-08-26,dated_team_rules_anchor,0,2026-08-26,2026-08-27,2026-11-21,cutoff_before_or_on_window_start,,ppo:b4f3c975dceaf11c3d776261
+2026-3,All Events,2026-3,2026-08-26,dated_team_rules_anchor,7,2026-09-02,2026-08-27,2026-11-21,window_straddles_cutoff,,ppo:b4f3c975dceaf11c3d776261
+2026-3,All Events,2026-3,2026-08-26,dated_team_rules_anchor,14,2026-09-09,2026-08-27,2026-11-21,window_straddles_cutoff,,ppo:b4f3c975dceaf11c3d776261
+2026-3,All Events,2026-3,2026-08-26,dated_team_rules_anchor,21,2026-09-16,2026-08-27,2026-11-21,window_straddles_cutoff,,ppo:b4f3c975dceaf11c3d776261
+2026-3,GT+,2026-3,2026-08-26,dated_team_rules_anchor,0,2026-08-26,2026-08-27,2026-11-21,cutoff_before_or_on_window_start,,ppo:a09179cfc673218113d7803b
+2026-3,GT+,2026-3,2026-08-26,dated_team_rules_anchor,7,2026-09-02,2026-08-27,2026-11-21,window_straddles_cutoff,,ppo:a09179cfc673218113d7803b
+2026-3,GT+,2026-3,2026-08-26,dated_team_rules_anchor,14,2026-09-09,2026-08-27,2026-11-21,window_straddles_cutoff,,ppo:a09179cfc673218113d7803b
+2026-3,GT+,2026-3,2026-08-26,dated_team_rules_anchor,21,2026-09-16,2026-08-27,2026-11-21,window_straddles_cutoff,,ppo:a09179cfc673218113d7803b
+2026-4,All Events,2026-4,2026-12-02,official_balance_announcement,0,2026-12-02,2026-11-05,2026-12-07,window_straddles_cutoff,pre-release WCW is included; team-event allocation unavailable,ppo:392786622f8fa0a6ca80f2f8
+2026-4,All Events,2026-4,2026-12-02,official_balance_announcement,7,2026-12-09,2026-11-05,2026-12-07,cutoff_after_window,pre-release WCW is included; team-event allocation unavailable,ppo:392786622f8fa0a6ca80f2f8
+2026-4,All Events,2026-4,2026-12-02,official_balance_announcement,14,2026-12-16,2026-11-05,2026-12-07,cutoff_after_window,pre-release WCW is included; team-event allocation unavailable,ppo:392786622f8fa0a6ca80f2f8
+2026-4,All Events,2026-4,2026-12-02,official_balance_announcement,21,2026-12-23,2026-11-05,2026-12-07,cutoff_after_window,pre-release WCW is included; team-event allocation unavailable,ppo:392786622f8fa0a6ca80f2f8
+2026-4,GT+,2026-4,2026-12-02,official_balance_announcement,0,2026-12-02,2026-11-05,2026-12-07,window_straddles_cutoff,pre-release WCW is included; team-event allocation unavailable,ppo:9d4936f75b235a6f987e4ad2
+2026-4,GT+,2026-4,2026-12-02,official_balance_announcement,7,2026-12-09,2026-11-05,2026-12-07,cutoff_after_window,pre-release WCW is included; team-event allocation unavailable,ppo:9d4936f75b235a6f987e4ad2
+2026-4,GT+,2026-4,2026-12-02,official_balance_announcement,14,2026-12-16,2026-11-05,2026-12-07,cutoff_after_window,pre-release WCW is included; team-event allocation unavailable,ppo:9d4936f75b235a6f987e4ad2
+2026-4,GT+,2026-4,2026-12-02,official_balance_announcement,21,2026-12-23,2026-11-05,2026-12-07,cutoff_after_window,pre-release WCW is included; team-event allocation unavailable,ppo:9d4936f75b235a6f987e4ad2

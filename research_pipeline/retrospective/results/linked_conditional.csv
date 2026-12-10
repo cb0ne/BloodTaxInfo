@@ -1,0 +1,15 @@
+slate,cohort,team,ppo_team_id,assurance,baseline_retail,baseline_models,increment_retail,increment_models,raw_win_rate,placing_rate,ppo_pick_rate,picks,ppo_entry_denominator,team_games,bayesian_win,bayesian_placing,ppo_source_id
+2026-4,GT+,Chaos Cult,5,conditional_point,3,22,0,0,0.5224,0.1053,0.0287,19,663,134,0.5146,0.1197,ppo:77b0f9d96d2bcdebe31a0dd6
+2026-4,GT+,Deathwatch,45,conditional_point,1,5,2,6,0.5041,0.0658,0.0573,38,663,245,0.5032,0.1,ppo:77b0f9d96d2bcdebe31a0dd6
+2026-4,GT+,Ratlings,31,conditional_point,1,11,3,6,0.4792,0.1429,0.0106,7,663,48,0.4916,0.1271,ppo:77b0f9d96d2bcdebe31a0dd6
+2026-4,GT+,Tempestus Aquilons,35,conditional_point,1,11,2,4,0.4457,0.0667,0.0226,15,663,92,0.4693,0.1119,ppo:77b0f9d96d2bcdebe31a0dd6
+2026-3,GT+,Chaos Cult,5,conditional_point,3,22,0,0,0.5772,0.2773,0.0221,32,1448,162,0.5536,0.183,ppo:71073cc18a4e1026cb462a93
+2026-3,GT+,Deathwatch,45,conditional_point,1,5,2,6,0.4808,0.1024,0.0497,72,1448,365,0.4839,0.1119,ppo:71073cc18a4e1026cb462a93
+2026-3,GT+,Tempestus Aquilons,35,conditional_point,1,11,2,4,0.4056,0.0528,0.0311,45,1448,196,0.4307,0.0915,ppo:71073cc18a4e1026cb462a93
+2026-3,All Events,Chaos Cult,5,conditional_point,3,22,0,0,0.5556,0.2159,0.014788921753159451,55,3719,234,,,ppo:9ab2f30ae1957b0e2d08860c
+2026-3,All Events,Deathwatch,45,conditional_point,1,5,2,6,0.5,0.1267,0.05888679752621673,219,3719,759,,,ppo:9ab2f30ae1957b0e2d08860c
+2026-3,All Events,Tempestus Aquilons,35,conditional_point,1,11,2,4,0.4395,0.078,0.02930895401989782,109,3719,372,,,ppo:9ab2f30ae1957b0e2d08860c
+2026-4,All Events,Deathwatch,45,conditional_point,1,5,2,6,0.4965,0.1,0.05832449628844114,55,943,288,,,ppo:227651d0469def289aa491b6
+2026-4,All Events,Chaos Cult,5,conditional_point,3,22,0,0,0.5068,0.087,0.024390243902439025,23,943,148,,,ppo:227651d0469def289aa491b6
+2026-4,All Events,Ratlings,31,conditional_point,1,11,3,6,0.4545,0.1,0.010604453870625663,10,943,55,,,ppo:227651d0469def289aa491b6
+2026-4,All Events,Tempestus Aquilons,35,conditional_point,1,11,2,4,0.4125,0.08,0.026511134676564158,25,943,120,,,ppo:227651d0469def289aa491b6

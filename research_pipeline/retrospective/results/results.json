@@ -1,0 +1,2778 @@
+{
+  "attribution": "Pretentious Plastic Ops, developed by Eric Basham",
+  "primary_lag_days": 14,
+  "lag_invariant_conditionally_linked_rows": 14,
+  "verified_event_level_rows": 0,
+  "ppo_input_sha256": {
+    "ppo_event_totals.json": "b5820ca94bbf33c11122ccabd9403d9db7da615682882d2bc33a00392b3d979b",
+    "ppo_rankings.json": "fc7e26dfd13e600f7c4f46cdd459f8421c07eab1288d57ae04b1a3bbb9d2231e",
+    "ppo_win_rates.json": "5ac49429b56dea76680bd5b321f69fee615993250c98484969330f846994d6b1",
+    "ppo_placing_rates.json": "d7fb36f071e8cc412c78487bb50566c68fdce9106a24fe0be23e56d44b8a3c30"
+  },
+  "analyses": {
+    "GT+/2026-3/all": {
+      "team_slate_rows": 3,
+      "unique_teams": 3,
+      "metrics": {
+        "baseline_retail:raw_win_rate": {
+          "n": 3,
+          "rho": 0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_retail:placing_rate": {
+          "n": 3,
+          "rho": 0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_retail:ppo_pick_rate": {
+          "n": 3,
+          "rho": -0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_retail:bayesian_win": {
+          "n": 3,
+          "rho": 0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_retail:bayesian_placing": {
+          "n": 3,
+          "rho": 0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_models:raw_win_rate": {
+          "n": 3,
+          "rho": 0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_models:placing_rate": {
+          "n": 3,
+          "rho": 0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_models:ppo_pick_rate": {
+          "n": 3,
+          "rho": -1.0,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_models:bayesian_win": {
+          "n": 3,
+          "rho": 0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_models:bayesian_placing": {
+          "n": 3,
+          "rho": 0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_retail:raw_win_rate": {
+          "n": 3,
+          "rho": -0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_retail:placing_rate": {
+          "n": 3,
+          "rho": -0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_retail:ppo_pick_rate": {
+          "n": 3,
+          "rho": 0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_retail:bayesian_win": {
+          "n": 3,
+          "rho": -0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_retail:bayesian_placing": {
+          "n": 3,
+          "rho": -0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_models:raw_win_rate": {
+          "n": 3,
+          "rho": -0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_models:placing_rate": {
+          "n": 3,
+          "rho": -0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_models:ppo_pick_rate": {
+          "n": 3,
+          "rho": 1.0,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_models:bayesian_win": {
+          "n": 3,
+          "rho": -0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_models:bayesian_placing": {
+          "n": 3,
+          "rho": -0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        }
+      }
+    },
+    "GT+/2026-3/50_games": {
+      "team_slate_rows": 3,
+      "unique_teams": 3,
+      "metrics": {
+        "baseline_retail:raw_win_rate": {
+          "n": 3,
+          "rho": 0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_retail:placing_rate": {
+          "n": 3,
+          "rho": 0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_retail:ppo_pick_rate": {
+          "n": 3,
+          "rho": -0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_retail:bayesian_win": {
+          "n": 3,
+          "rho": 0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_retail:bayesian_placing": {
+          "n": 3,
+          "rho": 0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_models:raw_win_rate": {
+          "n": 3,
+          "rho": 0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_models:placing_rate": {
+          "n": 3,
+          "rho": 0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_models:ppo_pick_rate": {
+          "n": 3,
+          "rho": -1.0,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_models:bayesian_win": {
+          "n": 3,
+          "rho": 0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_models:bayesian_placing": {
+          "n": 3,
+          "rho": 0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_retail:raw_win_rate": {
+          "n": 3,
+          "rho": -0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_retail:placing_rate": {
+          "n": 3,
+          "rho": -0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_retail:ppo_pick_rate": {
+          "n": 3,
+          "rho": 0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_retail:bayesian_win": {
+          "n": 3,
+          "rho": -0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_retail:bayesian_placing": {
+          "n": 3,
+          "rho": -0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_models:raw_win_rate": {
+          "n": 3,
+          "rho": -0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_models:placing_rate": {
+          "n": 3,
+          "rho": -0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_models:ppo_pick_rate": {
+          "n": 3,
+          "rho": 1.0,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_models:bayesian_win": {
+          "n": 3,
+          "rho": -0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_models:bayesian_placing": {
+          "n": 3,
+          "rho": -0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        }
+      }
+    },
+    "GT+/2026-3/documented_points": {
+      "team_slate_rows": 0,
+      "unique_teams": 0,
+      "metrics": {
+        "baseline_retail:raw_win_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_retail:placing_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_retail:ppo_pick_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_retail:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_retail:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:raw_win_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:placing_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:ppo_pick_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:raw_win_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:placing_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:ppo_pick_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:raw_win_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:placing_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:ppo_pick_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        }
+      }
+    },
+    "GT+/2026-4/all": {
+      "team_slate_rows": 4,
+      "unique_teams": 4,
+      "metrics": {
+        "baseline_retail:raw_win_rate": {
+          "n": 4,
+          "rho": 0.7745966692414834,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": 0.8660254037844387,
+            "Ratlings": 0.8660254037844387,
+            "Tempestus Aquilons": 0.8660254037844387
+          }
+        },
+        "baseline_retail:placing_rate": {
+          "n": 4,
+          "rho": 0.2581988897471611,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": 0.0,
+            "Ratlings": 0.8660254037844387,
+            "Tempestus Aquilons": 0.0
+          }
+        },
+        "baseline_retail:ppo_pick_rate": {
+          "n": 4,
+          "rho": 0.2581988897471611,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": 0.8660254037844387,
+            "Ratlings": 0.0,
+            "Tempestus Aquilons": 0.0
+          }
+        },
+        "baseline_retail:bayesian_win": {
+          "n": 4,
+          "rho": 0.7745966692414834,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": 0.8660254037844387,
+            "Ratlings": 0.8660254037844387,
+            "Tempestus Aquilons": 0.8660254037844387
+          }
+        },
+        "baseline_retail:bayesian_placing": {
+          "n": 4,
+          "rho": 0.2581988897471611,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": 0.0,
+            "Ratlings": 0.8660254037844387,
+            "Tempestus Aquilons": 0.0
+          }
+        },
+        "baseline_models:raw_win_rate": {
+          "n": 4,
+          "rho": 0.31622776601683794,
+          "leave_one_team_out": {
+            "Chaos Cult": -0.8660254037844387,
+            "Deathwatch": 0.8660254037844387,
+            "Ratlings": 0.5,
+            "Tempestus Aquilons": 0.5
+          }
+        },
+        "baseline_models:placing_rate": {
+          "n": 4,
+          "rho": 0.6324555320336759,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.8660254037844387,
+            "Deathwatch": 0.0,
+            "Ratlings": 1.0,
+            "Tempestus Aquilons": 0.5
+          }
+        },
+        "baseline_models:ppo_pick_rate": {
+          "n": 4,
+          "rho": -0.31622776601683794,
+          "leave_one_team_out": {
+            "Chaos Cult": -0.8660254037844387,
+            "Deathwatch": 0.8660254037844387,
+            "Ratlings": -0.5,
+            "Tempestus Aquilons": -0.5
+          }
+        },
+        "baseline_models:bayesian_win": {
+          "n": 4,
+          "rho": 0.31622776601683794,
+          "leave_one_team_out": {
+            "Chaos Cult": -0.8660254037844387,
+            "Deathwatch": 0.8660254037844387,
+            "Ratlings": 0.5,
+            "Tempestus Aquilons": 0.5
+          }
+        },
+        "baseline_models:bayesian_placing": {
+          "n": 4,
+          "rho": 0.6324555320336759,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.8660254037844387,
+            "Deathwatch": 0.0,
+            "Ratlings": 1.0,
+            "Tempestus Aquilons": 0.5
+          }
+        },
+        "increment_retail:raw_win_rate": {
+          "n": 4,
+          "rho": -0.6324555320336759,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.0,
+            "Deathwatch": -0.5,
+            "Ratlings": -0.8660254037844387,
+            "Tempestus Aquilons": -1.0
+          }
+        },
+        "increment_retail:placing_rate": {
+          "n": 4,
+          "rho": 0.31622776601683794,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.8660254037844387,
+            "Deathwatch": 0.5,
+            "Ratlings": -0.8660254037844387,
+            "Tempestus Aquilons": 0.5
+          }
+        },
+        "increment_retail:ppo_pick_rate": {
+          "n": 4,
+          "rho": -0.6324555320336759,
+          "leave_one_team_out": {
+            "Chaos Cult": -0.8660254037844387,
+            "Deathwatch": -1.0,
+            "Ratlings": 0.0,
+            "Tempestus Aquilons": -0.5
+          }
+        },
+        "increment_retail:bayesian_win": {
+          "n": 4,
+          "rho": -0.6324555320336759,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.0,
+            "Deathwatch": -0.5,
+            "Ratlings": -0.8660254037844387,
+            "Tempestus Aquilons": -1.0
+          }
+        },
+        "increment_retail:bayesian_placing": {
+          "n": 4,
+          "rho": 0.31622776601683794,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.8660254037844387,
+            "Deathwatch": 0.5,
+            "Ratlings": -0.8660254037844387,
+            "Tempestus Aquilons": 0.5
+          }
+        },
+        "increment_models:raw_win_rate": {
+          "n": 4,
+          "rho": -0.31622776601683794,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.8660254037844387,
+            "Deathwatch": -0.5,
+            "Ratlings": -0.5,
+            "Tempestus Aquilons": -0.8660254037844387
+          }
+        },
+        "increment_models:placing_rate": {
+          "n": 4,
+          "rho": -0.10540925533894598,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.0,
+            "Deathwatch": 0.5,
+            "Ratlings": -1.0,
+            "Tempestus Aquilons": 0.0
+          }
+        },
+        "increment_models:ppo_pick_rate": {
+          "n": 4,
+          "rho": -0.10540925533894598,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.0,
+            "Deathwatch": -1.0,
+            "Ratlings": 0.5,
+            "Tempestus Aquilons": 0.0
+          }
+        },
+        "increment_models:bayesian_win": {
+          "n": 4,
+          "rho": -0.31622776601683794,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.8660254037844387,
+            "Deathwatch": -0.5,
+            "Ratlings": -0.5,
+            "Tempestus Aquilons": -0.8660254037844387
+          }
+        },
+        "increment_models:bayesian_placing": {
+          "n": 4,
+          "rho": -0.10540925533894598,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.0,
+            "Deathwatch": 0.5,
+            "Ratlings": -1.0,
+            "Tempestus Aquilons": 0.0
+          }
+        }
+      }
+    },
+    "GT+/2026-4/50_games": {
+      "team_slate_rows": 3,
+      "unique_teams": 3,
+      "metrics": {
+        "baseline_retail:raw_win_rate": {
+          "n": 3,
+          "rho": 0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_retail:placing_rate": {
+          "n": 3,
+          "rho": 0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_retail:ppo_pick_rate": {
+          "n": 3,
+          "rho": 0.0,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_retail:bayesian_win": {
+          "n": 3,
+          "rho": 0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_retail:bayesian_placing": {
+          "n": 3,
+          "rho": 0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_models:raw_win_rate": {
+          "n": 3,
+          "rho": 0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_models:placing_rate": {
+          "n": 3,
+          "rho": 1.0,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_models:ppo_pick_rate": {
+          "n": 3,
+          "rho": -0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_models:bayesian_win": {
+          "n": 3,
+          "rho": 0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_models:bayesian_placing": {
+          "n": 3,
+          "rho": 1.0,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_retail:raw_win_rate": {
+          "n": 3,
+          "rho": -0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_retail:placing_rate": {
+          "n": 3,
+          "rho": -0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_retail:ppo_pick_rate": {
+          "n": 3,
+          "rho": 0.0,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_retail:bayesian_win": {
+          "n": 3,
+          "rho": -0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_retail:bayesian_placing": {
+          "n": 3,
+          "rho": -0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_models:raw_win_rate": {
+          "n": 3,
+          "rho": -0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_models:placing_rate": {
+          "n": 3,
+          "rho": -1.0,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_models:ppo_pick_rate": {
+          "n": 3,
+          "rho": 0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_models:bayesian_win": {
+          "n": 3,
+          "rho": -0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_models:bayesian_placing": {
+          "n": 3,
+          "rho": -1.0,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        }
+      }
+    },
+    "GT+/2026-4/documented_points": {
+      "team_slate_rows": 0,
+      "unique_teams": 0,
+      "metrics": {
+        "baseline_retail:raw_win_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_retail:placing_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_retail:ppo_pick_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_retail:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_retail:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:raw_win_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:placing_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:ppo_pick_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:raw_win_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:placing_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:ppo_pick_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:raw_win_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:placing_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:ppo_pick_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        }
+      }
+    },
+    "GT+/pooled/all": {
+      "team_slate_rows": 7,
+      "unique_teams": 4,
+      "metrics": {
+        "baseline_retail:raw_win_rate": {
+          "n": 7,
+          "rho": 0.7905694150420949,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": 0.8660254037844386,
+            "Ratlings": 0.8280786712108251,
+            "Tempestus Aquilons": 0.8660254037844386
+          }
+        },
+        "baseline_retail:placing_rate": {
+          "n": 7,
+          "rho": 0.6324555320336759,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": 0.5773502691896257,
+            "Ratlings": 0.8280786712108251,
+            "Tempestus Aquilons": 0.5773502691896257
+          }
+        },
+        "baseline_retail:ppo_pick_rate": {
+          "n": 7,
+          "rho": -0.31622776601683794,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": 0.0,
+            "Ratlings": -0.6210590034081188,
+            "Tempestus Aquilons": -0.28867513459481287
+          }
+        },
+        "baseline_retail:bayesian_win": {
+          "n": 7,
+          "rho": 0.7905694150420949,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": 0.8660254037844386,
+            "Ratlings": 0.8280786712108251,
+            "Tempestus Aquilons": 0.8660254037844386
+          }
+        },
+        "baseline_retail:bayesian_placing": {
+          "n": 7,
+          "rho": 0.6381792281739725,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": 0.5773502691896257,
+            "Ratlings": 0.8401680504168059,
+            "Tempestus Aquilons": 0.5773502691896257
+          }
+        },
+        "baseline_models:raw_win_rate": {
+          "n": 7,
+          "rho": 0.37796447300922725,
+          "leave_one_team_out": {
+            "Chaos Cult": -0.8660254037844386,
+            "Deathwatch": 0.8660254037844386,
+            "Ratlings": 0.47809144373375745,
+            "Tempestus Aquilons": 0.6324555320336759
+          }
+        },
+        "baseline_models:placing_rate": {
+          "n": 7,
+          "rho": 0.5669467095138409,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.0,
+            "Deathwatch": 0.5773502691896257,
+            "Ratlings": 0.5976143046671968,
+            "Tempestus Aquilons": 0.7905694150420948
+          }
+        },
+        "baseline_models:ppo_pick_rate": {
+          "n": 7,
+          "rho": -0.6614378277661477,
+          "leave_one_team_out": {
+            "Chaos Cult": -0.8660254037844386,
+            "Deathwatch": 0.0,
+            "Ratlings": -0.8366600265340756,
+            "Tempestus Aquilons": -0.6324555320336759
+          }
+        },
+        "baseline_models:bayesian_win": {
+          "n": 7,
+          "rho": 0.472455591261534,
+          "leave_one_team_out": {
+            "Chaos Cult": -0.5773502691896257,
+            "Deathwatch": 0.8660254037844386,
+            "Ratlings": 0.47809144373375745,
+            "Tempestus Aquilons": 0.7905694150420948
+          }
+        },
+        "baseline_models:bayesian_placing": {
+          "n": 7,
+          "rho": 0.619750683009635,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.14808721943977307,
+            "Deathwatch": 0.5773502691896257,
+            "Ratlings": 0.6669729688499156,
+            "Tempestus Aquilons": 0.7905694150420948
+          }
+        },
+        "increment_retail:raw_win_rate": {
+          "n": 7,
+          "rho": -0.6972166887783964,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.0,
+            "Deathwatch": -0.6324555320336759,
+            "Ratlings": -0.8280786712108251,
+            "Tempestus Aquilons": -0.9486832980505138
+          }
+        },
+        "increment_retail:placing_rate": {
+          "n": 7,
+          "rho": -0.27888667551135854,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.7071067811865475,
+            "Deathwatch": -0.26352313834736496,
+            "Ratlings": -0.8280786712108251,
+            "Tempestus Aquilons": -0.26352313834736496
+          }
+        },
+        "increment_retail:ppo_pick_rate": {
+          "n": 7,
+          "rho": -0.05976143046671969,
+          "leave_one_team_out": {
+            "Chaos Cult": -0.7071067811865475,
+            "Deathwatch": -0.31622776601683794,
+            "Ratlings": 0.6210590034081188,
+            "Tempestus Aquilons": -0.10540925533894598
+          }
+        },
+        "increment_retail:bayesian_win": {
+          "n": 7,
+          "rho": -0.5976143046671969,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.35355339059327373,
+            "Deathwatch": -0.6324555320336759,
+            "Ratlings": -0.8280786712108251,
+            "Tempestus Aquilons": -0.7905694150420948
+          }
+        },
+        "increment_retail:bayesian_placing": {
+          "n": 7,
+          "rho": -0.28141058827257937,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.7254762501100117,
+            "Deathwatch": -0.26352313834736496,
+            "Ratlings": -0.8401680504168059,
+            "Tempestus Aquilons": -0.26352313834736496
+          }
+        },
+        "increment_models:raw_win_rate": {
+          "n": 7,
+          "rho": -0.37796447300922725,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.8660254037844386,
+            "Deathwatch": -0.6324555320336759,
+            "Ratlings": -0.47809144373375745,
+            "Tempestus Aquilons": -0.8660254037844386
+          }
+        },
+        "increment_models:placing_rate": {
+          "n": 7,
+          "rho": -0.30237157840738177,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.5773502691896257,
+            "Deathwatch": -0.26352313834736496,
+            "Ratlings": -0.5976143046671968,
+            "Tempestus Aquilons": -0.5773502691896257
+          }
+        },
+        "increment_models:ppo_pick_rate": {
+          "n": 7,
+          "rho": 0.3401680257083045,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.28867513459481287,
+            "Deathwatch": -0.31622776601683794,
+            "Ratlings": 0.8366600265340756,
+            "Tempestus Aquilons": 0.28867513459481287
+          }
+        },
+        "increment_models:bayesian_win": {
+          "n": 7,
+          "rho": -0.37796447300922725,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.8660254037844386,
+            "Deathwatch": -0.6324555320336759,
+            "Ratlings": -0.47809144373375745,
+            "Tempestus Aquilons": -0.8660254037844386
+          }
+        },
+        "increment_models:bayesian_placing": {
+          "n": 7,
+          "rho": -0.3527811580208691,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.44426165831931924,
+            "Deathwatch": -0.26352313834736496,
+            "Ratlings": -0.6669729688499156,
+            "Tempestus Aquilons": -0.5773502691896257
+          }
+        }
+      }
+    },
+    "GT+/pooled/50_games": {
+      "team_slate_rows": 6,
+      "unique_teams": 3,
+      "metrics": {
+        "baseline_retail:raw_win_rate": {
+          "n": 6,
+          "rho": 0.8280786712108251,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": 0.8944271909999159,
+            "Tempestus Aquilons": 0.8944271909999159
+          }
+        },
+        "baseline_retail:placing_rate": {
+          "n": 6,
+          "rho": 0.8280786712108251,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": 0.8944271909999159,
+            "Tempestus Aquilons": 0.8944271909999159
+          }
+        },
+        "baseline_retail:ppo_pick_rate": {
+          "n": 6,
+          "rho": -0.6210590034081188,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": -0.4472135954999579,
+            "Tempestus Aquilons": -0.8944271909999159
+          }
+        },
+        "baseline_retail:bayesian_win": {
+          "n": 6,
+          "rho": 0.8280786712108251,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": 0.8944271909999159,
+            "Tempestus Aquilons": 0.8944271909999159
+          }
+        },
+        "baseline_retail:bayesian_placing": {
+          "n": 6,
+          "rho": 0.8401680504168059,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": 0.8944271909999159,
+            "Tempestus Aquilons": 0.8944271909999159
+          }
+        },
+        "baseline_models:raw_win_rate": {
+          "n": 6,
+          "rho": 0.47809144373375745,
+          "leave_one_team_out": {
+            "Chaos Cult": -0.8944271909999159,
+            "Deathwatch": 0.8944271909999159,
+            "Tempestus Aquilons": 0.8944271909999159
+          }
+        },
+        "baseline_models:placing_rate": {
+          "n": 6,
+          "rho": 0.5976143046671968,
+          "leave_one_team_out": {
+            "Chaos Cult": -0.4472135954999579,
+            "Deathwatch": 0.8944271909999159,
+            "Tempestus Aquilons": 0.8944271909999159
+          }
+        },
+        "baseline_models:ppo_pick_rate": {
+          "n": 6,
+          "rho": -0.8366600265340756,
+          "leave_one_team_out": {
+            "Chaos Cult": -0.8944271909999159,
+            "Deathwatch": -0.4472135954999579,
+            "Tempestus Aquilons": -0.8944271909999159
+          }
+        },
+        "baseline_models:bayesian_win": {
+          "n": 6,
+          "rho": 0.47809144373375745,
+          "leave_one_team_out": {
+            "Chaos Cult": -0.8944271909999159,
+            "Deathwatch": 0.8944271909999159,
+            "Tempestus Aquilons": 0.8944271909999159
+          }
+        },
+        "baseline_models:bayesian_placing": {
+          "n": 6,
+          "rho": 0.6669729688499156,
+          "leave_one_team_out": {
+            "Chaos Cult": -0.23570226039551587,
+            "Deathwatch": 0.8944271909999159,
+            "Tempestus Aquilons": 0.8944271909999159
+          }
+        },
+        "increment_retail:raw_win_rate": {
+          "n": 6,
+          "rho": -0.8280786712108251,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": -0.8944271909999159,
+            "Tempestus Aquilons": -0.8944271909999159
+          }
+        },
+        "increment_retail:placing_rate": {
+          "n": 6,
+          "rho": -0.8280786712108251,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": -0.8944271909999159,
+            "Tempestus Aquilons": -0.8944271909999159
+          }
+        },
+        "increment_retail:ppo_pick_rate": {
+          "n": 6,
+          "rho": 0.6210590034081188,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": 0.4472135954999579,
+            "Tempestus Aquilons": 0.8944271909999159
+          }
+        },
+        "increment_retail:bayesian_win": {
+          "n": 6,
+          "rho": -0.8280786712108251,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": -0.8944271909999159,
+            "Tempestus Aquilons": -0.8944271909999159
+          }
+        },
+        "increment_retail:bayesian_placing": {
+          "n": 6,
+          "rho": -0.8401680504168059,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": -0.8944271909999159,
+            "Tempestus Aquilons": -0.8944271909999159
+          }
+        },
+        "increment_models:raw_win_rate": {
+          "n": 6,
+          "rho": -0.47809144373375745,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.8944271909999159,
+            "Deathwatch": -0.8944271909999159,
+            "Tempestus Aquilons": -0.8944271909999159
+          }
+        },
+        "increment_models:placing_rate": {
+          "n": 6,
+          "rho": -0.5976143046671968,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.4472135954999579,
+            "Deathwatch": -0.8944271909999159,
+            "Tempestus Aquilons": -0.8944271909999159
+          }
+        },
+        "increment_models:ppo_pick_rate": {
+          "n": 6,
+          "rho": 0.8366600265340756,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.8944271909999159,
+            "Deathwatch": 0.4472135954999579,
+            "Tempestus Aquilons": 0.8944271909999159
+          }
+        },
+        "increment_models:bayesian_win": {
+          "n": 6,
+          "rho": -0.47809144373375745,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.8944271909999159,
+            "Deathwatch": -0.8944271909999159,
+            "Tempestus Aquilons": -0.8944271909999159
+          }
+        },
+        "increment_models:bayesian_placing": {
+          "n": 6,
+          "rho": -0.6669729688499156,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.23570226039551587,
+            "Deathwatch": -0.8944271909999159,
+            "Tempestus Aquilons": -0.8944271909999159
+          }
+        }
+      }
+    },
+    "GT+/pooled/documented_points": {
+      "team_slate_rows": 0,
+      "unique_teams": 0,
+      "metrics": {
+        "baseline_retail:raw_win_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_retail:placing_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_retail:ppo_pick_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_retail:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_retail:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:raw_win_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:placing_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:ppo_pick_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:raw_win_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:placing_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:ppo_pick_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:raw_win_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:placing_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:ppo_pick_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        }
+      }
+    },
+    "All Events/2026-3/all": {
+      "team_slate_rows": 3,
+      "unique_teams": 3,
+      "metrics": {
+        "baseline_retail:raw_win_rate": {
+          "n": 3,
+          "rho": 0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_retail:placing_rate": {
+          "n": 3,
+          "rho": 0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_retail:ppo_pick_rate": {
+          "n": 3,
+          "rho": -0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_retail:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_retail:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:raw_win_rate": {
+          "n": 3,
+          "rho": 0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_models:placing_rate": {
+          "n": 3,
+          "rho": 0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_models:ppo_pick_rate": {
+          "n": 3,
+          "rho": -1.0,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_models:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:raw_win_rate": {
+          "n": 3,
+          "rho": -0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_retail:placing_rate": {
+          "n": 3,
+          "rho": -0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_retail:ppo_pick_rate": {
+          "n": 3,
+          "rho": 0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_retail:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:raw_win_rate": {
+          "n": 3,
+          "rho": -0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_models:placing_rate": {
+          "n": 3,
+          "rho": -0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_models:ppo_pick_rate": {
+          "n": 3,
+          "rho": 1.0,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_models:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        }
+      }
+    },
+    "All Events/2026-3/50_games": {
+      "team_slate_rows": 3,
+      "unique_teams": 3,
+      "metrics": {
+        "baseline_retail:raw_win_rate": {
+          "n": 3,
+          "rho": 0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_retail:placing_rate": {
+          "n": 3,
+          "rho": 0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_retail:ppo_pick_rate": {
+          "n": 3,
+          "rho": -0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_retail:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_retail:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:raw_win_rate": {
+          "n": 3,
+          "rho": 0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_models:placing_rate": {
+          "n": 3,
+          "rho": 0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_models:ppo_pick_rate": {
+          "n": 3,
+          "rho": -1.0,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "baseline_models:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:raw_win_rate": {
+          "n": 3,
+          "rho": -0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_retail:placing_rate": {
+          "n": 3,
+          "rho": -0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_retail:ppo_pick_rate": {
+          "n": 3,
+          "rho": 0.8660254037844387,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_retail:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:raw_win_rate": {
+          "n": 3,
+          "rho": -0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_models:placing_rate": {
+          "n": 3,
+          "rho": -0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_models:ppo_pick_rate": {
+          "n": 3,
+          "rho": 1.0,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": null,
+            "Tempestus Aquilons": null
+          }
+        },
+        "increment_models:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        }
+      }
+    },
+    "All Events/2026-3/documented_points": {
+      "team_slate_rows": 0,
+      "unique_teams": 0,
+      "metrics": {
+        "baseline_retail:raw_win_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_retail:placing_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_retail:ppo_pick_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_retail:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_retail:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:raw_win_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:placing_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:ppo_pick_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:raw_win_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:placing_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:ppo_pick_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:raw_win_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:placing_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:ppo_pick_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        }
+      }
+    },
+    "All Events/2026-4/all": {
+      "team_slate_rows": 4,
+      "unique_teams": 4,
+      "metrics": {
+        "baseline_retail:raw_win_rate": {
+          "n": 4,
+          "rho": 0.7745966692414834,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": 0.8660254037844387,
+            "Ratlings": 0.8660254037844387,
+            "Tempestus Aquilons": 0.8660254037844387
+          }
+        },
+        "baseline_retail:placing_rate": {
+          "n": 4,
+          "rho": -0.2721655269759087,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": 0.0,
+            "Ratlings": 0.0,
+            "Tempestus Aquilons": -1.0
+          }
+        },
+        "baseline_retail:ppo_pick_rate": {
+          "n": 4,
+          "rho": -0.2581988897471611,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": 0.0,
+            "Ratlings": -0.8660254037844387,
+            "Tempestus Aquilons": 0.0
+          }
+        },
+        "baseline_retail:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_retail:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:raw_win_rate": {
+          "n": 4,
+          "rho": 0.31622776601683794,
+          "leave_one_team_out": {
+            "Chaos Cult": -0.8660254037844387,
+            "Deathwatch": 0.8660254037844387,
+            "Ratlings": 0.5,
+            "Tempestus Aquilons": 0.5
+          }
+        },
+        "baseline_models:placing_rate": {
+          "n": 4,
+          "rho": -0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": -0.5,
+            "Deathwatch": 0.0,
+            "Ratlings": -0.5,
+            "Tempestus Aquilons": -0.8660254037844387
+          }
+        },
+        "baseline_models:ppo_pick_rate": {
+          "n": 4,
+          "rho": -0.6324555320336759,
+          "leave_one_team_out": {
+            "Chaos Cult": -0.8660254037844387,
+            "Deathwatch": 0.0,
+            "Ratlings": -1.0,
+            "Tempestus Aquilons": -0.5
+          }
+        },
+        "baseline_models:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:raw_win_rate": {
+          "n": 4,
+          "rho": -0.6324555320336759,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.0,
+            "Deathwatch": -0.5,
+            "Ratlings": -0.8660254037844387,
+            "Tempestus Aquilons": -1.0
+          }
+        },
+        "increment_retail:placing_rate": {
+          "n": 4,
+          "rho": 0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.5,
+            "Deathwatch": 0.5,
+            "Ratlings": 0.0,
+            "Tempestus Aquilons": 0.8660254037844387
+          }
+        },
+        "increment_retail:ppo_pick_rate": {
+          "n": 4,
+          "rho": -0.31622776601683794,
+          "leave_one_team_out": {
+            "Chaos Cult": -0.8660254037844387,
+            "Deathwatch": -0.5,
+            "Ratlings": 0.8660254037844387,
+            "Tempestus Aquilons": -0.5
+          }
+        },
+        "increment_retail:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:raw_win_rate": {
+          "n": 4,
+          "rho": -0.31622776601683794,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.8660254037844387,
+            "Deathwatch": -0.5,
+            "Ratlings": -0.5,
+            "Tempestus Aquilons": -0.8660254037844387
+          }
+        },
+        "increment_models:placing_rate": {
+          "n": 4,
+          "rho": 0.7777777777777778,
+          "leave_one_team_out": {
+            "Chaos Cult": 1.0,
+            "Deathwatch": 0.5,
+            "Ratlings": 0.5,
+            "Tempestus Aquilons": 1.0
+          }
+        },
+        "increment_models:ppo_pick_rate": {
+          "n": 4,
+          "rho": 0.10540925533894598,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.0,
+            "Deathwatch": -0.5,
+            "Ratlings": 1.0,
+            "Tempestus Aquilons": 0.0
+          }
+        },
+        "increment_models:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        }
+      }
+    },
+    "All Events/2026-4/50_games": {
+      "team_slate_rows": 4,
+      "unique_teams": 4,
+      "metrics": {
+        "baseline_retail:raw_win_rate": {
+          "n": 4,
+          "rho": 0.7745966692414834,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": 0.8660254037844387,
+            "Ratlings": 0.8660254037844387,
+            "Tempestus Aquilons": 0.8660254037844387
+          }
+        },
+        "baseline_retail:placing_rate": {
+          "n": 4,
+          "rho": -0.2721655269759087,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": 0.0,
+            "Ratlings": 0.0,
+            "Tempestus Aquilons": -1.0
+          }
+        },
+        "baseline_retail:ppo_pick_rate": {
+          "n": 4,
+          "rho": -0.2581988897471611,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": 0.0,
+            "Ratlings": -0.8660254037844387,
+            "Tempestus Aquilons": 0.0
+          }
+        },
+        "baseline_retail:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_retail:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:raw_win_rate": {
+          "n": 4,
+          "rho": 0.31622776601683794,
+          "leave_one_team_out": {
+            "Chaos Cult": -0.8660254037844387,
+            "Deathwatch": 0.8660254037844387,
+            "Ratlings": 0.5,
+            "Tempestus Aquilons": 0.5
+          }
+        },
+        "baseline_models:placing_rate": {
+          "n": 4,
+          "rho": -0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": -0.5,
+            "Deathwatch": 0.0,
+            "Ratlings": -0.5,
+            "Tempestus Aquilons": -0.8660254037844387
+          }
+        },
+        "baseline_models:ppo_pick_rate": {
+          "n": 4,
+          "rho": -0.6324555320336759,
+          "leave_one_team_out": {
+            "Chaos Cult": -0.8660254037844387,
+            "Deathwatch": 0.0,
+            "Ratlings": -1.0,
+            "Tempestus Aquilons": -0.5
+          }
+        },
+        "baseline_models:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:raw_win_rate": {
+          "n": 4,
+          "rho": -0.6324555320336759,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.0,
+            "Deathwatch": -0.5,
+            "Ratlings": -0.8660254037844387,
+            "Tempestus Aquilons": -1.0
+          }
+        },
+        "increment_retail:placing_rate": {
+          "n": 4,
+          "rho": 0.5,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.5,
+            "Deathwatch": 0.5,
+            "Ratlings": 0.0,
+            "Tempestus Aquilons": 0.8660254037844387
+          }
+        },
+        "increment_retail:ppo_pick_rate": {
+          "n": 4,
+          "rho": -0.31622776601683794,
+          "leave_one_team_out": {
+            "Chaos Cult": -0.8660254037844387,
+            "Deathwatch": -0.5,
+            "Ratlings": 0.8660254037844387,
+            "Tempestus Aquilons": -0.5
+          }
+        },
+        "increment_retail:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:raw_win_rate": {
+          "n": 4,
+          "rho": -0.31622776601683794,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.8660254037844387,
+            "Deathwatch": -0.5,
+            "Ratlings": -0.5,
+            "Tempestus Aquilons": -0.8660254037844387
+          }
+        },
+        "increment_models:placing_rate": {
+          "n": 4,
+          "rho": 0.7777777777777778,
+          "leave_one_team_out": {
+            "Chaos Cult": 1.0,
+            "Deathwatch": 0.5,
+            "Ratlings": 0.5,
+            "Tempestus Aquilons": 1.0
+          }
+        },
+        "increment_models:ppo_pick_rate": {
+          "n": 4,
+          "rho": 0.10540925533894598,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.0,
+            "Deathwatch": -0.5,
+            "Ratlings": 1.0,
+            "Tempestus Aquilons": 0.0
+          }
+        },
+        "increment_models:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        }
+      }
+    },
+    "All Events/2026-4/documented_points": {
+      "team_slate_rows": 0,
+      "unique_teams": 0,
+      "metrics": {
+        "baseline_retail:raw_win_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_retail:placing_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_retail:ppo_pick_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_retail:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_retail:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:raw_win_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:placing_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:ppo_pick_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:raw_win_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:placing_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:ppo_pick_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:raw_win_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:placing_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:ppo_pick_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        }
+      }
+    },
+    "All Events/pooled/all": {
+      "team_slate_rows": 7,
+      "unique_teams": 4,
+      "metrics": {
+        "baseline_retail:raw_win_rate": {
+          "n": 7,
+          "rho": 0.7905694150420949,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": 0.8660254037844386,
+            "Ratlings": 0.8280786712108251,
+            "Tempestus Aquilons": 0.8660254037844386
+          }
+        },
+        "baseline_retail:placing_rate": {
+          "n": 7,
+          "rho": 0.3190896140869863,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": 0.5773502691896257,
+            "Ratlings": 0.41403933560541256,
+            "Tempestus Aquilons": 0.0
+          }
+        },
+        "baseline_retail:ppo_pick_rate": {
+          "n": 7,
+          "rho": -0.47434164902525694,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": -0.28867513459481287,
+            "Ratlings": -0.8280786712108251,
+            "Tempestus Aquilons": -0.28867513459481287
+          }
+        },
+        "baseline_retail:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_retail:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:raw_win_rate": {
+          "n": 7,
+          "rho": 0.37796447300922725,
+          "leave_one_team_out": {
+            "Chaos Cult": -0.8660254037844386,
+            "Deathwatch": 0.8660254037844386,
+            "Ratlings": 0.47809144373375745,
+            "Tempestus Aquilons": 0.6324555320336759
+          }
+        },
+        "baseline_models:placing_rate": {
+          "n": 7,
+          "rho": -0.04767312946227961,
+          "leave_one_team_out": {
+            "Chaos Cult": -0.7404360971988654,
+            "Deathwatch": 0.5773502691896257,
+            "Ratlings": 0.0,
+            "Tempestus Aquilons": -0.08111071056538127
+          }
+        },
+        "baseline_models:ppo_pick_rate": {
+          "n": 7,
+          "rho": -0.7559289460184545,
+          "leave_one_team_out": {
+            "Chaos Cult": -0.8660254037844386,
+            "Deathwatch": -0.28867513459481287,
+            "Ratlings": -0.9561828874675149,
+            "Tempestus Aquilons": -0.6324555320336759
+          }
+        },
+        "baseline_models:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:raw_win_rate": {
+          "n": 7,
+          "rho": -0.6972166887783964,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.0,
+            "Deathwatch": -0.6324555320336759,
+            "Ratlings": -0.8280786712108251,
+            "Tempestus Aquilons": -0.9486832980505138
+          }
+        },
+        "increment_retail:placing_rate": {
+          "n": 7,
+          "rho": -0.1909571848992503,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.18136906252750293,
+            "Deathwatch": -0.26352313834736496,
+            "Ratlings": -0.41403933560541256,
+            "Tempestus Aquilons": -0.08111071056538127
+          }
+        },
+        "increment_retail:ppo_pick_rate": {
+          "n": 7,
+          "rho": 0.05976143046671969,
+          "leave_one_team_out": {
+            "Chaos Cult": -0.7071067811865475,
+            "Deathwatch": -0.10540925533894598,
+            "Ratlings": 0.8280786712108251,
+            "Tempestus Aquilons": -0.10540925533894598
+          }
+        },
+        "increment_retail:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:raw_win_rate": {
+          "n": 7,
+          "rho": -0.37796447300922725,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.8660254037844386,
+            "Deathwatch": -0.6324555320336759,
+            "Ratlings": -0.47809144373375745,
+            "Tempestus Aquilons": -0.8660254037844386
+          }
+        },
+        "increment_models:placing_rate": {
+          "n": 7,
+          "rho": 0.13348476249438293,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.8885233166386385,
+            "Deathwatch": -0.26352313834736496,
+            "Ratlings": 0.0,
+            "Tempestus Aquilons": 0.0
+          }
+        },
+        "increment_models:ppo_pick_rate": {
+          "n": 7,
+          "rho": 0.41576092031014994,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.28867513459481287,
+            "Deathwatch": -0.10540925533894598,
+            "Ratlings": 0.9561828874675149,
+            "Tempestus Aquilons": 0.28867513459481287
+          }
+        },
+        "increment_models:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        }
+      }
+    },
+    "All Events/pooled/50_games": {
+      "team_slate_rows": 7,
+      "unique_teams": 4,
+      "metrics": {
+        "baseline_retail:raw_win_rate": {
+          "n": 7,
+          "rho": 0.7905694150420949,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": 0.8660254037844386,
+            "Ratlings": 0.8280786712108251,
+            "Tempestus Aquilons": 0.8660254037844386
+          }
+        },
+        "baseline_retail:placing_rate": {
+          "n": 7,
+          "rho": 0.3190896140869863,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": 0.5773502691896257,
+            "Ratlings": 0.41403933560541256,
+            "Tempestus Aquilons": 0.0
+          }
+        },
+        "baseline_retail:ppo_pick_rate": {
+          "n": 7,
+          "rho": -0.47434164902525694,
+          "leave_one_team_out": {
+            "Chaos Cult": null,
+            "Deathwatch": -0.28867513459481287,
+            "Ratlings": -0.8280786712108251,
+            "Tempestus Aquilons": -0.28867513459481287
+          }
+        },
+        "baseline_retail:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_retail:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:raw_win_rate": {
+          "n": 7,
+          "rho": 0.37796447300922725,
+          "leave_one_team_out": {
+            "Chaos Cult": -0.8660254037844386,
+            "Deathwatch": 0.8660254037844386,
+            "Ratlings": 0.47809144373375745,
+            "Tempestus Aquilons": 0.6324555320336759
+          }
+        },
+        "baseline_models:placing_rate": {
+          "n": 7,
+          "rho": -0.04767312946227961,
+          "leave_one_team_out": {
+            "Chaos Cult": -0.7404360971988654,
+            "Deathwatch": 0.5773502691896257,
+            "Ratlings": 0.0,
+            "Tempestus Aquilons": -0.08111071056538127
+          }
+        },
+        "baseline_models:ppo_pick_rate": {
+          "n": 7,
+          "rho": -0.7559289460184545,
+          "leave_one_team_out": {
+            "Chaos Cult": -0.8660254037844386,
+            "Deathwatch": -0.28867513459481287,
+            "Ratlings": -0.9561828874675149,
+            "Tempestus Aquilons": -0.6324555320336759
+          }
+        },
+        "baseline_models:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:raw_win_rate": {
+          "n": 7,
+          "rho": -0.6972166887783964,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.0,
+            "Deathwatch": -0.6324555320336759,
+            "Ratlings": -0.8280786712108251,
+            "Tempestus Aquilons": -0.9486832980505138
+          }
+        },
+        "increment_retail:placing_rate": {
+          "n": 7,
+          "rho": -0.1909571848992503,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.18136906252750293,
+            "Deathwatch": -0.26352313834736496,
+            "Ratlings": -0.41403933560541256,
+            "Tempestus Aquilons": -0.08111071056538127
+          }
+        },
+        "increment_retail:ppo_pick_rate": {
+          "n": 7,
+          "rho": 0.05976143046671969,
+          "leave_one_team_out": {
+            "Chaos Cult": -0.7071067811865475,
+            "Deathwatch": -0.10540925533894598,
+            "Ratlings": 0.8280786712108251,
+            "Tempestus Aquilons": -0.10540925533894598
+          }
+        },
+        "increment_retail:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:raw_win_rate": {
+          "n": 7,
+          "rho": -0.37796447300922725,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.8660254037844386,
+            "Deathwatch": -0.6324555320336759,
+            "Ratlings": -0.47809144373375745,
+            "Tempestus Aquilons": -0.8660254037844386
+          }
+        },
+        "increment_models:placing_rate": {
+          "n": 7,
+          "rho": 0.13348476249438293,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.8885233166386385,
+            "Deathwatch": -0.26352313834736496,
+            "Ratlings": 0.0,
+            "Tempestus Aquilons": 0.0
+          }
+        },
+        "increment_models:ppo_pick_rate": {
+          "n": 7,
+          "rho": 0.41576092031014994,
+          "leave_one_team_out": {
+            "Chaos Cult": 0.28867513459481287,
+            "Deathwatch": -0.10540925533894598,
+            "Ratlings": 0.9561828874675149,
+            "Tempestus Aquilons": 0.28867513459481287
+          }
+        },
+        "increment_models:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        }
+      }
+    },
+    "All Events/pooled/documented_points": {
+      "team_slate_rows": 0,
+      "unique_teams": 0,
+      "metrics": {
+        "baseline_retail:raw_win_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_retail:placing_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_retail:ppo_pick_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_retail:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_retail:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:raw_win_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:placing_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:ppo_pick_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "baseline_models:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:raw_win_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:placing_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:ppo_pick_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_retail:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:raw_win_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:placing_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:ppo_pick_rate": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:bayesian_win": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        },
+        "increment_models:bayesian_placing": {
+          "n": 0,
+          "rho": null,
+          "leave_one_team_out": {}
+        }
+      }
+    }
+  }
+}
