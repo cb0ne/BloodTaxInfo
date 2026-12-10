@@ -1,0 +1,13 @@
+{
+  "angel_of_death": ["Paired-arm coverage and the US product route remain unresolved. The model estimate is conditional, and the retail lower-bound label has no numeric endpoint in the released reference.", "retrospective/quarterly_matrix.csv"],
+  "blades_of_khaine": ["The rules-only floor covers 14 Exarch builds and seven Warrior figures across the three Aspects. Conventional fit for several Exarch recipes remains unresolved.", "calibration/gate3c/REVIEW.md"],
+  "chaos_cult": ["The baseline includes 14 starting figures and eight mutation replacements across three kit families. Dated US product scope remains open.", "calibration/gate3c/REVIEW.md"],
+  "deathwatch": ["Three Gravis builds drive the three-set scenario. Standalone sprue equivalence to the Tomb World booklet remains open.", "calibration/gate3c/REVIEW.md"],
+  "exodite": ["The audit uses the launch bundle for the fixed five figures. The linked retailer lists a December 19 standalone preorder. General Classified effective timing remains uncertain.", "retrospective/FINAL_REVIEW.md"],
+  "inquisitorial_agent": ["The conditional model scenario includes the requisition exception. Retail parts, release routes and withdrawal equivalence remain unresolved.", "retrospective/FINAL_REVIEW.md"],
+  "murderwing": ["The released reference gives conditional retail and model points. Consult the selection rules and Shadowhunt kit review for the product and assembly context.", "retrospective/reference.csv"],
+  "ratling": ["The core-only legal roster fits inside the 17-configuration floor. The scenario uses two Ratling packs for the shared Fixer body and two abhuman packs for five distinct builds. Part fit, counts and US product scope remain conditional.", "calibration/gate3c/REVIEW.md"],
+  "spectre_squad": ["Both documented product routes supply ten operatives and a Beacon. The July standalone release changes product identity.", "retrospective/FINAL_REVIEW.md"],
+  "tempestus_aquilon": ["Three sentry weapons require three mounts in the permanent-build scenario. Shared part counts and alternative leader arms remain open.", "calibration/gate3c/REVIEW.md"],
+  "vespid_stingwing": ["The conditional baseline and coverage both include the drone. The standalone sprues, operative choices and kit alternatives still need verification.", "calibration/gate3c/REVIEW.md"]
+}

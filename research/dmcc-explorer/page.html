@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare retail products and physical models across 26 Kill Team Classified candidates using DMCC v1.0.0.">
+  <title>The Cost of Keeping Up · Research explorer</title>
+  <style><!-- STYLE --></style>
+</head>
+<body>
+  <a class="skip" href="#comparison">Skip to team comparison</a>
+  <header class="site-header">
+    <div class="wrap masthead">
+      <div class="brand"><span class="mark" aria-hidden="true"></span> The Cost of Keeping Up</div>
+      <nav aria-label="Page"><a href="#comparison">Compare teams</a><a href="#method">Method &amp; sources</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Kill Team research explorer</p>
+          <h1 id="title">The Cost of<br>Keeping Up</h1>
+          <p class="intro">What does it take to build a legal Kill Team? How much more would it take to cover its distinct legal builds?</p>
+          <p class="snapshot">DMCC v1.0.0 <span aria-hidden="true">·</span> 26 Classified candidates <span aria-hidden="true">·</span> 9 Dec 2026</p>
+        </div>
+        <div class="definition">
+          <div><span class="swatch base" aria-hidden="true"></span><div><h2>Getting in</h2><p>Build one complete legal inventory, including any required auxiliary or replacement models.</p></div></div>
+          <div><span class="swatch extra" aria-hidden="true"></span><div><h2>Keeping up</h2><p>Cover each materially distinct legal configuration at least once while retaining one legal inventory.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap explorer" id="comparison" aria-labelledby="compare-title">
+      <div class="section-heading">
+        <h2 id="compare-title">Compare teams</h2>
+        <p>Choose a unit and select a team to see its evidence and build constraints.</p>
+      </div>
+      <div class="panel">
+        <form id="controls">
+          <fieldset>
+            <legend>Compare by</legend>
+            <div class="segmented">
+              <label><input type="radio" name="unit" value="retail" checked><span>Retail products</span></label>
+              <label><input type="radio" name="unit" value="models"><span>Physical models</span></label>
+            </div>
+          </fieldset>
+          <div class="filters">
+            <label class="search">Find a team<input type="search" name="team" placeholder="Search team name" autocomplete="off"></label>
+            <label>Sort by<select name="sort">
+              <option value="name">Team name (A–Z)</option>
+              <option value="baseline-desc">Baseline (most first)</option>
+              <option value="baseline-asc">Baseline (fewest first)</option>
+              <option value="additional-desc">Additional (most first)</option>
+              <option value="additional-asc">Additional (fewest first)</option>
+            </select></label>
+            <label>Evidence status<select name="status" aria-describedby="filter-help"></select></label>
+          </div>
+        </form>
+        <div class="panel-meta">
+          <p id="results" role="status"></p>
+          <p id="filter-help">Evidence matches any measure in the selected unit.</p>
+        </div>
+        <div class="table-wrap" role="region" aria-label="Team comparison table" tabindex="0">
+          <table>
+            <caption class="visually-hidden" id="table-caption"></caption>
+            <thead><tr>
+              <th scope="col">Team</th>
+              <th scope="col"><span class="dot base" aria-hidden="true"></span>Baseline</th>
+              <th scope="col"><span class="dot extra" aria-hidden="true"></span>Additional</th>
+              <th scope="col">Coverage total</th>
+            </tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="table-note">Bars share a scale within each unit and show point estimates, including conditional points. Numeric sorts place bounds and unresolved values after points.</p>
+      </div>
+      <noscript><p>Enable JavaScript to compare the 26 teams.</p></noscript>
+    </section>
+
+    <section class="wrap methodology" id="method" aria-labelledby="method-title">
+      <div class="section-heading"><h2 id="method-title">Method &amp; sources</h2></div>
+      <details open>
+        <summary>What the measures capture</summary>
+        <p>Distinct Material Configuration Coverage (DMCC) estimates requirements for a new entrant using official products, standalone kits where available, and conventional permanent assembly. Retail products count acquisition units. Physical models count assembled figures. Each measure is minimised independently. Coverage totals use the baseline and increment for the same unit. Across units, the estimates can have different product or assembly witnesses.</p>
+        <p>DMCC describes structural coverage. Competitive necessity, personal expenditure, realised modelling labour and injury risk fall outside these measures. Classified eligibility is dated context. Check the relevant event rules for actual eligibility.</p>
+      </details>
+      <details>
+        <summary>How to read evidence</summary>
+        <dl id="evidence-guide"></dl>
+      </details>
+      <details>
+        <summary>Research provenance</summary>
+        <ul id="source-list"></ul>
+        <p id="revision"></p>
+      </details>
+    </section>
+  </main>
+  <footer><div class="wrap">Independent research prototype · DMCC v1.0.0</div></footer>
+
+  <dialog id="team-detail" aria-labelledby="detail-name">
+    <div class="dialog-top">
+      <span class="eyebrow">Team evidence</span>
+      <form method="dialog"><button class="close" aria-label="Close team detail">Close <span aria-hidden="true">×</span></button></form>
+    </div>
+    <div id="detail-content"></div>
+  </dialog>
+
+  <script type="application/json" id="dmcc-data"><!-- DATA --></script>
+  <script><!-- APP --></script>
+</body>
+</html>
