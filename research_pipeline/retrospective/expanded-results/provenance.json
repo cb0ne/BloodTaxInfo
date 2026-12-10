@@ -1,0 +1,13 @@
+{
+  "attribution": "Pretentious Plastic Ops, developed by Eric Basham",
+  "primary_lag_days": 14,
+  "ppo_input_sha256": {
+    "ppo_rankings.json": "fc7e26dfd13e600f7c4f46cdd459f8421c07eab1288d57ae04b1a3bbb9d2231e",
+    "ppo_event_totals.json": "b5820ca94bbf33c11122ccabd9403d9db7da615682882d2bc33a00392b3d979b",
+    "ppo_win_rates.json": "5ac49429b56dea76680bd5b321f69fee615993250c98484969330f846994d6b1",
+    "ppo_placing_rates.json": "d7fb36f071e8cc412c78487bb50566c68fdce9106a24fe0be23e56d44b8a3c30"
+  },
+  "matrix_sha256": "a30bc958b2babb787d1b5c85b5c33bb458122b32a2fedaf43958816b1b8e51ec",
+  "dmcc_reference_sha256": "c41ed8f8eff1a450ecda71836b10f6f305a68b36b878d8eb3e3a7c44f3256893",
+  "pooled_sensitivity": "Leave one team out across both quarters"
+}
