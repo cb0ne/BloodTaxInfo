@@ -8,35 +8,53 @@
   <style><!-- STYLE --></style>
 </head>
 <body>
-  <a class="skip" href="#comparison">Skip to team comparison</a>
+  <a class="skip" href="#tiers">Skip to tier rankings</a>
   <header class="site-header">
     <div class="wrap masthead">
       <div class="brand"><span class="mark" aria-hidden="true"></span> The Cost of Keeping Up</div>
-      <nav aria-label="Page"><a href="#comparison">Compare teams</a><a href="#method">Method &amp; sources</a></nav>
+      <nav aria-label="Research sections">
+        <a href="#tiers">Tier rankings</a><a href="#getting-in">Getting in</a><a href="#outcomes">PPO evidence</a><a href="#method">Methods &amp; data</a>
+      </nav>
     </div>
   </header>
 
   <main>
     <section class="hero" aria-labelledby="title">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="eyebrow">Kill Team research explorer</p>
-          <h1 id="title">The Cost of<br>Keeping Up</h1>
-          <p class="intro">What does it take to build a legal Kill Team? How much more would it take to cover its distinct legal builds?</p>
-          <p class="snapshot">DMCC v1.0.0 <span aria-hidden="true">·</span> 26 Classified candidates <span aria-hidden="true">·</span> 9 Dec 2026</p>
-        </div>
-        <div class="definition">
-          <div><span class="swatch base" aria-hidden="true"></span><div><h2>Getting in</h2><p>Build one complete legal inventory, including any required auxiliary or replacement models.</p></div></div>
-          <div><span class="swatch extra" aria-hidden="true"></span><div><h2>Keeping up</h2><p>Cover each materially distinct legal configuration at least once while retaining one legal inventory.</p></div></div>
-        </div>
+      <div class="wrap">
+        <p class="eyebrow">Kill Team · DMCC v1.0.0</p>
+        <h1 id="title">The Cost of Keeping Up</h1>
+        <p class="intro">Compare how many extra kits and figures it takes to cover a Kill Team’s distinct legal builds. The tiers describe material flexibility. Competitive performance and the requirements to field one legal team have their own sections.</p>
       </div>
     </section>
 
-    <section class="wrap explorer" id="comparison" aria-labelledby="compare-title">
+    <section class="wrap explorer" id="tiers" aria-labelledby="tier-title">
       <div class="section-heading">
-        <h2 id="compare-title">Compare teams</h2>
-        <p>Choose a unit and select a team to see its evidence and build constraints.</p>
+        <h2 id="tier-title">Material flexibility tier rankings</h2>
+        <p>26 December Classified candidates · Select a team to see its build and evidence.</p>
       </div>
+      <div id="tier-board"></div>
+      <p class="tier-note"><strong>† Conditional bound.</strong> Placement applies within the audit’s acquisition assumptions. The design preview uses the released reference for point placements and the three D bounds specified in the brief. Assumption names and numeric audit bounds are pending the original CSV.</p>
+    </section>
+
+    <section class="wrap explorer" id="getting-in" aria-labelledby="baseline-title">
+      <div class="section-heading"><h2 id="baseline-title">Getting in</h2><p>Baseline requirements for one complete legal inventory, including required auxiliary or replacement figures.</p></div>
+      <div id="baseline-cards" class="baseline-cards"></div>
+      <p class="tier-note"><a href="#method" id="open-table">See all baseline and coverage measurements</a></p>
+    </section>
+
+    <section class="wrap explorer" id="outcomes" aria-labelledby="ppo-title">
+      <div class="section-heading"><h2 id="ppo-title">Competitive outcomes</h2><p>Pretentious Plastic Ops (PPO) records event results. The published retrospective compared DMCC measures with competitive outcomes on the Q3 and Q4 2026 GT+ Classified slates.</p></div>
+      <div class="ppo-card">
+        <h3>Additional products and raw win rate</h3>
+        <p>In the nine-team evidence-supported panel, the Spearman correlation was −0.65 in Q3 and −0.31 in Q4. Restricting the pooled comparison to documented DMCC points changed it to +0.25 across four teams. The results vary with the quarter and evidence subset.</p>
+        <p><a href="https://www.pretentiousplasticops.com/stats/rankings">PPO rankings by Eric Basham</a> · <a id="ppo-findings">Retrospective findings and limitations</a></p>
+      </div>
+    </section>
+
+    <section class="wrap methodology" id="method" aria-labelledby="method-title">
+      <div class="section-heading"><h2 id="method-title">Research methods &amp; data</h2></div>
+      <details id="comparison">
+        <summary>Advanced data view</summary>
       <div class="panel">
         <form id="controls">
           <fieldset>
@@ -77,10 +95,7 @@
         <p class="table-note">Bars share a scale within each unit and show point estimates, including conditional points. Numeric sorts place bounds and unresolved values after points.</p>
       </div>
       <noscript><p>Enable JavaScript to compare the 26 teams.</p></noscript>
-    </section>
-
-    <section class="wrap methodology" id="method" aria-labelledby="method-title">
-      <div class="section-heading"><h2 id="method-title">Method &amp; sources</h2></div>
+      </details>
       <details open>
         <summary>What the measures capture</summary>
         <p>Distinct Material Configuration Coverage (DMCC) estimates requirements for a new entrant using official products, standalone kits where available, and conventional permanent assembly. Retail products count acquisition units. Physical models count assembled figures. Each measure is minimised independently. Coverage totals use the baseline and increment for the same unit. Across units, the estimates can have different product or assembly witnesses.</p>

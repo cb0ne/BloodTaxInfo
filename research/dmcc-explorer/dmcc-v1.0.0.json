@@ -760,8 +760,8 @@
         "productOrBuild": "https://taleofpainters.com/2026/01/review-kill-team-shadowhunt/"
       },
       "constraint": {
-        "text": "The released reference gives conditional retail and model points. Consult the selection rules and Shadowhunt kit review for the product and assembly context.",
-        "source": "https://github.com/cb0ne/BloodTaxInfo/blob/5cc39a176891114ba9a8feb5b890d4e538b7fd12/research_pipeline/retrospective/reference.csv"
+        "text": "The Champion and Depredator share a body. The July Raptors announcement leaves the seven-product acquisition route unresolved, so the released point remains conditional.",
+        "source": "https://github.com/cb0ne/BloodTaxInfo/blob/5cc39a176891114ba9a8feb5b890d4e538b7fd12/research_pipeline/retrospective/FINAL_REVIEW.md"
       }
     },
     {

@@ -126,6 +126,13 @@ function showTeam(team) {
   const title = node("h2", team.name);
   title.id = "detail-name";
   details.replaceChildren(title);
+  const tier = reviewPlacement(team);
+  if (tier) {
+    const caption = namedBounds.has(team.id)
+      ? "Provisional D placement · Conditional bound under the audit acquisition assumptions. Exact product requirements remain unresolved."
+      : `Tier ${tier} · Provisional placement from released point estimates.`;
+    details.append(node("p", caption, "profile-tier"));
+  }
   const table = node("table", undefined, "detail-table");
   table.append(node("caption", "Baseline and coverage by unit", "visually-hidden"));
   const header = table.createTHead().insertRow();
@@ -192,3 +199,81 @@ form.addEventListener("input", event => {
 });
 updateStatuses(form.elements.unit.value);
 render();
+
+const tierDescriptions = {
+  S: "No extra products or models",
+  A: "Extra models, no extra products",
+  B: "One extra retail product",
+  C: "Two extra retail products",
+  D: "Three or more extra retail products",
+};
+const namedBounds = new Set(["angel_of_death", "blades_of_khaine", "inquisitorial_agent"]);
+
+function reviewPlacement(team) {
+  if (namedBounds.has(team.id)) return "D";
+  const { retail, models } = team.measurements;
+  const products = retail.additional.value;
+  if (products === null) return null;
+  if (products === 0) {
+    if (models.additional.value === null) return null;
+    return models.additional.value === 0 ? "S" : "A";
+  }
+  return products === 1 ? "B" : products === 2 ? "C" : "D";
+}
+
+const monograms = {
+  battleclade: "BC", chaos_cult: "CH", deathwatch: "DW", goremonger: "GM",
+  mandrake: "MD", murderwing: "MW", ratling: "RT", ravener: "RV",
+  sanctifier: "SF", scout_squad: "SC", spectre_squad: "SP", xv26_stealth_suit: "XV",
+};
+const board = document.querySelector("#tier-board");
+const orderedTeams = [...data.teams].sort((a, b) => collator.compare(a.name, b.name));
+for (const [tier, description] of Object.entries(tierDescriptions)) {
+  const row = node("section", undefined, "tier-row");
+  row.dataset.tier = tier;
+  const title = node("h3", tier, "tier-letter");
+  title.id = `tier-${tier}`;
+  title.setAttribute("aria-label", `Tier ${tier}: ${description}`);
+  row.setAttribute("aria-labelledby", title.id);
+  const body = node("div", undefined, "tier-body");
+  body.append(node("p", description, "tier-description"));
+  const tiles = node("ul", undefined, "tiles");
+  for (const team of orderedTeams.filter(team => reviewPlacement(team) === tier)) {
+    const item = node("li");
+    const button = node("button", undefined, "team-tile");
+    button.type = "button";
+    button.setAttribute("aria-haspopup", "dialog");
+    const initials = team.name.split(" ").filter(word => word !== "of").map(word => word[0]).join("").slice(0, 3);
+    const badge = node("span", monograms[team.id] ?? initials, "team-monogram");
+    badge.setAttribute("aria-hidden", "true");
+    badge.style.setProperty("--hue", (team.ppoTeamId * 137.5) % 360);
+    const label = node("span", team.name, "tile-name");
+    if (namedBounds.has(team.id)) {
+      label.append(node("sup", "†"));
+      button.setAttribute("aria-label", `${team.name}, conditional D-tier bound`);
+    }
+    button.append(badge, label);
+    button.addEventListener("click", () => showTeam(team));
+    item.append(button);
+    tiles.append(item);
+  }
+  body.append(tiles);
+  row.append(title, body);
+  board.append(row);
+}
+
+const baselineCards = document.querySelector("#baseline-cards");
+for (const [unit, title] of Object.entries(units)) {
+  const points = orderedTeams.map(team => team.measurements[unit].baseline.value).filter(value => value !== null);
+  const card = node("article", undefined, "baseline-card");
+  card.append(
+    node("h3", title),
+    node("p", `${Math.min(...points)}–${Math.max(...points)}`, "baseline-range"),
+    node("p", `Range across ${points.length} reported baseline points, including conditional estimates.`),
+  );
+  baselineCards.append(card);
+}
+document.querySelector("#open-table").addEventListener("click", () => {
+  document.querySelector("#comparison").open = true;
+});
+document.querySelector("#ppo-findings").href = data.provenance.findings;

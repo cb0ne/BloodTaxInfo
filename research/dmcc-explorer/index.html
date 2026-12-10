@@ -35,17 +35,9 @@ nav { display: flex; gap: 1.4rem; }
 nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .85rem; font-weight: 650; text-decoration: none; }
 nav a:hover { text-decoration: underline; }
 .hero { background: #e9eee4; border-bottom: 1px solid #d3ddcf; }
-.hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; align-items: end; gap: clamp(2rem, 8vw, 8rem); padding-block: clamp(2rem, 5vw, 4.5rem); }
 .eyebrow { font-size: .73rem; font-weight: 750; text-transform: uppercase; letter-spacing: .13em; color: #3c5c4e; }
 h1 { font-size: clamp(3rem, 7vw, 6.5rem); line-height: .95; margin: .7rem 0 1.1rem; }
 .intro { max-width: 37ch; font-size: clamp(1rem, 1.6vw, 1.22rem); }
-.snapshot { margin-top: 1.1rem; font-size: .8rem; color: var(--muted); font-weight: 650; }
-.snapshot span { margin-inline: .3rem; }
-.definition { border-top: 1px solid #b8c8b9; }
-.definition > div { display: grid; grid-template-columns: 12px 1fr; gap: 1rem; padding: 1.05rem 0; border-bottom: 1px solid #b8c8b9; }
-.definition h2 { font-size: 1.15rem; margin-bottom: .26rem; }
-.definition p, .section-heading p, .panel-meta, .table-note { color: var(--muted); }
-.swatch { height: 100%; border-radius: 3px; }
 .base { background: var(--base); }
 .extra { background: var(--extra); }
 .explorer, .methodology { padding-block: 2.6rem 0; scroll-margin-top: 1rem; }
@@ -108,7 +100,6 @@ dialog p + a { display: inline-block; margin-top: .4rem; }
 @media (max-width: 700px) {
   .wrap { width: calc(100% - 1.5rem); }
   .masthead { flex-wrap: wrap; gap: 0 .6rem; padding-top: .55rem; }
-  .hero-grid { grid-template-columns: 1fr; gap: 1.4rem; }
   .explorer, .methodology { padding-top: 1.8rem; }
   #controls { align-items: stretch; flex-direction: column; padding: .75rem; }
   .segmented label { flex: 1; }
@@ -127,38 +118,101 @@ dialog p + a { display: inline-block; margin-top: .4rem; }
   .detail-table th[scope=row] { font-size: .82rem; }
   .detail-table thead th { font-size: .74rem; }
 }
+
+/* Tier board */
+:root { --paper: #f3f0e7; --ink: #222420; }
+.site-header { background: #222622; color: #fffdf4; border-bottom-color: #444c43; }
+.site-header nav a { color: #f3efe3; }
+.hero { background: #292e28; color: #fffdf4; border-bottom: 4px solid #ad704f; padding-block: clamp(1.3rem, 3.5vw, 3rem); }
+.hero .eyebrow { color: #c1cfbb; }
+.hero h1 { font-size: clamp(2.5rem, 6vw, 5rem); margin: .45rem 0 .7rem; }
+.hero .intro { max-width: 68ch; font-size: 1rem; color: #eee9dd; }
+#tier-board { display: grid; gap: .47rem; padding: .55rem; border-radius: .65rem; background: #222622; }
+.tier-row { display: grid; grid-template-columns: 5.4rem minmax(0, 1fr); gap: .47rem; }
+.tier-row[data-tier=S] { --tier: #a6bf83; }
+.tier-row[data-tier=A] { --tier: #ced290; }
+.tier-row[data-tier=B] { --tier: #e6cb86; }
+.tier-row[data-tier=C] { --tier: #e6aa78; }
+.tier-row[data-tier=D] { --tier: #d78f83; }
+.tier-letter { display: grid; place-items: center; border-radius: .3rem; background: var(--tier); color: #262522; font: 700 clamp(2rem, 5vw, 3.4rem)/1 Georgia, serif; }
+.tier-body { background: #303630; border-radius: .3rem; padding: .56rem .63rem .63rem; }
+.tier-description { color: #e4e8df; font-size: .79rem; font-weight: 650; margin: 0 0 .43rem; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 138px), 1fr)); margin: 0; padding: 0; gap: .35rem; list-style: none; }
+.tiles li { display: flex; }
+.team-tile { display: flex; align-items: center; gap: .35rem; width: 100%; min-height: 55px; border: 1px solid #686e63; background: #202420; border-radius: .25rem; color: #fffcf2; text-align: left; font: 700 .76rem/1.2 system-ui, sans-serif; padding: .26rem .34rem; cursor: pointer; }
+.team-tile:hover { border-color: var(--tier); background: #3e463d; }
+.team-tile:focus-visible, .site-header a:focus-visible { outline-color: #f1cf84; z-index: 1; }
+.team-monogram { display: grid; flex: 0 0 2.05rem; min-height: 2.15rem; place-items: center; border: 1px solid hsl(var(--hue) 24% 68%); border-radius: .2rem; color: #fffaf2; background: repeating-linear-gradient(135deg, hsl(var(--hue) 33% 28%) 0 4px, hsl(var(--hue) 33% 23%) 4px 7px); font: 800 .75rem/1 system-ui, sans-serif; letter-spacing: -.02em; }
+.tile-name { overflow-wrap: anywhere; }
+.tile-name sup { margin-left: .15em; color: #ffbc89; }
+.tier-note { color: var(--muted); font-size: .86rem; margin-top: .8rem; }
+.baseline-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: .7rem; }
+.baseline-card, .ppo-card { background: #fffdf7; border: 1px solid var(--rule); border-radius: .45rem; padding: .9rem 1rem; }
+.baseline-range { color: var(--base); font: 700 2.2rem/1.4 Georgia, serif; }
+.ppo-card p + p { margin-top: .55rem; }
+.profile-tier { border-left: 3px solid #ad704f; margin: 0 0 .85rem; padding-left: .6rem; font-size: .88rem; }
+#comparison { max-width: none; }
+#comparison .panel { margin-top: .65rem; }
+@media (max-width: 700px) {
+  .masthead nav { gap: 0 .8rem; flex-wrap: wrap; }
+  .masthead nav a { font-size: .78rem; }
+  .tier-row { grid-template-columns: 2.3rem minmax(0, 1fr); gap: .29rem; }
+  #tier-board { gap: .29rem; padding: .3rem; }
+  .tier-body { padding: .4rem; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .team-tile { min-height: 57px; }
+  .team-monogram { flex-basis: 1.7rem; }
+}
 </style>
 </head>
 <body>
-  <a class="skip" href="#comparison">Skip to team comparison</a>
+  <a class="skip" href="#tiers">Skip to tier rankings</a>
   <header class="site-header">
     <div class="wrap masthead">
       <div class="brand"><span class="mark" aria-hidden="true"></span> The Cost of Keeping Up</div>
-      <nav aria-label="Page"><a href="#comparison">Compare teams</a><a href="#method">Method &amp; sources</a></nav>
+      <nav aria-label="Research sections">
+        <a href="#tiers">Tier rankings</a><a href="#getting-in">Getting in</a><a href="#outcomes">PPO evidence</a><a href="#method">Methods &amp; data</a>
+      </nav>
     </div>
   </header>
 
   <main>
     <section class="hero" aria-labelledby="title">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="eyebrow">Kill Team research explorer</p>
-          <h1 id="title">The Cost of<br>Keeping Up</h1>
-          <p class="intro">What does it take to build a legal Kill Team? How much more would it take to cover its distinct legal builds?</p>
-          <p class="snapshot">DMCC v1.0.0 <span aria-hidden="true">·</span> 26 Classified candidates <span aria-hidden="true">·</span> 9 Dec 2026</p>
-        </div>
-        <div class="definition">
-          <div><span class="swatch base" aria-hidden="true"></span><div><h2>Getting in</h2><p>Build one complete legal inventory, including any required auxiliary or replacement models.</p></div></div>
-          <div><span class="swatch extra" aria-hidden="true"></span><div><h2>Keeping up</h2><p>Cover each materially distinct legal configuration at least once while retaining one legal inventory.</p></div></div>
-        </div>
+      <div class="wrap">
+        <p class="eyebrow">Kill Team · DMCC v1.0.0</p>
+        <h1 id="title">The Cost of Keeping Up</h1>
+        <p class="intro">Compare how many extra kits and figures it takes to cover a Kill Team’s distinct legal builds. The tiers describe material flexibility. Competitive performance and the requirements to field one legal team have their own sections.</p>
       </div>
     </section>
 
-    <section class="wrap explorer" id="comparison" aria-labelledby="compare-title">
+    <section class="wrap explorer" id="tiers" aria-labelledby="tier-title">
       <div class="section-heading">
-        <h2 id="compare-title">Compare teams</h2>
-        <p>Choose a unit and select a team to see its evidence and build constraints.</p>
+        <h2 id="tier-title">Material flexibility tier rankings</h2>
+        <p>26 December Classified candidates · Select a team to see its build and evidence.</p>
       </div>
+      <div id="tier-board"></div>
+      <p class="tier-note"><strong>† Conditional bound.</strong> Placement applies within the audit’s acquisition assumptions. The design preview uses the released reference for point placements and the three D bounds specified in the brief. Assumption names and numeric audit bounds are pending the original CSV.</p>
+    </section>
+
+    <section class="wrap explorer" id="getting-in" aria-labelledby="baseline-title">
+      <div class="section-heading"><h2 id="baseline-title">Getting in</h2><p>Baseline requirements for one complete legal inventory, including required auxiliary or replacement figures.</p></div>
+      <div id="baseline-cards" class="baseline-cards"></div>
+      <p class="tier-note"><a href="#method" id="open-table">See all baseline and coverage measurements</a></p>
+    </section>
+
+    <section class="wrap explorer" id="outcomes" aria-labelledby="ppo-title">
+      <div class="section-heading"><h2 id="ppo-title">Competitive outcomes</h2><p>Pretentious Plastic Ops (PPO) records event results. The published retrospective compared DMCC measures with competitive outcomes on the Q3 and Q4 2026 GT+ Classified slates.</p></div>
+      <div class="ppo-card">
+        <h3>Additional products and raw win rate</h3>
+        <p>In the nine-team evidence-supported panel, the Spearman correlation was −0.65 in Q3 and −0.31 in Q4. Restricting the pooled comparison to documented DMCC points changed it to +0.25 across four teams. The results vary with the quarter and evidence subset.</p>
+        <p><a href="https://www.pretentiousplasticops.com/stats/rankings">PPO rankings by Eric Basham</a> · <a id="ppo-findings">Retrospective findings and limitations</a></p>
+      </div>
+    </section>
+
+    <section class="wrap methodology" id="method" aria-labelledby="method-title">
+      <div class="section-heading"><h2 id="method-title">Research methods &amp; data</h2></div>
+      <details id="comparison">
+        <summary>Advanced data view</summary>
       <div class="panel">
         <form id="controls">
           <fieldset>
@@ -199,10 +253,7 @@ dialog p + a { display: inline-block; margin-top: .4rem; }
         <p class="table-note">Bars share a scale within each unit and show point estimates, including conditional points. Numeric sorts place bounds and unresolved values after points.</p>
       </div>
       <noscript><p>Enable JavaScript to compare the 26 teams.</p></noscript>
-    </section>
-
-    <section class="wrap methodology" id="method" aria-labelledby="method-title">
-      <div class="section-heading"><h2 id="method-title">Method &amp; sources</h2></div>
+      </details>
       <details open>
         <summary>What the measures capture</summary>
         <p>Distinct Material Configuration Coverage (DMCC) estimates requirements for a new entrant using official products, standalone kits where available, and conventional permanent assembly. Retail products count acquisition units. Physical models count assembled figures. Each measure is minimised independently. Coverage totals use the baseline and increment for the same unit. Across units, the estimates can have different product or assembly witnesses.</p>
@@ -991,8 +1042,8 @@ dialog p + a { display: inline-block; margin-top: .4rem; }
         "productOrBuild": "https://taleofpainters.com/2026/01/review-kill-team-shadowhunt/"
       },
       "constraint": {
-        "text": "The released reference gives conditional retail and model points. Consult the selection rules and Shadowhunt kit review for the product and assembly context.",
-        "source": "https://github.com/cb0ne/BloodTaxInfo/blob/5cc39a176891114ba9a8feb5b890d4e538b7fd12/research_pipeline/retrospective/reference.csv"
+        "text": "The Champion and Depredator share a body. The July Raptors announcement leaves the seven-product acquisition route unresolved, so the released point remains conditional.",
+        "source": "https://github.com/cb0ne/BloodTaxInfo/blob/5cc39a176891114ba9a8feb5b890d4e538b7fd12/research_pipeline/retrospective/FINAL_REVIEW.md"
       }
     },
     {
@@ -1761,6 +1812,13 @@ function showTeam(team) {
   const title = node("h2", team.name);
   title.id = "detail-name";
   details.replaceChildren(title);
+  const tier = reviewPlacement(team);
+  if (tier) {
+    const caption = namedBounds.has(team.id)
+      ? "Provisional D placement · Conditional bound under the audit acquisition assumptions. Exact product requirements remain unresolved."
+      : `Tier ${tier} · Provisional placement from released point estimates.`;
+    details.append(node("p", caption, "profile-tier"));
+  }
   const table = node("table", undefined, "detail-table");
   table.append(node("caption", "Baseline and coverage by unit", "visually-hidden"));
   const header = table.createTHead().insertRow();
@@ -1827,6 +1885,84 @@ form.addEventListener("input", event => {
 });
 updateStatuses(form.elements.unit.value);
 render();
+
+const tierDescriptions = {
+  S: "No extra products or models",
+  A: "Extra models, no extra products",
+  B: "One extra retail product",
+  C: "Two extra retail products",
+  D: "Three or more extra retail products",
+};
+const namedBounds = new Set(["angel_of_death", "blades_of_khaine", "inquisitorial_agent"]);
+
+function reviewPlacement(team) {
+  if (namedBounds.has(team.id)) return "D";
+  const { retail, models } = team.measurements;
+  const products = retail.additional.value;
+  if (products === null) return null;
+  if (products === 0) {
+    if (models.additional.value === null) return null;
+    return models.additional.value === 0 ? "S" : "A";
+  }
+  return products === 1 ? "B" : products === 2 ? "C" : "D";
+}
+
+const monograms = {
+  battleclade: "BC", chaos_cult: "CH", deathwatch: "DW", goremonger: "GM",
+  mandrake: "MD", murderwing: "MW", ratling: "RT", ravener: "RV",
+  sanctifier: "SF", scout_squad: "SC", spectre_squad: "SP", xv26_stealth_suit: "XV",
+};
+const board = document.querySelector("#tier-board");
+const orderedTeams = [...data.teams].sort((a, b) => collator.compare(a.name, b.name));
+for (const [tier, description] of Object.entries(tierDescriptions)) {
+  const row = node("section", undefined, "tier-row");
+  row.dataset.tier = tier;
+  const title = node("h3", tier, "tier-letter");
+  title.id = `tier-${tier}`;
+  title.setAttribute("aria-label", `Tier ${tier}: ${description}`);
+  row.setAttribute("aria-labelledby", title.id);
+  const body = node("div", undefined, "tier-body");
+  body.append(node("p", description, "tier-description"));
+  const tiles = node("ul", undefined, "tiles");
+  for (const team of orderedTeams.filter(team => reviewPlacement(team) === tier)) {
+    const item = node("li");
+    const button = node("button", undefined, "team-tile");
+    button.type = "button";
+    button.setAttribute("aria-haspopup", "dialog");
+    const initials = team.name.split(" ").filter(word => word !== "of").map(word => word[0]).join("").slice(0, 3);
+    const badge = node("span", monograms[team.id] ?? initials, "team-monogram");
+    badge.setAttribute("aria-hidden", "true");
+    badge.style.setProperty("--hue", (team.ppoTeamId * 137.5) % 360);
+    const label = node("span", team.name, "tile-name");
+    if (namedBounds.has(team.id)) {
+      label.append(node("sup", "†"));
+      button.setAttribute("aria-label", `${team.name}, conditional D-tier bound`);
+    }
+    button.append(badge, label);
+    button.addEventListener("click", () => showTeam(team));
+    item.append(button);
+    tiles.append(item);
+  }
+  body.append(tiles);
+  row.append(title, body);
+  board.append(row);
+}
+
+const baselineCards = document.querySelector("#baseline-cards");
+for (const [unit, title] of Object.entries(units)) {
+  const points = orderedTeams.map(team => team.measurements[unit].baseline.value).filter(value => value !== null);
+  const card = node("article", undefined, "baseline-card");
+  card.append(
+    node("h3", title),
+    node("p", `${Math.min(...points)}–${Math.max(...points)}`, "baseline-range"),
+    node("p", `Range across ${points.length} reported baseline points, including conditional estimates.`),
+  );
+  baselineCards.append(card);
+}
+document.querySelector("#open-table").addEventListener("click", () => {
+  document.querySelector("#comparison").open = true;
+});
+document.querySelector("#ppo-findings").href = data.provenance.findings;
 </script>
 </body>
 </html>

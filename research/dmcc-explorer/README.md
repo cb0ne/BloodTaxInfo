@@ -2,14 +2,15 @@
 
 Open the generated `index.html` directly in a modern browser. The file contains the interface and dataset and runs offline. Evidence links lead to the original online sources. The prototype lives under `research/dmcc-explorer/` on its own branch.
 
-## Interface decisions
+## Tier-led design review
 
-- The introduction explains “Getting in” and “Keeping up” before the comparison controls. Baseline, additional and total coverage each have a table column so readers can compare entry and flexibility separately.
-- The comparison opens in alphabetical order with retail products selected. Users can switch units and sort either numeric column in either direction. Bounds and unresolved values follow point values in both directions, with alphabetic ordering for ties. Sorting is a table operation on one measure.
-- Baseline and additional bars share one scale per unit across the full cohort. The table prints every value and evidence label, including zero, and uses text for bounds and missing values. Colours reinforce the baseline and additional labels.
-- The evidence filter matches any displayed measure in the selected unit. “Unresolved” finds measurements without a released point or a numeric floor, including qualitative bound labels whose endpoints were withheld. The filter resets when an option does not exist in the other unit.
-- The team dialog lists both units, links to the team’s rules and product/build evidence, and puts tournament eligibility in its own section. Specific build notes appear where the pinned research contains supporting narrative. The remaining teams link to the published rules and kit evidence for configuration details.
-- A compact semantic table keeps the columns visible on narrow screens. Native inputs and dialog controls support keyboard navigation. The browser returns focus to the selected team when the dialog closes.
+The default view is an S–D board with original typographic team emblems, alphabetic order within each tier, and a dagger on the three conditional D placements. The board uses the thresholds specified in the review brief. The 23 point-based placements in this design preview are mapped from the released increments, and Angels of Death, Blades of Khaine and Inquisitorial Agents use the brief's D placements. The original audit CSV is still required to verify those placements against the source tier fields and import the named assumptions and numerical bounds. The preview label and team details identify that limitation.
+
+Getting in shows the baseline ranges separately. The competitive section summarises the published PPO retrospective with attribution, its evidence sensitivity and source links. Research methods and data contains the quantitative comparison as a collapsed advanced view. The linked baseline shortcut expands it. The existing evidence, search and sort controls are retained.
+
+Team profiles show both units, product and assembly notes where the pinned research contains supporting narrative, and eligibility context linked to the companion. Bounds and unresolved values use text. Native dialogs and controls support keyboard navigation and restore focus on close.
+
+Desktop and mobile review images are in `review/` under the `tier-` filenames.
 
 ## Dataset and future extension
 
