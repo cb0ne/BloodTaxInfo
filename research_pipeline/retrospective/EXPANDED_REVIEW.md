@@ -1,5 +1,7 @@
 # Q3–Q4 expanded comparison · archive-only review
 
+Superseded by the [handoff-informed final review](FINAL_REVIEW.md).
+
 The separately referenced quarterly material-change audit was unavailable
 in this workspace. This comparison uses the existing DMCC audit, the
 prior linkage, the calibrated case evidence and archived PPO aggregates.

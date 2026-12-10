@@ -1,0 +1,14 @@
+source_id,event,published_or_cutoff,adoption_lag_days,assumed_effective,interpretation
+S05,August balance,2026-08-26,0,2026-08-26,modelled cutoff; not event attribution
+S05,August balance,2026-08-26,7,2026-09-02,modelled cutoff; not event attribution
+S05,August balance,2026-08-26,14,2026-09-09,modelled cutoff; not event attribution
+S05,August balance,2026-08-26,21,2026-09-16,modelled cutoff; not event attribution
+S06,October update,2026-10-28,0,2026-10-28,modelled cutoff; not event attribution
+S06,October update,2026-10-28,7,2026-11-04,modelled cutoff; not event attribution
+S06,October update,2026-10-28,14,2026-11-11,modelled cutoff; not event attribution
+S06,October update,2026-10-28,21,2026-11-18,modelled cutoff; not event attribution
+S09,December balance,2026-12-02,0,2026-12-02,modelled cutoff; not event attribution
+S09,December balance,2026-12-02,7,2026-12-09,modelled cutoff; not event attribution
+S09,December balance,2026-12-02,14,2026-12-16,modelled cutoff; not event attribution
+S09,December balance,2026-12-02,21,2026-12-23,modelled cutoff; not event attribution
+S19,World Championships cutoff,2026-11-22,,,documented override: Approved Ops 2025 and event-specific rulings for December 3–6
