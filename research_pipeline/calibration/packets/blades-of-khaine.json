@@ -1,19 +1,21 @@
 {
-  "schema_version": "1.0.0",
-  "packet_revision": 1,
+  "schema_version": "1.1.0",
+  "packet_revision": 3,
   "team_id": "blades-of-khaine",
   "scope": {
-    "rules_version": null,
-    "rules_as_of": null,
-    "classified": "unknown",
-    "eligibility_as_of": null,
+    "rules_version": "3rd edition; official index 2026-04-29",
+    "rules_as_of": "2026-12-09",
+    "classified": "eligible",
+    "eligibility_as_of": "2026-12-09",
     "region": "US",
-    "retail_as_of": null,
-    "reference_scenario": "new_entrant_official_permanent_no_spares"
+    "retail_as_of": "2026-12-09",
+    "reference_scenario": "new_entrant_official_permanent_no_spares",
+    "observation_date": "2026-12-09",
+    "release_status": "released"
   },
   "evidence_status": "insufficient",
   "evidence": {
-    "rules": false,
+    "rules": true,
     "legal_rosters": false,
     "retail_scope": false,
     "build_groups": false,
@@ -28,20 +30,472 @@
       "locator": "Kill Team download index",
       "status": "unverified",
       "claim": "Discovery lead for current rules, errata and Classified list."
+    },
+    "all_index": {
+      "url": "https://www.warhammer-community.com/en-gb/downloads/kill-team/",
+      "kind": "official_rules",
+      "checked_on": "2026-12-09",
+      "published_on": null,
+      "locator": "English > Team Rules; Key Downloads",
+      "status": "verified",
+      "claim": "Publisher lists all six dated revisions; new Approved Ops 2026 companion posted Dec 9."
+    },
+    "blades-of-khaine_current": {
+      "url": "https://assets.warhammer-community.com/eng_29-04_killl_team_team_rules_blades_of_khaine-p7jsqt6jno-y4kh2lus1f.pdf",
+      "kind": "official_rules",
+      "checked_on": "2026-12-09",
+      "published_on": "2026-04-29",
+      "locator": "Operative selection p. 3; update log p. 11 onward",
+      "status": "verified",
+      "claim": "One Exarch and seven Warriors; all seven can be the same Aspect. Six Dire Avenger, five Banshee and three Scorpion Exarch loadouts.",
+      "artifact_sha256": "02458a0f200bd931a7bee1d429c559502c4a224572fd047e4a80aba6bd794e43",
+      "artifact_bytes": 7599684
+    },
+    "all_classified": {
+      "url": "https://assets.warhammer-community.com/eng_06-05_kt_approved_ops_2025_tournament_companion-9yxtdulpgd-ktlq8bvdto.pdf",
+      "kind": "official_eligibility",
+      "checked_on": "2026-12-09",
+      "published_on": "2026-05-06",
+      "locator": "Classified format and season lists, pp. 3\u20134",
+      "status": "verified",
+      "claim": "Earlier companion lists five calibration teams; Exodites had yet to appear in this copy.",
+      "artifact_sha256": "ddd4748947f90a0df9934e330404e6f5a920db3a0116b79c46ee4d029ab86f12",
+      "artifact_bytes": 8508306
+    },
+    "all_new-companion": {
+      "url": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf",
+      "kind": "official_eligibility",
+      "checked_on": "2026-12-09",
+      "published_on": "2026-12-09",
+      "locator": "Classified format and season lists, pp. 3\u20134",
+      "status": "verified",
+      "claim": "All six named under Classified rotation. Document posted on observation date. Event adoption of the new mission pack may differ.",
+      "artifact_sha256": "d5d79c1d327c1e9de2d20cf562babc7710262ebff1841b522b12f6b5dca2af18",
+      "artifact_bytes": 9953697
+    },
+    "blades-of-khaine_manual": {
+      "url": "https://buildinstructions.com/pdf-downloads/Kill-Team-Blades-Of-Khaine-Instructions-HQ.pdf",
+      "kind": "official_build",
+      "checked_on": "2026-12-09",
+      "published_on": null,
+      "locator": "step 1a\u2013f and duplicated steps 2\u20136, pp. 3\u20139",
+      "status": "verified",
+      "claim": "Three Exarch branches share step 1 body. Steps 2\u20136 show duplicated warrior assemblies.",
+      "artifact_sha256": "3255248172d8849a0b08469c96da5e1777eb0017163e6b3bb13654473973b6e5",
+      "artifact_bytes": 1841457
+    },
+    "blades-of-khaine_manual0": {
+      "url": "https://buildinstructions.com/pdf-downloads/Aeldari-Dire-Avengers-HQ.pdf",
+      "kind": "official_build",
+      "checked_on": "2026-12-09",
+      "published_on": null,
+      "locator": "PDF p. 5 step 3b: separately illustrated right and left options; 3c paired catapults; 3d single catapult",
+      "status": "verified",
+      "claim": "One Exarch assembly sequence plus four warrior builds. Step 3b\u2013d diagrams show a subset of legal combinations.",
+      "artifact_sha256": "2a44891568cdbe9a34fb5d912fb323b7c4041c8c534e29448409ce742a9f2663",
+      "artifact_bytes": 2826168
+    },
+    "blades-of-khaine_manual1": {
+      "url": "https://buildinstructions.com/pdf-downloads/Aeldari-Howling-Banshees-HQ.pdf",
+      "kind": "official_build",
+      "checked_on": "2026-12-09",
+      "published_on": null,
+      "locator": "PDF pp. 5\u20137 steps 1c\u2013f: mirrorswords, executioner branch and pistol/triskele; step 2 warrior",
+      "status": "verified",
+      "claim": "First body offers three depicted Exarch completions or a warrior; four further warrior bodies.",
+      "artifact_sha256": "6a5a5607cd090a08a0b5f5410b08753001a44391f008018e58a8bbb066215049",
+      "artifact_bytes": 2837007
+    },
+    "blades-of-khaine_article13": {
+      "url": "https://www.warhammer-community.com/en-gb/articles/H7kQqVr6/mix-and-match-aspect-warriors-to-create-the-deadliest-blades-of-khaine-kill-team/",
+      "kind": "official_rules",
+      "checked_on": "2026-12-09",
+      "published_on": "2023-12-13",
+      "locator": "Team or product subsection",
+      "status": "verified",
+      "claim": "One Exarch and seven Warriors may mix Aspects."
+    },
+    "blades-of-khaine_article14": {
+      "url": "https://www.warhammer-community.com/en-us/articles/qlu1xaks/sunday-preview-kill-team-gets-brutal-and-cunning/",
+      "kind": "official_retail",
+      "checked_on": "2026-12-09",
+      "published_on": "2024-12-01",
+      "locator": "Team or product subsection",
+      "status": "verified",
+      "claim": "Standalone Scorpions product announcement."
     }
   },
   "evidence_needs": [
-    "Verify current legal Aspect mixes, leader and duplicate limits, and any dated rotation changes.",
-    "Count relevant boxes by SKU and actual body and weapon options for each Aspect, including bundle overlap.",
-    "Log a bounded competitive search and retain dated E1\u2013E3 roster or variant-only evidence separately.",
-    "Record source checks and independent coding effort. Keep practitioner identities outside this packet."
+    "Cross-check all 14 Exarch loadouts against exact arms, weapon hands and any manufacturer-supported alternatives; identify any undocumented combinations.",
+    "Independent coding and E1\u2013E3 bounded review.",
+    "Audit all fourteen Exarch recipes; reconcile six Dire and five Banshee loadouts with the depicted subsets without inferring crossed arms or unsupported substitutions."
   ],
   "bounds_basis": null,
-  "variants": {},
-  "resources": {},
-  "products": {},
+  "variants": {
+    "dire-avenger-warrior": {
+      "kind": "operative",
+      "label": "Dire Avenger Warrior",
+      "sources": [
+        "blades-of-khaine_current"
+      ]
+    },
+    "dire-avenger-exarch-catapult": {
+      "kind": "operative",
+      "label": "Dire Avenger Exarch catapult",
+      "sources": [
+        "blades-of-khaine_current"
+      ]
+    },
+    "dire-avenger-exarch-twin-catapult": {
+      "kind": "operative",
+      "label": "Dire Avenger Exarch twin catapult",
+      "sources": [
+        "blades-of-khaine_current"
+      ]
+    },
+    "dire-avenger-exarch-diresword-pistol": {
+      "kind": "operative",
+      "label": "Dire Avenger Exarch diresword + pistol",
+      "sources": [
+        "blades-of-khaine_current"
+      ]
+    },
+    "dire-avenger-exarch-diresword-shimmershield": {
+      "kind": "operative",
+      "label": "Dire Avenger Exarch diresword + shimmershield",
+      "sources": [
+        "blades-of-khaine_current"
+      ]
+    },
+    "dire-avenger-exarch-power-weapon-pistol": {
+      "kind": "operative",
+      "label": "Dire Avenger Exarch power weapon + pistol",
+      "sources": [
+        "blades-of-khaine_current"
+      ]
+    },
+    "dire-avenger-exarch-power-weapon-shimmershield": {
+      "kind": "operative",
+      "label": "Dire Avenger Exarch power weapon + shimmershield",
+      "sources": [
+        "blades-of-khaine_current"
+      ]
+    },
+    "howling-banshee-warrior": {
+      "kind": "operative",
+      "label": "Howling Banshee Warrior",
+      "sources": [
+        "blades-of-khaine_current"
+      ]
+    },
+    "howling-banshee-exarch-mirrorswords": {
+      "kind": "operative",
+      "label": "Howling Banshee Exarch mirrorswords",
+      "sources": [
+        "blades-of-khaine_current"
+      ]
+    },
+    "howling-banshee-exarch-pistol-executioner": {
+      "kind": "operative",
+      "label": "Howling Banshee Exarch pistol + executioner",
+      "sources": [
+        "blades-of-khaine_current"
+      ]
+    },
+    "howling-banshee-exarch-pistol-power-weapon": {
+      "kind": "operative",
+      "label": "Howling Banshee Exarch pistol + power weapon",
+      "sources": [
+        "blades-of-khaine_current"
+      ]
+    },
+    "howling-banshee-exarch-pistol-triskele": {
+      "kind": "operative",
+      "label": "Howling Banshee Exarch pistol + triskele",
+      "sources": [
+        "blades-of-khaine_current"
+      ]
+    },
+    "howling-banshee-exarch-triskele-power-weapon": {
+      "kind": "operative",
+      "label": "Howling Banshee Exarch triskele + power weapon",
+      "sources": [
+        "blades-of-khaine_current"
+      ]
+    },
+    "striking-scorpion-warrior": {
+      "kind": "operative",
+      "label": "Striking Scorpion Warrior",
+      "sources": [
+        "blades-of-khaine_current"
+      ]
+    },
+    "striking-scorpion-exarch-pistol-biting-blade": {
+      "kind": "operative",
+      "label": "Striking Scorpion Exarch pistol + biting blade",
+      "sources": [
+        "blades-of-khaine_current"
+      ]
+    },
+    "striking-scorpion-exarch-pistol-claw-and-chainsword": {
+      "kind": "operative",
+      "label": "Striking Scorpion Exarch pistol + claw and chainsword",
+      "sources": [
+        "blades-of-khaine_current"
+      ]
+    },
+    "striking-scorpion-exarch-twin-pistols-twin-chainswords": {
+      "kind": "operative",
+      "label": "Striking Scorpion Exarch twin pistols + twin chainswords",
+      "sources": [
+        "blades-of-khaine_current"
+      ]
+    }
+  },
+  "resources": {
+    "scorpion-exarch-or-warrior": "body",
+    "scorpion-warrior": "body",
+    "dire-exarch-or-warrior": "body",
+    "dire-warrior": "body",
+    "banshee-exarch-or-warrior": "body",
+    "banshee-warrior": "body"
+  },
+  "products": {
+    "striking-scorpions": {
+      "provides": {
+        "scorpion-exarch-or-warrior": 2,
+        "scorpion-warrior": 8
+      },
+      "requires": {},
+      "max_units": 3,
+      "msrp_cents": null,
+      "price_as_of": null,
+      "availability": "unknown",
+      "availability_as_of": null,
+      "sources": [
+        "blades-of-khaine_manual"
+      ],
+      "acquisition_role": "primary"
+    },
+    "dire-avengers-candidate": {
+      "provides": {
+        "dire-exarch-or-warrior": 1,
+        "dire-warrior": 4
+      },
+      "requires": {},
+      "max_units": 7,
+      "msrp_cents": null,
+      "price_as_of": null,
+      "availability": "unknown",
+      "availability_as_of": null,
+      "sources": [
+        "blades-of-khaine_manual0"
+      ],
+      "acquisition_role": "unverified"
+    },
+    "howling-banshees-candidate": {
+      "provides": {
+        "banshee-exarch-or-warrior": 1,
+        "banshee-warrior": 4
+      },
+      "requires": {},
+      "max_units": 5,
+      "msrp_cents": null,
+      "price_as_of": null,
+      "availability": "unknown",
+      "availability_as_of": null,
+      "sources": [
+        "blades-of-khaine_manual1"
+      ],
+      "acquisition_role": "unverified"
+    }
+  },
   "rosters": {},
-  "pathways": {},
+  "pathways": {
+    "permanent": {
+      "kind": "primary",
+      "acceptance": "unknown",
+      "assembly_mode": "permanent",
+      "recipes": [
+        {
+          "id": "striking-scorpion-exarch-pistol-biting-blade-scorpion-exarch-or-warrior",
+          "variant": "striking-scorpion-exarch-pistol-biting-blade",
+          "consumes": {
+            "scorpion-exarch-or-warrior": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "blades-of-khaine_manual"
+          ]
+        },
+        {
+          "id": "striking-scorpion-exarch-pistol-claw-and-chainsword-scorpion-exarch-or-warrior",
+          "variant": "striking-scorpion-exarch-pistol-claw-and-chainsword",
+          "consumes": {
+            "scorpion-exarch-or-warrior": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "blades-of-khaine_manual"
+          ]
+        },
+        {
+          "id": "striking-scorpion-exarch-twin-pistols-twin-chainswords-scorpion-exarch-or-warrior",
+          "variant": "striking-scorpion-exarch-twin-pistols-twin-chainswords",
+          "consumes": {
+            "scorpion-exarch-or-warrior": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "blades-of-khaine_manual"
+          ]
+        },
+        {
+          "id": "striking-scorpion-warrior-scorpion-exarch-or-warrior",
+          "variant": "striking-scorpion-warrior",
+          "consumes": {
+            "scorpion-exarch-or-warrior": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "blades-of-khaine_manual"
+          ]
+        },
+        {
+          "id": "striking-scorpion-warrior-scorpion-warrior",
+          "variant": "striking-scorpion-warrior",
+          "consumes": {
+            "scorpion-warrior": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "blades-of-khaine_manual"
+          ]
+        },
+        {
+          "id": "dire-avenger-warrior-dire-warrior",
+          "variant": "dire-avenger-warrior",
+          "consumes": {
+            "dire-warrior": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "blades-of-khaine_manual0"
+          ]
+        },
+        {
+          "id": "howling-banshee-warrior-banshee-exarch-or-warrior",
+          "variant": "howling-banshee-warrior",
+          "consumes": {
+            "banshee-exarch-or-warrior": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "blades-of-khaine_manual1"
+          ]
+        },
+        {
+          "id": "howling-banshee-warrior-banshee-warrior",
+          "variant": "howling-banshee-warrior",
+          "consumes": {
+            "banshee-warrior": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "blades-of-khaine_manual1"
+          ]
+        },
+        {
+          "id": "dire-avenger-exarch-catapult-dire-exarch-or-warrior",
+          "variant": "dire-avenger-exarch-catapult",
+          "consumes": {
+            "dire-exarch-or-warrior": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "blades-of-khaine_manual0"
+          ]
+        },
+        {
+          "id": "dire-avenger-exarch-twin-catapult-dire-exarch-or-warrior",
+          "variant": "dire-avenger-exarch-twin-catapult",
+          "consumes": {
+            "dire-exarch-or-warrior": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "blades-of-khaine_manual0"
+          ]
+        },
+        {
+          "id": "dire-avenger-exarch-diresword-pistol-dire-exarch-or-warrior",
+          "variant": "dire-avenger-exarch-diresword-pistol",
+          "consumes": {
+            "dire-exarch-or-warrior": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "blades-of-khaine_manual0"
+          ]
+        },
+        {
+          "id": "dire-avenger-exarch-diresword-shimmershield-dire-exarch-or-warrior",
+          "variant": "dire-avenger-exarch-diresword-shimmershield",
+          "consumes": {
+            "dire-exarch-or-warrior": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "blades-of-khaine_manual0"
+          ]
+        },
+        {
+          "id": "dire-avenger-exarch-power-weapon-pistol-dire-exarch-or-warrior",
+          "variant": "dire-avenger-exarch-power-weapon-pistol",
+          "consumes": {
+            "dire-exarch-or-warrior": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "blades-of-khaine_manual0"
+          ]
+        },
+        {
+          "id": "dire-avenger-exarch-power-weapon-shimmershield-dire-exarch-or-warrior",
+          "variant": "dire-avenger-exarch-power-weapon-shimmershield",
+          "consumes": {
+            "dire-exarch-or-warrior": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "blades-of-khaine_manual0"
+          ]
+        },
+        {
+          "id": "howling-banshee-exarch-mirrorswords-banshee-exarch-or-warrior",
+          "variant": "howling-banshee-exarch-mirrorswords",
+          "consumes": {
+            "banshee-exarch-or-warrior": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "blades-of-khaine_manual1"
+          ]
+        },
+        {
+          "id": "howling-banshee-exarch-pistol-triskele-banshee-exarch-or-warrior",
+          "variant": "howling-banshee-exarch-pistol-triskele",
+          "consumes": {
+            "banshee-exarch-or-warrior": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "blades-of-khaine_manual1"
+          ]
+        }
+      ]
+    }
+  },
   "competitive": {
     "review": "pending",
     "targets": [],
@@ -52,7 +506,45 @@
       "revision": 1,
       "on": "2026-12-09",
       "decision": "Initial Gate 3 evidence packet."
+    },
+    {
+      "on": "2026-12-09",
+      "revision": 2,
+      "decision": "Source acquisition. Current team rules, dated eligibility context and physical demand recorded. Non-final packet."
+    },
+    {
+      "revision": 3,
+      "on": "2026-12-09",
+      "decision": "Transcribed normalized source observations. Evidence sufficiency and final tier remain under review."
     }
   ],
-  "ppo_crosswalk": []
+  "ppo_crosswalk": [],
+  "demand_maxima": {
+    "dire-avenger-warrior": 7,
+    "dire-avenger-exarch-catapult": 1,
+    "dire-avenger-exarch-twin-catapult": 1,
+    "dire-avenger-exarch-diresword-pistol": 1,
+    "dire-avenger-exarch-diresword-shimmershield": 1,
+    "dire-avenger-exarch-power-weapon-pistol": 1,
+    "dire-avenger-exarch-power-weapon-shimmershield": 1,
+    "howling-banshee-warrior": 7,
+    "howling-banshee-exarch-mirrorswords": 1,
+    "howling-banshee-exarch-pistol-executioner": 1,
+    "howling-banshee-exarch-pistol-power-weapon": 1,
+    "howling-banshee-exarch-pistol-triskele": 1,
+    "howling-banshee-exarch-triskele-power-weapon": 1,
+    "striking-scorpion-warrior": 7,
+    "striking-scorpion-exarch-pistol-biting-blade": 1,
+    "striking-scorpion-exarch-pistol-claw-and-chainsword": 1,
+    "striking-scorpion-exarch-twin-pistols-twin-chainswords": 1
+  },
+  "unresolved_recipes": {
+    "dire-avenger-exarch-diresword-pistol": "Step 3b explicitly presents independent arm choices; verify exact weapon identity/layout on the current US issue before treating crossed fits as established.",
+    "dire-avenger-exarch-diresword-shimmershield": "Step 3b explicitly presents independent arm choices; verify exact weapon identity/layout on the current US issue before treating crossed fits as established.",
+    "dire-avenger-exarch-power-weapon-pistol": "Step 3b explicitly presents independent arm choices; verify exact weapon identity/layout on the current US issue before treating crossed fits as established.",
+    "dire-avenger-exarch-power-weapon-shimmershield": "Step 3b explicitly presents independent arm choices; verify exact weapon identity/layout on the current US issue before treating crossed fits as established.",
+    "howling-banshee-exarch-pistol-executioner": "Step 1e shows executioner with alternate off hands; verify which is the required pistol and compatibility for this rules loadout.",
+    "howling-banshee-exarch-pistol-power-weapon": "Match exact legal weapons and hands to assembly steps and establish whether this combination is documented.",
+    "howling-banshee-exarch-triskele-power-weapon": "Match exact legal weapons and hands to assembly steps and establish whether this combination is documented."
+  }
 }

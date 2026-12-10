@@ -1,23 +1,25 @@
 {
-  "schema_version": "1.0.0",
-  "packet_revision": 1,
+  "schema_version": "1.1.0",
+  "packet_revision": 3,
   "team_id": "chaos-cult",
   "scope": {
-    "rules_version": null,
-    "rules_as_of": null,
-    "classified": "unknown",
-    "eligibility_as_of": null,
+    "rules_version": "3rd edition; official index 2026-12-02",
+    "rules_as_of": "2026-12-09",
+    "classified": "eligible",
+    "eligibility_as_of": "2026-12-09",
     "region": "US",
-    "retail_as_of": null,
-    "reference_scenario": "new_entrant_official_permanent_no_spares"
+    "retail_as_of": "2026-12-09",
+    "reference_scenario": "new_entrant_official_permanent_no_spares",
+    "observation_date": "2026-12-09",
+    "release_status": "released"
   },
-  "evidence_status": "insufficient",
+  "evidence_status": "conditional",
   "evidence": {
-    "rules": false,
-    "legal_rosters": false,
+    "rules": true,
+    "legal_rosters": true,
     "retail_scope": false,
-    "build_groups": false,
-    "search_bounds": false
+    "build_groups": true,
+    "search_bounds": true
   },
   "source_ledger": {
     "rules-index": {
@@ -28,21 +30,298 @@
       "locator": "Kill Team download index",
       "status": "unverified",
       "claim": "Discovery lead for current rules, errata and Classified list."
+    },
+    "all_index": {
+      "url": "https://www.warhammer-community.com/en-gb/downloads/kill-team/",
+      "kind": "official_rules",
+      "checked_on": "2026-12-09",
+      "published_on": null,
+      "locator": "English > Team Rules; Key Downloads",
+      "status": "verified",
+      "claim": "Publisher lists all six dated revisions; new Approved Ops 2026 companion posted Dec 9."
+    },
+    "chaos-cult_current": {
+      "url": "https://assets.warhammer-community.com/eng_02-12_kt_team_rules_chaos_cult-klbi4z9dd8-w1mltgicbg.pdf",
+      "kind": "official_rules",
+      "checked_on": "2026-12-09",
+      "published_on": "2026-12-02",
+      "locator": "PDF p. 3 operative selection; p. 5 Mutation",
+      "status": "verified",
+      "claim": "Deploy fourteen: nine Devotees, two Blessed Blades, one each Demagogue, Mindwitch, Iconarch. Mutation requires miniature swaps, capped at five Mutants and three Torments. Gifts are rules selections.",
+      "artifact_sha256": "52965876b036d4ef89514a9f3b7340a51704e7b9327f29f19a73ce8d4181595f",
+      "artifact_bytes": 8108637
+    },
+    "all_classified": {
+      "url": "https://assets.warhammer-community.com/eng_06-05_kt_approved_ops_2025_tournament_companion-9yxtdulpgd-ktlq8bvdto.pdf",
+      "kind": "official_eligibility",
+      "checked_on": "2026-12-09",
+      "published_on": "2026-05-06",
+      "locator": "Classified format and season lists, pp. 3\u20134",
+      "status": "verified",
+      "claim": "Earlier companion lists five calibration teams; Exodites had yet to appear in this copy.",
+      "artifact_sha256": "ddd4748947f90a0df9934e330404e6f5a920db3a0116b79c46ee4d029ab86f12",
+      "artifact_bytes": 8508306
+    },
+    "all_new-companion": {
+      "url": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf",
+      "kind": "official_eligibility",
+      "checked_on": "2026-12-09",
+      "published_on": "2026-12-09",
+      "locator": "Classified format and season lists, pp. 3\u20134",
+      "status": "verified",
+      "claim": "All six named under Classified rotation. Document posted on observation date. Event adoption of the new mission pack may differ.",
+      "artifact_sha256": "d5d79c1d327c1e9de2d20cf562babc7710262ebff1841b522b12f6b5dca2af18",
+      "artifact_bytes": 9953697
+    },
+    "chaos-cult_manual2": {
+      "url": "https://buildinstructions.com/pdf-downloads/Accursed-Cultists-HQ.pdf",
+      "kind": "official_build",
+      "checked_on": "2026-12-09",
+      "published_on": null,
+      "locator": "steps 1\u20138, pp. 3\u20136",
+      "status": "verified",
+      "claim": "Five Mutants in steps 1\u20135 and three Torments in 6\u20138.",
+      "artifact_sha256": "c0e38b499099e778cfee57197bc04b40185a33abc5260f39c7b694bee1abe748",
+      "artifact_bytes": 2673042
+    },
+    "chaos-cult_manual3": {
+      "url": "https://buildinstructions.com/pdf-downloads/Chaos-Cultists-HQ.pdf",
+      "kind": "official_build",
+      "checked_on": "2026-12-09",
+      "published_on": null,
+      "locator": "steps 1\u201310, pp. 3\u20136",
+      "status": "verified",
+      "claim": "Ten bodies; first can build a champion or regular cultist.",
+      "artifact_sha256": "bbe43f4d92ae4a09fcadeb50ae4893c096b7311edecd808bd08340ce1631ded5",
+      "artifact_bytes": 2763586
+    },
+    "chaos-cult_manual4": {
+      "url": "https://buildinstructions.com/pdf-downloads/Chaos-Space-Marines-Dark-Commune.pdf",
+      "kind": "official_build",
+      "checked_on": "2026-12-09",
+      "published_on": null,
+      "locator": "steps 1\u20135, pp. 3\u20135",
+      "status": "verified",
+      "claim": "Five distinct figures including two blade bearers.",
+      "artifact_sha256": "a0e46ae8281d100c7562fcf55337c584ffbc2e40ff0d546327e00bffbe92ff49",
+      "artifact_bytes": 1389309
+    },
+    "chaos-cult_article5": {
+      "url": "https://www.warhammer-community.com/en-gb/articles/m7kdqgje/sunday-preview-kill-teams-chaos-lords-and-audio-horror/",
+      "kind": "official_retail",
+      "checked_on": "2026-12-09",
+      "published_on": "2024-10-20",
+      "locator": "Team or product subsection",
+      "status": "verified",
+      "claim": "Identifies three separately marketed product families for Chaos Cult."
     }
   },
   "evidence_needs": [
-    "Record compulsory models introduced by mutation and the maximum simultaneous Torment and Mutant demand.",
-    "Trace Cultists, Accursed Cultists and Dark Commune products, current US SKUs and any official bundle overlap.",
-    "Check whether transformations consume or replace models and what must be available in one game.",
-    "Log a bounded competitive search and retain dated E1\u2013E3 roster or variant-only evidence separately.",
-    "Record source checks and independent coding effort. Keep practitioner identities outside this packet."
+    "Confirm dated US standalone product universe for all three boxes.",
+    "Independent coding and E1\u2013E3 bounded review.",
+    "Confirm official US standalone acquisition scope for the three kits effective on observation date; retailer stock and MSRP are contextual."
   ],
-  "bounds_basis": null,
-  "variants": {},
-  "resources": {},
-  "products": {},
-  "rosters": {},
-  "pathways": {},
+  "bounds_basis": "Each of the three distinct body families is required; one copy of each suffices in the documented fixed assembly.",
+  "variants": {
+    "cult-demagogue": {
+      "kind": "operative",
+      "label": "Cult Demagogue",
+      "sources": [
+        "chaos-cult_current"
+      ]
+    },
+    "mindwitch": {
+      "kind": "operative",
+      "label": "Mindwitch",
+      "sources": [
+        "chaos-cult_current"
+      ]
+    },
+    "iconarch": {
+      "kind": "operative",
+      "label": "Iconarch",
+      "sources": [
+        "chaos-cult_current"
+      ]
+    },
+    "blessed-blade": {
+      "kind": "operative",
+      "label": "Blessed Blade",
+      "sources": [
+        "chaos-cult_current"
+      ]
+    },
+    "devotee": {
+      "kind": "operative",
+      "label": "Devotee",
+      "sources": [
+        "chaos-cult_current"
+      ]
+    },
+    "mutant": {
+      "kind": "auxiliary",
+      "label": "Mutant",
+      "sources": [
+        "chaos-cult_current"
+      ]
+    },
+    "torment": {
+      "kind": "auxiliary",
+      "label": "Torment",
+      "sources": [
+        "chaos-cult_current"
+      ]
+    }
+  },
+  "resources": {
+    "cultist-body": "body",
+    "demagogue-body": "body",
+    "mindwitch-body": "body",
+    "iconarch-body": "body",
+    "blessed-blade-body": "body",
+    "mutant-body": "body",
+    "torment-body": "body"
+  },
+  "products": {
+    "chaos-cultists": {
+      "provides": {
+        "cultist-body": 10
+      },
+      "requires": {},
+      "max_units": 1,
+      "msrp_cents": null,
+      "price_as_of": null,
+      "availability": "unknown",
+      "availability_as_of": null,
+      "sources": [
+        "chaos-cult_manual3"
+      ],
+      "acquisition_role": "primary"
+    },
+    "dark-commune": {
+      "provides": {
+        "demagogue-body": 1,
+        "mindwitch-body": 1,
+        "iconarch-body": 1,
+        "blessed-blade-body": 2
+      },
+      "requires": {},
+      "max_units": 1,
+      "msrp_cents": null,
+      "price_as_of": null,
+      "availability": "unknown",
+      "availability_as_of": null,
+      "sources": [
+        "chaos-cult_manual4"
+      ],
+      "acquisition_role": "primary"
+    },
+    "accursed-cultists": {
+      "provides": {
+        "mutant-body": 5,
+        "torment-body": 3
+      },
+      "requires": {},
+      "max_units": 1,
+      "msrp_cents": null,
+      "price_as_of": null,
+      "availability": "unknown",
+      "availability_as_of": null,
+      "sources": [
+        "chaos-cult_manual2"
+      ],
+      "acquisition_role": "primary"
+    }
+  },
+  "rosters": {
+    "fixed": {"operatives": {"cult-demagogue": 1, "mindwitch": 1, "iconarch": 1, "blessed-blade": 2, "devotee": 9}, "auxiliaries": {"mutant": 5, "torment": 3}, "informational": ["Accursed Gifts"], "sources": ["chaos-cult_current"]}
+  },
+  "pathways": {
+    "permanent": {
+      "kind": "primary",
+      "acceptance": "unknown",
+      "assembly_mode": "permanent",
+      "recipes": [
+        {
+          "id": "devotee-cultist-body",
+          "variant": "devotee",
+          "consumes": {
+            "cultist-body": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "chaos-cult_manual3"
+          ]
+        },
+        {
+          "id": "cult-demagogue-demagogue-body",
+          "variant": "cult-demagogue",
+          "consumes": {
+            "demagogue-body": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "chaos-cult_manual4"
+          ]
+        },
+        {
+          "id": "mindwitch-mindwitch-body",
+          "variant": "mindwitch",
+          "consumes": {
+            "mindwitch-body": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "chaos-cult_manual4"
+          ]
+        },
+        {
+          "id": "iconarch-iconarch-body",
+          "variant": "iconarch",
+          "consumes": {
+            "iconarch-body": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "chaos-cult_manual4"
+          ]
+        },
+        {
+          "id": "blessed-blade-blessed-blade-body",
+          "variant": "blessed-blade",
+          "consumes": {
+            "blessed-blade-body": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "chaos-cult_manual4"
+          ]
+        },
+        {
+          "id": "mutant-mutant-body",
+          "variant": "mutant",
+          "consumes": {
+            "mutant-body": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "chaos-cult_manual2"
+          ]
+        },
+        {
+          "id": "torment-torment-body",
+          "variant": "torment",
+          "consumes": {
+            "torment-body": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "chaos-cult_manual2"
+          ]
+        }
+      ]
+    }
+  },
   "competitive": {
     "review": "pending",
     "targets": [],
@@ -53,7 +332,27 @@
       "revision": 1,
       "on": "2026-12-09",
       "decision": "Initial Gate 3 evidence packet."
+    },
+    {
+      "on": "2026-12-09",
+      "revision": 2,
+      "decision": "Source acquisition. Current team rules, dated eligibility context and physical demand recorded. Non-final packet."
+    },
+    {
+      "revision": 3,
+      "on": "2026-12-09",
+      "decision": "Transcribed normalized source observations. Evidence sufficiency and final tier remain under review."
     }
   ],
-  "ppo_crosswalk": []
+  "ppo_crosswalk": [],
+  "demand_maxima": {
+    "cult-demagogue": 1,
+    "mindwitch": 1,
+    "iconarch": 1,
+    "blessed-blade": 2,
+    "devotee": 9,
+    "mutant": 5,
+    "torment": 3
+  },
+  "unresolved_recipes": {}
 }

@@ -1,20 +1,22 @@
 {
-  "schema_version": "1.0.0",
-  "packet_revision": 1,
+  "schema_version": "1.1.0",
+  "packet_revision": 3,
   "team_id": "exodite-dragon-masters",
   "scope": {
-    "rules_version": null,
-    "rules_as_of": null,
+    "rules_version": "3rd edition; official index 2026-12-02",
+    "rules_as_of": "2026-12-09",
     "classified": "unknown",
-    "eligibility_as_of": null,
+    "eligibility_as_of": "2026-12-09",
     "region": "US",
-    "retail_as_of": null,
-    "reference_scenario": "new_entrant_official_permanent_no_spares"
+    "retail_as_of": "2026-12-09",
+    "reference_scenario": "new_entrant_official_permanent_no_spares",
+    "observation_date": "2026-12-09",
+    "release_status": "announced"
   },
   "evidence_status": "insufficient",
   "evidence": {
-    "rules": false,
-    "legal_rosters": false,
+    "rules": true,
+    "legal_rosters": true,
     "retail_scope": false,
     "build_groups": false,
     "search_bounds": false
@@ -28,19 +30,147 @@
       "locator": "Kill Team download index",
       "status": "unverified",
       "claim": "Discovery lead for current rules, errata and Classified list."
+    },
+    "all_index": {
+      "url": "https://www.warhammer-community.com/en-gb/downloads/kill-team/",
+      "kind": "official_rules",
+      "checked_on": "2026-12-09",
+      "published_on": null,
+      "locator": "English > Team Rules; Key Downloads",
+      "status": "verified",
+      "claim": "Publisher lists all six dated revisions; new Approved Ops 2026 companion posted Dec 9."
+    },
+    "exodite-dragon-masters_rules": {
+      "url": "https://assets.warhammer-community.com/eng_02-12_kt_team_rules_exodite_dragon_masters-keb0dy4o25-yphc7eh2ct.pdf",
+      "kind": "official_rules",
+      "checked_on": "2026-12-09",
+      "published_on": "2026-12-02",
+      "locator": "Operative selection p. 3; update log p. 13 onward; operative cards pp. 1\u20132",
+      "status": "verified",
+      "claim": "One each Clanblade, Leystalker and Stonesinger; two Drakolithes. Each mounted operative selects up to two named upgrade rules for the battle.",
+      "artifact_sha256": "a6ac45f3444dc575f7ccc90688bdc17f152a0a7838447722a2c23cafffa8eea6",
+      "artifact_bytes": 11115481
+    },
+    "all_classified": {
+      "url": "https://assets.warhammer-community.com/eng_06-05_kt_approved_ops_2025_tournament_companion-9yxtdulpgd-ktlq8bvdto.pdf",
+      "kind": "official_eligibility",
+      "checked_on": "2026-12-09",
+      "published_on": "2026-05-06",
+      "locator": "Classified format and season lists, pp. 3\u20134",
+      "status": "verified",
+      "claim": "Earlier companion lists five calibration teams; Exodites had yet to appear in this copy.",
+      "artifact_sha256": "ddd4748947f90a0df9934e330404e6f5a920db3a0116b79c46ee4d029ab86f12",
+      "artifact_bytes": 8508306
+    },
+    "all_new-companion": {
+      "url": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf",
+      "kind": "official_eligibility",
+      "checked_on": "2026-12-09",
+      "published_on": "2026-12-09",
+      "locator": "PDF p. 4, Exodite Dragon Masters listing",
+      "status": "verified",
+      "claim": "All six named under Classified rotation. Document posted on observation date. Event adoption of the new mission pack may differ.",
+      "artifact_sha256": "d5d79c1d327c1e9de2d20cf562babc7710262ebff1841b522b12f6b5dca2af18",
+      "artifact_bytes": 9953697
+    },
+    "exodite-dragon-masters_article7": {
+      "url": "https://www.warhammer-community.com/en-gb/articles/cfauyhwi/sunday-preview-exodites-leap-from-the-jungle/",
+      "kind": "official_retail",
+      "checked_on": "2026-12-09",
+      "published_on": "2026-07-19",
+      "locator": "Team or product subsection",
+      "status": "verified",
+      "claim": "Launch set supplies three mounted masters and two Drakolithes plus scenario enemies."
+    },
+    "exodite-dragon-masters_article8": {
+      "url": "https://www.warhammer-community.com/en-gb/articles/sjakqi0j/how-do-exodite-dragon-masters-fight-in-kill-team/",
+      "kind": "official_rules",
+      "checked_on": "2026-12-09",
+      "published_on": "2026-07-21",
+      "locator": "Team or product subsection",
+      "status": "verified",
+      "claim": "Manufacturer describes rider upgrades chosen for battle."
+    },
+    "exodite-dragon-masters_article9": {
+      "url": "https://www.warhammer-community.com/en-gb/articles/kgxjgcwa/shake-up-your-games-with-kill-team-approved-ops-2026/",
+      "kind": "official_retail",
+      "checked_on": "2026-12-09",
+      "published_on": "2026-12-04",
+      "locator": "Team or product subsection",
+      "status": "verified",
+      "claim": "Announces Saturday preorder alongside Armageddon."
+    },
+    "exodite-dragon-masters_us-release": {
+      "url": "https://www.dragonparlorgames.com/warhammer-new-releases-sat-december-19th/",
+      "kind": "legacy",
+      "locator": "Release headline and item list; projected US date 19 December 2026",
+      "checked_on": "2026-12-09",
+      "published_on": null,
+      "status": "verified",
+      "claim": "Inspected by evidence acquisition team; used for the scoped observation in this packet."
     }
   },
   "evidence_needs": [
-    "Confirm the official release, current rules revision, Classified window and US retail SKU.",
-    "Audit mount, rider, accessory and specialist body groups, including any separately supplied play model.",
-    "Log a bounded competitive search and retain dated E1\u2013E3 roster or variant-only evidence separately.",
-    "Record source checks and independent coding effort. Keep practitioner identities outside this packet."
+    "Launch-box instruction booklet and dated US new-stock evidence; determine whether a bundle-only pathway was actually available.",
+    "Independent coding and E1\u2013E3 bounded review.",
+    "Separate the Dec 9 companion p. 4 listing from event-effective date; establish official US launch-bundle route on Dec 9 and standalone release date independently of retailer stock."
   ],
   "bounds_basis": null,
-  "variants": {},
-  "resources": {},
-  "products": {},
-  "rosters": {},
+  "variants": {
+    "clanblade": {
+      "kind": "operative",
+      "label": "Clanblade",
+      "sources": [
+        "exodite-dragon-masters_rules"
+      ]
+    },
+    "leystalker": {
+      "kind": "operative",
+      "label": "Leystalker",
+      "sources": [
+        "exodite-dragon-masters_rules"
+      ]
+    },
+    "stonesinger": {
+      "kind": "operative",
+      "label": "Stonesinger",
+      "sources": [
+        "exodite-dragon-masters_rules"
+      ]
+    },
+    "drakolithe": {
+      "kind": "operative",
+      "label": "Drakolithe",
+      "sources": [
+        "exodite-dragon-masters_rules"
+      ]
+    }
+  },
+  "resources": {
+    "mounted": "body",
+    "drakolithe-body": "body"
+  },
+  "products": {
+    "launch-bundle-candidate": {
+      "provides": {
+        "mounted": 3,
+        "drakolithe-body": 2
+      },
+      "requires": {},
+      "max_units": 1,
+      "msrp_cents": null,
+      "price_as_of": null,
+      "availability": "unknown",
+      "availability_as_of": null,
+      "sources": [
+        "exodite-dragon-masters_article7"
+      ],
+      "acquisition_role": "unverified"
+    }
+  },
+  "rosters": {
+    "fixed": {"operatives": {"clanblade": 1, "leystalker": 1, "stonesinger": 1, "drakolithe": 2}, "auxiliaries": {}, "informational": ["Rider upgrades"], "sources": ["exodite-dragon-masters_rules"]}
+  },
   "pathways": {},
   "competitive": {
     "review": "pending",
@@ -52,7 +182,29 @@
       "revision": 1,
       "on": "2026-12-09",
       "decision": "Initial Gate 3 evidence packet."
+    },
+    {
+      "on": "2026-12-09",
+      "revision": 2,
+      "decision": "Source acquisition. Current team rules, dated eligibility context and physical demand recorded. Non-final packet."
+    },
+    {
+      "revision": 3,
+      "on": "2026-12-09",
+      "decision": "Transcribed normalized source observations. Evidence sufficiency and final tier remain under review."
     }
   ],
-  "ppo_crosswalk": []
+  "ppo_crosswalk": [],
+  "demand_maxima": {
+    "clanblade": 1,
+    "leystalker": 1,
+    "stonesinger": 1,
+    "drakolithe": 2
+  },
+  "unresolved_recipes": {
+    "clanblade": "Launch booklet: confirm rider, mount, saddle and arm assignments for the three named riders and fixed parts for both Drakolithes.",
+    "leystalker": "Launch booklet: confirm rider, mount, saddle and arm assignments for the three named riders and fixed parts for both Drakolithes.",
+    "stonesinger": "Launch booklet: confirm rider, mount, saddle and arm assignments for the three named riders and fixed parts for both Drakolithes.",
+    "drakolithe": "Launch booklet: confirm rider, mount, saddle and arm assignments for the three named riders and fixed parts for both Drakolithes."
+  }
 }

@@ -1,0 +1,436 @@
+{
+  "chaos-cult": {
+    "pathway_kind": "primary",
+    "assembly_mode": "permanent",
+    "feasibility": "conditional",
+    "acceptance": "unknown",
+    "structural_target": {
+      "cult-demagogue": 1,
+      "mindwitch": 1,
+      "iconarch": 1,
+      "blessed-blade": 2,
+      "devotee": 9,
+      "mutant": 5,
+      "torment": 3
+    },
+    "structural": {
+      "status": "solved",
+      "B": 3,
+      "F": 3,
+      "delta_units": 0,
+      "m0": 22,
+      "mF": 22,
+      "delta_models": 0,
+      "baseline": {
+        "basket": {
+          "accursed-cultists": 1,
+          "chaos-cultists": 1,
+          "dark-commune": 1
+        },
+        "inventory": {
+          "cult-demagogue": 1,
+          "mindwitch": 1,
+          "iconarch": 1,
+          "blessed-blade": 2,
+          "devotee": 9,
+          "mutant": 5,
+          "torment": 3
+        },
+        "recipe_counts": {
+          "blessed-blade-blessed-blade-body": 2,
+          "cult-demagogue-demagogue-body": 1,
+          "devotee-cultist-body": 9,
+          "iconarch-iconarch-body": 1,
+          "mindwitch-mindwitch-body": 1,
+          "mutant-mutant-body": 5,
+          "torment-torment-body": 3
+        },
+        "roster_id": "fixed",
+        "purchased_bodies": 23,
+        "surplus_purchased_bodies": 1
+      },
+      "full": {
+        "basket": {
+          "accursed-cultists": 1,
+          "chaos-cultists": 1,
+          "dark-commune": 1
+        },
+        "inventory": {
+          "cult-demagogue": 1,
+          "mindwitch": 1,
+          "iconarch": 1,
+          "blessed-blade": 2,
+          "devotee": 9,
+          "mutant": 5,
+          "torment": 3
+        },
+        "recipe_counts": {
+          "blessed-blade-blessed-blade-body": 2,
+          "cult-demagogue-demagogue-body": 1,
+          "devotee-cultist-body": 9,
+          "iconarch-iconarch-body": 1,
+          "mindwitch-mindwitch-body": 1,
+          "mutant-mutant-body": 5,
+          "torment-torment-body": 3
+        },
+        "roster_id": null,
+        "purchased_bodies": 23,
+        "surplus_purchased_bodies": 1
+      },
+      "nonnested_units": 3,
+      "baseline_sensitivity": [
+        {
+          "basket": {
+            "accursed-cultists": 1,
+            "chaos-cultists": 1,
+            "dark-commune": 1
+          },
+          "extension_units": 3
+        }
+      ],
+      "least_msrp_nonnested": null
+    },
+    "competitive_target": null,
+    "competitive": null
+  },
+  "deathwatch": {
+    "pathway_kind": "primary",
+    "assembly_mode": "permanent",
+    "feasibility": "conditional",
+    "acceptance": "unknown",
+    "structural_target": {
+      "watch-sergeant": 1,
+      "blademaster": 1,
+      "demolisher": 1,
+      "aegis": 1,
+      "gunner": 1,
+      "marksman": 1,
+      "headtaker": 1,
+      "disruptor": 1,
+      "horde-slayer": 1,
+      "bombard": 1,
+      "breacher": 1
+    },
+    "structural": {
+      "status": "solved",
+      "B": 1,
+      "F": 3,
+      "delta_units": 2,
+      "m0": 5,
+      "mF": 11,
+      "delta_models": 6,
+      "baseline": {
+        "basket": {
+          "deathwatch-standalone": 1
+        },
+        "inventory": {
+          "watch-sergeant": 1,
+          "demolisher": 1,
+          "gunner": 1,
+          "headtaker": 1,
+          "horde-slayer": 1
+        },
+        "recipe_counts": {
+          "demolisher": 1,
+          "gunner": 1,
+          "headtaker": 1,
+          "horde-slayer": 1,
+          "watch-sergeant": 1
+        },
+        "roster_id": "selection-112",
+        "purchased_bodies": 5,
+        "surplus_purchased_bodies": 0
+      },
+      "full": {
+        "basket": {
+          "deathwatch-standalone": 3
+        },
+        "inventory": {
+          "watch-sergeant": 1,
+          "blademaster": 1,
+          "demolisher": 1,
+          "aegis": 1,
+          "gunner": 1,
+          "marksman": 1,
+          "headtaker": 1,
+          "disruptor": 1,
+          "horde-slayer": 1,
+          "bombard": 1,
+          "breacher": 1
+        },
+        "recipe_counts": {
+          "aegis": 1,
+          "blademaster": 1,
+          "bombard": 1,
+          "breacher": 1,
+          "demolisher": 1,
+          "disruptor": 1,
+          "gunner": 1,
+          "headtaker": 1,
+          "horde-slayer": 1,
+          "marksman": 1,
+          "watch-sergeant": 1
+        },
+        "roster_id": null,
+        "purchased_bodies": 15,
+        "surplus_purchased_bodies": 4
+      },
+      "nonnested_units": 3,
+      "baseline_sensitivity": [
+        {
+          "basket": {
+            "deathwatch-standalone": 1
+          },
+          "extension_units": 3
+        }
+      ],
+      "least_msrp_nonnested": null
+    },
+    "competitive_target": null,
+    "competitive": null
+  },
+  "ratlings": {
+    "pathway_kind": "primary",
+    "assembly_mode": "permanent",
+    "feasibility": "conditional",
+    "acceptance": "unknown",
+    "structural_target": {
+      "fixer-battle-rifle": 1,
+      "fixer-sniper-rifle": 1,
+      "sniper": 10,
+      "battlemutt": 1,
+      "ogryn": 3,
+      "big-shot": 1,
+      "bomber": 1,
+      "hardbit": 1,
+      "raider": 1,
+      "sneak": 1,
+      "spotter": 1,
+      "stashmaster": 1,
+      "vox-thief": 1,
+      "bullgryn-gauntlet-brute-shield": 3,
+      "bullgryn-gauntlet-slabshield": 3,
+      "bullgryn-maul-brute-shield": 3,
+      "bullgryn-maul-slabshield": 3
+    },
+    "structural": {
+      "status": "solved",
+      "B": 1,
+      "F": 7,
+      "delta_units": 6,
+      "m0": 11,
+      "mF": 36,
+      "delta_models": 25,
+      "baseline": {
+        "basket": {
+          "ratlings-standalone": 1
+        },
+        "inventory": {
+          "fixer-battle-rifle": 1,
+          "big-shot": 1,
+          "bomber": 1,
+          "hardbit": 1,
+          "raider": 1,
+          "sneak": 1,
+          "spotter": 1,
+          "stashmaster": 1,
+          "vox-thief": 1,
+          "sniper": 1,
+          "battlemutt": 1
+        },
+        "recipe_counts": {
+          "battlemutt-dog-body": 1,
+          "big-shot-ratling-2": 1,
+          "bomber-ratling-3": 1,
+          "fixer-battle-rifle-ratling-1": 1,
+          "hardbit-ratling-4": 1,
+          "raider-ratling-5": 1,
+          "sneak-ratling-6": 1,
+          "sniper-ratling-10": 1,
+          "spotter-ratling-7": 1,
+          "stashmaster-ratling-8": 1,
+          "vox-thief-ratling-9": 1
+        },
+        "roster_id": "core-only",
+        "purchased_bodies": 11,
+        "surplus_purchased_bodies": 0
+      },
+      "full": {
+        "basket": {
+          "ogryn-bullgryn-standalone": 5,
+          "ratlings-standalone": 2
+        },
+        "inventory": {
+          "fixer-battle-rifle": 1,
+          "fixer-sniper-rifle": 1,
+          "sniper": 10,
+          "battlemutt": 1,
+          "ogryn": 3,
+          "big-shot": 1,
+          "bomber": 1,
+          "hardbit": 1,
+          "raider": 1,
+          "sneak": 1,
+          "spotter": 1,
+          "stashmaster": 1,
+          "vox-thief": 1,
+          "bullgryn-gauntlet-brute-shield": 3,
+          "bullgryn-gauntlet-slabshield": 3,
+          "bullgryn-maul-brute-shield": 3,
+          "bullgryn-maul-slabshield": 3
+        },
+        "recipe_counts": {
+          "battlemutt-dog-body": 1,
+          "big-shot-ratling-2": 1,
+          "bomber-ratling-3": 1,
+          "bullgryn-gauntlet-brute-shield-abhuman-1": 3,
+          "bullgryn-gauntlet-slabshield-abhuman-1": 2,
+          "bullgryn-gauntlet-slabshield-abhuman-2": 1,
+          "bullgryn-maul-brute-shield-abhuman-2": 3,
+          "bullgryn-maul-slabshield-abhuman-2": 1,
+          "bullgryn-maul-slabshield-abhuman-3": 2,
+          "fixer-battle-rifle-ratling-1": 1,
+          "fixer-sniper-rifle-ratling-1": 1,
+          "hardbit-ratling-4": 1,
+          "ogryn-abhuman-3": 3,
+          "raider-ratling-5": 1,
+          "sneak-ratling-6": 1,
+          "sniper-ratling-10": 2,
+          "sniper-ratling-2": 1,
+          "sniper-ratling-3": 1,
+          "sniper-ratling-4": 1,
+          "sniper-ratling-5": 1,
+          "sniper-ratling-6": 1,
+          "sniper-ratling-7": 1,
+          "sniper-ratling-8": 1,
+          "sniper-ratling-9": 1,
+          "spotter-ratling-7": 1,
+          "stashmaster-ratling-8": 1,
+          "vox-thief-ratling-9": 1
+        },
+        "roster_id": null,
+        "purchased_bodies": 37,
+        "surplus_purchased_bodies": 1
+      },
+      "nonnested_units": 7,
+      "baseline_sensitivity": [
+        {
+          "basket": {
+            "ratlings-standalone": 1
+          },
+          "extension_units": 7
+        }
+      ],
+      "least_msrp_nonnested": null
+    },
+    "competitive_target": null,
+    "competitive": null
+  },
+  "tempestus-aquilons": {
+    "pathway_kind": "primary",
+    "assembly_mode": "permanent",
+    "feasibility": "conditional",
+    "acceptance": "unknown",
+    "structural_target": {
+      "tempestor-laspistol-power-weapon": 1,
+      "sentry-flamer": 1,
+      "trooper": 9,
+      "grenadier": 1,
+      "gunfighter": 1,
+      "gunner-melta": 1,
+      "gunner-plasma": 1,
+      "marksman": 1,
+      "precursor": 1,
+      "sentry-grenade-launcher": 1,
+      "sentry-volley-gun": 1,
+      "tempestor-bolt-pistol-chainsword": 1,
+      "tempestor-lascarbine": 1
+    },
+    "structural": {
+      "status": "solved",
+      "B": 1,
+      "F": 3,
+      "delta_units": 2,
+      "m0": 11,
+      "mF": 21,
+      "delta_models": 10,
+      "baseline": {
+        "basket": {
+          "aquilons-standalone": 1
+        },
+        "inventory": {
+          "tempestor-laspistol-power-weapon": 1,
+          "sentry-flamer": 1,
+          "trooper": 9
+        },
+        "recipe_counts": {
+          "sentry-flamer-sentry-body": 1,
+          "tempestor-laspistol-power-weapon-human-1": 1,
+          "trooper-human-2": 1,
+          "trooper-human-3": 1,
+          "trooper-human-4": 1,
+          "trooper-human-5": 1,
+          "trooper-human-6": 1,
+          "trooper-other-human": 4
+        },
+        "roster_id": "roster-1",
+        "purchased_bodies": 11,
+        "surplus_purchased_bodies": 0
+      },
+      "full": {
+        "basket": {
+          "aquilons-standalone": 3
+        },
+        "inventory": {
+          "tempestor-laspistol-power-weapon": 1,
+          "sentry-flamer": 1,
+          "trooper": 9,
+          "grenadier": 1,
+          "gunfighter": 1,
+          "gunner-melta": 1,
+          "gunner-plasma": 1,
+          "marksman": 1,
+          "precursor": 1,
+          "sentry-grenade-launcher": 1,
+          "sentry-volley-gun": 1,
+          "tempestor-bolt-pistol-chainsword": 1,
+          "tempestor-lascarbine": 1
+        },
+        "recipe_counts": {
+          "grenadier-human-2": 1,
+          "gunfighter-human-3": 1,
+          "gunner-melta-human-5": 1,
+          "gunner-plasma-human-5": 1,
+          "marksman-human-4": 1,
+          "precursor-human-6": 1,
+          "sentry-flamer-sentry-body": 1,
+          "sentry-grenade-launcher-sentry-body": 1,
+          "sentry-volley-gun-sentry-body": 1,
+          "tempestor-bolt-pistol-chainsword-human-1": 1,
+          "tempestor-lascarbine-human-1": 1,
+          "tempestor-laspistol-power-weapon-human-1": 1,
+          "trooper-human-2": 2,
+          "trooper-human-3": 2,
+          "trooper-human-4": 2,
+          "trooper-human-5": 1,
+          "trooper-human-6": 2
+        },
+        "roster_id": null,
+        "purchased_bodies": 33,
+        "surplus_purchased_bodies": 12
+      },
+      "nonnested_units": 3,
+      "baseline_sensitivity": [
+        {
+          "basket": {
+            "aquilons-standalone": 1
+          },
+          "extension_units": 3
+        }
+      ],
+      "least_msrp_nonnested": null
+    },
+    "competitive_target": null,
+    "competitive": null
+  }
+}

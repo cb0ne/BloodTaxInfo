@@ -1,20 +1,22 @@
 {
-  "schema_version": "1.0.0",
-  "packet_revision": 1,
+  "schema_version": "1.1.0",
+  "packet_revision": 3,
   "team_id": "deathwatch",
   "scope": {
-    "rules_version": null,
-    "rules_as_of": null,
-    "classified": "unknown",
-    "eligibility_as_of": null,
+    "rules_version": "3rd edition; official index 2026-12-02",
+    "rules_as_of": "2026-12-09",
+    "classified": "eligible",
+    "eligibility_as_of": "2026-12-09",
     "region": "US",
-    "retail_as_of": null,
-    "reference_scenario": "new_entrant_official_permanent_no_spares"
+    "retail_as_of": "2026-12-09",
+    "reference_scenario": "new_entrant_official_permanent_no_spares",
+    "observation_date": "2026-12-09",
+    "release_status": "released"
   },
   "evidence_status": "conditional",
   "evidence": {
-    "rules": false,
-    "legal_rosters": false,
+    "rules": true,
+    "legal_rosters": true,
     "retail_scope": false,
     "build_groups": false,
     "search_bounds": false
@@ -46,89 +48,188 @@
       "locator": "Design article; confirm against official assembly instructions",
       "status": "unverified",
       "claim": "Lead for official build groups. Cloud HTTPS access was denied."
+    },
+    "all_index": {
+      "url": "https://www.warhammer-community.com/en-gb/downloads/kill-team/",
+      "kind": "official_rules",
+      "checked_on": "2026-12-09",
+      "published_on": null,
+      "locator": "English > Team Rules; Key Downloads",
+      "status": "verified",
+      "claim": "Publisher lists all six dated revisions; new Approved Ops 2026 companion posted Dec 9."
+    },
+    "deathwatch_rules": {
+      "url": "https://assets.warhammer-community.com/eng_02-12_kt_team_rules_deathwatch-qxpeepdfhx-ztib6txakz.pdf",
+      "kind": "official_rules",
+      "checked_on": "2026-12-09",
+      "published_on": "2026-12-02",
+      "locator": "Operative selection p. 4; update log p. 8 onward",
+      "status": "verified",
+      "claim": "Select five unique named roles from eleven; at most one of the three Gravis roles. No alternate loadout selection on roster page.",
+      "artifact_sha256": "bf5eb233e7e5559f1c53a8978bcf19b7cfe12b4fe7a61b50f698f75617536a31",
+      "artifact_bytes": 10935051
+    },
+    "all_classified": {
+      "url": "https://assets.warhammer-community.com/eng_06-05_kt_approved_ops_2025_tournament_companion-9yxtdulpgd-ktlq8bvdto.pdf",
+      "kind": "official_eligibility",
+      "checked_on": "2026-12-09",
+      "published_on": "2026-05-06",
+      "locator": "Classified format and season lists, pp. 3\u20134",
+      "status": "verified",
+      "claim": "Earlier companion lists five calibration teams; Exodites had yet to appear in this copy.",
+      "artifact_sha256": "ddd4748947f90a0df9934e330404e6f5a920db3a0116b79c46ee4d029ab86f12",
+      "artifact_bytes": 8508306
+    },
+    "all_new-companion": {
+      "url": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf",
+      "kind": "official_eligibility",
+      "checked_on": "2026-12-09",
+      "published_on": "2026-12-09",
+      "locator": "Classified format and season lists, pp. 3\u20134",
+      "status": "verified",
+      "claim": "All six named under Classified rotation. Document posted on observation date. Event adoption of the new mission pack may differ.",
+      "artifact_sha256": "d5d79c1d327c1e9de2d20cf562babc7710262ebff1841b522b12f6b5dca2af18",
+      "artifact_bytes": 9953697
+    },
+    "deathwatch_manual": {
+      "url": "https://buildinstructions.com/pdf-downloads/Deathwatch-Kill-Team-from-Kill-Team-Tomb-World-Box-Set-HQ.pdf",
+      "kind": "official_build",
+      "checked_on": "2026-12-09",
+      "published_on": null,
+      "locator": "sprue key p. 5; steps 3\u20137, PDF pp. 7\u201316",
+      "status": "verified",
+      "claim": "Five distinct bodies; role branches 2/2/2/3/2 in booklet order (Gravis before Phobos).",
+      "artifact_sha256": "2b2ab1b88251a5afcdc47d83953f7950227f32caf036030e4b8f351d6df3dc21",
+      "artifact_bytes": 3933113
+    },
+    "deathwatch_article0": {
+      "url": "https://www.warhammer-community.com/en-gb/articles/ernhblyw/the-new-deathwatch-kill-team-is-packed-with-specialists-and-shoulder-pads/",
+      "kind": "official_build",
+      "checked_on": "2026-12-09",
+      "published_on": "2025-08-25",
+      "locator": "Team or product subsection",
+      "status": "verified",
+      "claim": "Names and assigns all 11 roles to five body groups. Tomb World included two sets."
+    },
+    "deathwatch_article1": {
+      "url": "https://www.warhammer-community.com/en-gb/articles/8lkeojyq/saturday-pre-order-scouts-and-stealth-suits-sneak-into-kill-team/",
+      "kind": "official_retail",
+      "checked_on": "2026-12-09",
+      "published_on": "2025-11-08",
+      "locator": "Team or product subsection",
+      "status": "verified",
+      "claim": "Standalone Deathwatch pack contains five bodies."
+    },
+    "deathwatch_article4": {
+      "url": "https://www.warhammer-community.com/en-gb/articles/nvmk1oyg/the-kill-team-rules-update-december-2026/",
+      "kind": "official_rules",
+      "checked_on": "2026-12-09",
+      "published_on": "2026-12-02",
+      "locator": "Team or product subsection",
+      "status": "verified",
+      "claim": "December changes include Bombard frag cannon and a ploy; Chaos Cult aura and Mindwitch changes; Exodite Leap adjustment."
     }
   },
   "evidence_needs": [
-    "Transcribe official build group membership and body, arm, weapon and shared-component exclusions with instruction step locators.",
-    "Check current official rules and errata for roster size, loadouts, limits, duplicate operatives and mandatory auxiliaries.",
-    "Verify US SKU, per-pack sprues, bundle and standalone products, region and dated Classified eligibility.",
-    "Replace the five assumed groups and hypothetical selection set with a complete audited model and bounded-search justification.",
-    "Log a bounded competitive search and retain dated E1\u2013E3 roster or variant-only evidence separately.",
-    "Record source checks and independent coding effort. Keep practitioner identities outside this packet."
+    "Confirm US standalone issue equivalence and event representation; independent component reread.",
+    "Independent coding and E1\u2013E3 bounded review.",
+    "Compare standalone sprue codes, full parts and per-pack multiplicities with Tomb World PDF p. 5 and steps 3\u20137, especially across both five-build pack witnesses."
   ],
-  "bounds_basis": "Hypothesis only: one body per group per box; groups split 3/2/2/2/2; three illustrative five-model selections collectively covering every assumed variant; no shared component restrictions beyond bodies. Three boxes suffice within these assumptions.",
+  "bounds_basis": "Three one-Gravis body sets are necessary and suffice in the body-only model. Independent standalone sprue equivalence and per-pack component checks remain open.",
   "variants": {
-    "g1-option-1": {
+    "watch-sergeant": {
       "kind": "operative",
-      "label": "Assumed g1-option-1",
-      "sources": []
+      "label": "Watch Sergeant",
+      "sources": [
+        "deathwatch_rules"
+      ]
     },
-    "g1-option-2": {
+    "blademaster": {
       "kind": "operative",
-      "label": "Assumed g1-option-2",
-      "sources": []
+      "label": "Blademaster",
+      "sources": [
+        "deathwatch_rules"
+      ]
     },
-    "g1-option-3": {
+    "demolisher": {
       "kind": "operative",
-      "label": "Assumed g1-option-3",
-      "sources": []
+      "label": "Demolisher",
+      "sources": [
+        "deathwatch_rules"
+      ]
     },
-    "g2-option-1": {
+    "aegis": {
       "kind": "operative",
-      "label": "Assumed g2-option-1",
-      "sources": []
+      "label": "Aegis",
+      "sources": [
+        "deathwatch_rules"
+      ]
     },
-    "g2-option-2": {
+    "gunner": {
       "kind": "operative",
-      "label": "Assumed g2-option-2",
-      "sources": []
+      "label": "Gunner",
+      "sources": [
+        "deathwatch_rules"
+      ]
     },
-    "g3-option-1": {
+    "marksman": {
       "kind": "operative",
-      "label": "Assumed g3-option-1",
-      "sources": []
+      "label": "Marksman",
+      "sources": [
+        "deathwatch_rules"
+      ]
     },
-    "g3-option-2": {
+    "headtaker": {
       "kind": "operative",
-      "label": "Assumed g3-option-2",
-      "sources": []
+      "label": "Headtaker",
+      "sources": [
+        "deathwatch_rules"
+      ]
     },
-    "g4-option-1": {
+    "disruptor": {
       "kind": "operative",
-      "label": "Assumed g4-option-1",
-      "sources": []
+      "label": "Disruptor",
+      "sources": [
+        "deathwatch_rules"
+      ]
     },
-    "g4-option-2": {
+    "horde-slayer": {
       "kind": "operative",
-      "label": "Assumed g4-option-2",
-      "sources": []
+      "label": "Horde-slayer",
+      "sources": [
+        "deathwatch_rules"
+      ]
     },
-    "g5-option-1": {
+    "bombard": {
       "kind": "operative",
-      "label": "Assumed g5-option-1",
-      "sources": []
+      "label": "Bombard",
+      "sources": [
+        "deathwatch_rules"
+      ]
     },
-    "g5-option-2": {
+    "breacher": {
       "kind": "operative",
-      "label": "Assumed g5-option-2",
-      "sources": []
+      "label": "Breacher",
+      "sources": [
+        "deathwatch_rules"
+      ]
     }
   },
   "resources": {
-    "group-1-body": "body",
-    "group-2-body": "body",
-    "group-3-body": "body",
-    "group-4-body": "body",
-    "group-5-body": "body"
+    "body-1": "body",
+    "body-2": "body",
+    "body-3": "body",
+    "body-4": "body",
+    "body-5": "body"
   },
   "products": {
-    "assumed-deathwatch-box": {
+    "deathwatch-standalone": {
       "provides": {
-        "group-1-body": 1,
-        "group-2-body": 1,
-        "group-3-body": 1,
-        "group-4-body": 1,
-        "group-5-body": 1
+        "body-1": 1,
+        "body-2": 1,
+        "body-3": 1,
+        "body-4": 1,
+        "body-5": 1
       },
       "requires": {},
       "max_units": 3,
@@ -137,153 +238,419 @@
       "availability": "unknown",
       "availability_as_of": null,
       "sources": [
-        "legacy-count"
-      ]
+        "deathwatch_article1",
+        "deathwatch_manual"
+      ],
+      "acquisition_role": "primary"
     }
   },
   "rosters": {
-    "hypothesis-1": {
-      "operatives": {
-        "g1-option-1": 1,
-        "g2-option-1": 1,
-        "g3-option-1": 1,
-        "g4-option-1": 1,
-        "g5-option-1": 1
-      },
-      "auxiliaries": {},
-      "informational": [],
-      "sources": []
-    },
-    "hypothesis-2": {
-      "operatives": {
-        "g1-option-2": 1,
-        "g2-option-2": 1,
-        "g3-option-2": 1,
-        "g4-option-2": 1,
-        "g5-option-2": 1
-      },
-      "auxiliaries": {},
-      "informational": [],
-      "sources": []
-    },
-    "hypothesis-3": {
-      "operatives": {
-        "g1-option-3": 1,
-        "g2-option-1": 1,
-        "g3-option-1": 1,
-        "g4-option-1": 1,
-        "g5-option-1": 1
-      },
-      "auxiliaries": {},
-      "informational": [],
-      "sources": []
-    }
+    "selection-1": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "demolisher": 1, "aegis": 1, "gunner": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-2": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "demolisher": 1, "aegis": 1, "marksman": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-3": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "demolisher": 1, "aegis": 1, "headtaker": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-4": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "demolisher": 1, "aegis": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-5": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "demolisher": 1, "aegis": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-6": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "demolisher": 1, "aegis": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-7": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "demolisher": 1, "aegis": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-8": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "demolisher": 1, "gunner": 1, "marksman": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-9": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "demolisher": 1, "gunner": 1, "headtaker": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-10": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "demolisher": 1, "gunner": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-11": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "demolisher": 1, "gunner": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-12": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "demolisher": 1, "gunner": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-13": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "demolisher": 1, "gunner": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-14": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "demolisher": 1, "marksman": 1, "headtaker": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-15": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "demolisher": 1, "marksman": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-16": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "demolisher": 1, "marksman": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-17": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "demolisher": 1, "marksman": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-18": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "demolisher": 1, "marksman": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-19": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "demolisher": 1, "headtaker": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-20": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "demolisher": 1, "headtaker": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-21": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "demolisher": 1, "headtaker": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-22": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "demolisher": 1, "headtaker": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-23": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "demolisher": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-24": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "demolisher": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-25": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "demolisher": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-29": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "aegis": 1, "gunner": 1, "marksman": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-30": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "aegis": 1, "gunner": 1, "headtaker": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-31": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "aegis": 1, "gunner": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-32": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "aegis": 1, "gunner": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-33": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "aegis": 1, "gunner": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-34": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "aegis": 1, "gunner": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-35": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "aegis": 1, "marksman": 1, "headtaker": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-36": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "aegis": 1, "marksman": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-37": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "aegis": 1, "marksman": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-38": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "aegis": 1, "marksman": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-39": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "aegis": 1, "marksman": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-40": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "aegis": 1, "headtaker": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-41": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "aegis": 1, "headtaker": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-42": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "aegis": 1, "headtaker": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-43": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "aegis": 1, "headtaker": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-44": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "aegis": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-45": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "aegis": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-46": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "aegis": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-50": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "gunner": 1, "marksman": 1, "headtaker": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-51": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "gunner": 1, "marksman": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-52": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "gunner": 1, "marksman": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-53": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "gunner": 1, "marksman": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-54": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "gunner": 1, "marksman": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-55": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "gunner": 1, "headtaker": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-56": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "gunner": 1, "headtaker": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-57": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "gunner": 1, "headtaker": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-58": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "gunner": 1, "headtaker": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-59": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "gunner": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-60": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "gunner": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-61": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "gunner": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-65": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "marksman": 1, "headtaker": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-66": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "marksman": 1, "headtaker": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-67": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "marksman": 1, "headtaker": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-68": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "marksman": 1, "headtaker": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-69": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "marksman": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-70": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "marksman": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-71": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "marksman": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-75": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "headtaker": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-76": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "headtaker": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-77": {"operatives": {"watch-sergeant": 1, "blademaster": 1, "headtaker": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-85": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "aegis": 1, "gunner": 1, "marksman": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-86": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "aegis": 1, "gunner": 1, "headtaker": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-87": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "aegis": 1, "gunner": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-88": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "aegis": 1, "gunner": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-89": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "aegis": 1, "gunner": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-90": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "aegis": 1, "gunner": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-91": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "aegis": 1, "marksman": 1, "headtaker": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-92": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "aegis": 1, "marksman": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-93": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "aegis": 1, "marksman": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-94": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "aegis": 1, "marksman": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-95": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "aegis": 1, "marksman": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-96": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "aegis": 1, "headtaker": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-97": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "aegis": 1, "headtaker": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-98": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "aegis": 1, "headtaker": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-99": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "aegis": 1, "headtaker": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-100": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "aegis": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-101": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "aegis": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-102": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "aegis": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-106": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "gunner": 1, "marksman": 1, "headtaker": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-107": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "gunner": 1, "marksman": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-108": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "gunner": 1, "marksman": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-109": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "gunner": 1, "marksman": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-110": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "gunner": 1, "marksman": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-111": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "gunner": 1, "headtaker": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-112": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "gunner": 1, "headtaker": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-113": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "gunner": 1, "headtaker": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-114": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "gunner": 1, "headtaker": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-115": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "gunner": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-116": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "gunner": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-117": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "gunner": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-121": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "marksman": 1, "headtaker": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-122": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "marksman": 1, "headtaker": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-123": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "marksman": 1, "headtaker": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-124": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "marksman": 1, "headtaker": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-125": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "marksman": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-126": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "marksman": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-127": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "marksman": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-131": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "headtaker": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-132": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "headtaker": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-133": {"operatives": {"watch-sergeant": 1, "demolisher": 1, "headtaker": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-141": {"operatives": {"watch-sergeant": 1, "aegis": 1, "gunner": 1, "marksman": 1, "headtaker": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-142": {"operatives": {"watch-sergeant": 1, "aegis": 1, "gunner": 1, "marksman": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-143": {"operatives": {"watch-sergeant": 1, "aegis": 1, "gunner": 1, "marksman": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-144": {"operatives": {"watch-sergeant": 1, "aegis": 1, "gunner": 1, "marksman": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-145": {"operatives": {"watch-sergeant": 1, "aegis": 1, "gunner": 1, "marksman": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-146": {"operatives": {"watch-sergeant": 1, "aegis": 1, "gunner": 1, "headtaker": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-147": {"operatives": {"watch-sergeant": 1, "aegis": 1, "gunner": 1, "headtaker": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-148": {"operatives": {"watch-sergeant": 1, "aegis": 1, "gunner": 1, "headtaker": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-149": {"operatives": {"watch-sergeant": 1, "aegis": 1, "gunner": 1, "headtaker": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-150": {"operatives": {"watch-sergeant": 1, "aegis": 1, "gunner": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-151": {"operatives": {"watch-sergeant": 1, "aegis": 1, "gunner": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-152": {"operatives": {"watch-sergeant": 1, "aegis": 1, "gunner": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-156": {"operatives": {"watch-sergeant": 1, "aegis": 1, "marksman": 1, "headtaker": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-157": {"operatives": {"watch-sergeant": 1, "aegis": 1, "marksman": 1, "headtaker": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-158": {"operatives": {"watch-sergeant": 1, "aegis": 1, "marksman": 1, "headtaker": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-159": {"operatives": {"watch-sergeant": 1, "aegis": 1, "marksman": 1, "headtaker": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-160": {"operatives": {"watch-sergeant": 1, "aegis": 1, "marksman": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-161": {"operatives": {"watch-sergeant": 1, "aegis": 1, "marksman": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-162": {"operatives": {"watch-sergeant": 1, "aegis": 1, "marksman": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-166": {"operatives": {"watch-sergeant": 1, "aegis": 1, "headtaker": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-167": {"operatives": {"watch-sergeant": 1, "aegis": 1, "headtaker": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-168": {"operatives": {"watch-sergeant": 1, "aegis": 1, "headtaker": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-176": {"operatives": {"watch-sergeant": 1, "gunner": 1, "marksman": 1, "headtaker": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-177": {"operatives": {"watch-sergeant": 1, "gunner": 1, "marksman": 1, "headtaker": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-178": {"operatives": {"watch-sergeant": 1, "gunner": 1, "marksman": 1, "headtaker": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-179": {"operatives": {"watch-sergeant": 1, "gunner": 1, "marksman": 1, "headtaker": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-180": {"operatives": {"watch-sergeant": 1, "gunner": 1, "marksman": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-181": {"operatives": {"watch-sergeant": 1, "gunner": 1, "marksman": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-182": {"operatives": {"watch-sergeant": 1, "gunner": 1, "marksman": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-186": {"operatives": {"watch-sergeant": 1, "gunner": 1, "headtaker": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-187": {"operatives": {"watch-sergeant": 1, "gunner": 1, "headtaker": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-188": {"operatives": {"watch-sergeant": 1, "gunner": 1, "headtaker": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-196": {"operatives": {"watch-sergeant": 1, "marksman": 1, "headtaker": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-197": {"operatives": {"watch-sergeant": 1, "marksman": 1, "headtaker": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-198": {"operatives": {"watch-sergeant": 1, "marksman": 1, "headtaker": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-211": {"operatives": {"blademaster": 1, "demolisher": 1, "aegis": 1, "gunner": 1, "marksman": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-212": {"operatives": {"blademaster": 1, "demolisher": 1, "aegis": 1, "gunner": 1, "headtaker": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-213": {"operatives": {"blademaster": 1, "demolisher": 1, "aegis": 1, "gunner": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-214": {"operatives": {"blademaster": 1, "demolisher": 1, "aegis": 1, "gunner": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-215": {"operatives": {"blademaster": 1, "demolisher": 1, "aegis": 1, "gunner": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-216": {"operatives": {"blademaster": 1, "demolisher": 1, "aegis": 1, "gunner": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-217": {"operatives": {"blademaster": 1, "demolisher": 1, "aegis": 1, "marksman": 1, "headtaker": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-218": {"operatives": {"blademaster": 1, "demolisher": 1, "aegis": 1, "marksman": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-219": {"operatives": {"blademaster": 1, "demolisher": 1, "aegis": 1, "marksman": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-220": {"operatives": {"blademaster": 1, "demolisher": 1, "aegis": 1, "marksman": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-221": {"operatives": {"blademaster": 1, "demolisher": 1, "aegis": 1, "marksman": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-222": {"operatives": {"blademaster": 1, "demolisher": 1, "aegis": 1, "headtaker": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-223": {"operatives": {"blademaster": 1, "demolisher": 1, "aegis": 1, "headtaker": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-224": {"operatives": {"blademaster": 1, "demolisher": 1, "aegis": 1, "headtaker": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-225": {"operatives": {"blademaster": 1, "demolisher": 1, "aegis": 1, "headtaker": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-226": {"operatives": {"blademaster": 1, "demolisher": 1, "aegis": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-227": {"operatives": {"blademaster": 1, "demolisher": 1, "aegis": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-228": {"operatives": {"blademaster": 1, "demolisher": 1, "aegis": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-232": {"operatives": {"blademaster": 1, "demolisher": 1, "gunner": 1, "marksman": 1, "headtaker": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-233": {"operatives": {"blademaster": 1, "demolisher": 1, "gunner": 1, "marksman": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-234": {"operatives": {"blademaster": 1, "demolisher": 1, "gunner": 1, "marksman": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-235": {"operatives": {"blademaster": 1, "demolisher": 1, "gunner": 1, "marksman": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-236": {"operatives": {"blademaster": 1, "demolisher": 1, "gunner": 1, "marksman": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-237": {"operatives": {"blademaster": 1, "demolisher": 1, "gunner": 1, "headtaker": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-238": {"operatives": {"blademaster": 1, "demolisher": 1, "gunner": 1, "headtaker": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-239": {"operatives": {"blademaster": 1, "demolisher": 1, "gunner": 1, "headtaker": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-240": {"operatives": {"blademaster": 1, "demolisher": 1, "gunner": 1, "headtaker": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-241": {"operatives": {"blademaster": 1, "demolisher": 1, "gunner": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-242": {"operatives": {"blademaster": 1, "demolisher": 1, "gunner": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-243": {"operatives": {"blademaster": 1, "demolisher": 1, "gunner": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-247": {"operatives": {"blademaster": 1, "demolisher": 1, "marksman": 1, "headtaker": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-248": {"operatives": {"blademaster": 1, "demolisher": 1, "marksman": 1, "headtaker": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-249": {"operatives": {"blademaster": 1, "demolisher": 1, "marksman": 1, "headtaker": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-250": {"operatives": {"blademaster": 1, "demolisher": 1, "marksman": 1, "headtaker": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-251": {"operatives": {"blademaster": 1, "demolisher": 1, "marksman": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-252": {"operatives": {"blademaster": 1, "demolisher": 1, "marksman": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-253": {"operatives": {"blademaster": 1, "demolisher": 1, "marksman": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-257": {"operatives": {"blademaster": 1, "demolisher": 1, "headtaker": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-258": {"operatives": {"blademaster": 1, "demolisher": 1, "headtaker": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-259": {"operatives": {"blademaster": 1, "demolisher": 1, "headtaker": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-267": {"operatives": {"blademaster": 1, "aegis": 1, "gunner": 1, "marksman": 1, "headtaker": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-268": {"operatives": {"blademaster": 1, "aegis": 1, "gunner": 1, "marksman": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-269": {"operatives": {"blademaster": 1, "aegis": 1, "gunner": 1, "marksman": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-270": {"operatives": {"blademaster": 1, "aegis": 1, "gunner": 1, "marksman": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-271": {"operatives": {"blademaster": 1, "aegis": 1, "gunner": 1, "marksman": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-272": {"operatives": {"blademaster": 1, "aegis": 1, "gunner": 1, "headtaker": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-273": {"operatives": {"blademaster": 1, "aegis": 1, "gunner": 1, "headtaker": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-274": {"operatives": {"blademaster": 1, "aegis": 1, "gunner": 1, "headtaker": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-275": {"operatives": {"blademaster": 1, "aegis": 1, "gunner": 1, "headtaker": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-276": {"operatives": {"blademaster": 1, "aegis": 1, "gunner": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-277": {"operatives": {"blademaster": 1, "aegis": 1, "gunner": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-278": {"operatives": {"blademaster": 1, "aegis": 1, "gunner": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-282": {"operatives": {"blademaster": 1, "aegis": 1, "marksman": 1, "headtaker": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-283": {"operatives": {"blademaster": 1, "aegis": 1, "marksman": 1, "headtaker": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-284": {"operatives": {"blademaster": 1, "aegis": 1, "marksman": 1, "headtaker": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-285": {"operatives": {"blademaster": 1, "aegis": 1, "marksman": 1, "headtaker": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-286": {"operatives": {"blademaster": 1, "aegis": 1, "marksman": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-287": {"operatives": {"blademaster": 1, "aegis": 1, "marksman": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-288": {"operatives": {"blademaster": 1, "aegis": 1, "marksman": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-292": {"operatives": {"blademaster": 1, "aegis": 1, "headtaker": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-293": {"operatives": {"blademaster": 1, "aegis": 1, "headtaker": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-294": {"operatives": {"blademaster": 1, "aegis": 1, "headtaker": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-302": {"operatives": {"blademaster": 1, "gunner": 1, "marksman": 1, "headtaker": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-303": {"operatives": {"blademaster": 1, "gunner": 1, "marksman": 1, "headtaker": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-304": {"operatives": {"blademaster": 1, "gunner": 1, "marksman": 1, "headtaker": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-305": {"operatives": {"blademaster": 1, "gunner": 1, "marksman": 1, "headtaker": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-306": {"operatives": {"blademaster": 1, "gunner": 1, "marksman": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-307": {"operatives": {"blademaster": 1, "gunner": 1, "marksman": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-308": {"operatives": {"blademaster": 1, "gunner": 1, "marksman": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-312": {"operatives": {"blademaster": 1, "gunner": 1, "headtaker": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-313": {"operatives": {"blademaster": 1, "gunner": 1, "headtaker": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-314": {"operatives": {"blademaster": 1, "gunner": 1, "headtaker": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-322": {"operatives": {"blademaster": 1, "marksman": 1, "headtaker": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-323": {"operatives": {"blademaster": 1, "marksman": 1, "headtaker": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-324": {"operatives": {"blademaster": 1, "marksman": 1, "headtaker": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-337": {"operatives": {"demolisher": 1, "aegis": 1, "gunner": 1, "marksman": 1, "headtaker": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-338": {"operatives": {"demolisher": 1, "aegis": 1, "gunner": 1, "marksman": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-339": {"operatives": {"demolisher": 1, "aegis": 1, "gunner": 1, "marksman": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-340": {"operatives": {"demolisher": 1, "aegis": 1, "gunner": 1, "marksman": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-341": {"operatives": {"demolisher": 1, "aegis": 1, "gunner": 1, "marksman": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-342": {"operatives": {"demolisher": 1, "aegis": 1, "gunner": 1, "headtaker": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-343": {"operatives": {"demolisher": 1, "aegis": 1, "gunner": 1, "headtaker": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-344": {"operatives": {"demolisher": 1, "aegis": 1, "gunner": 1, "headtaker": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-345": {"operatives": {"demolisher": 1, "aegis": 1, "gunner": 1, "headtaker": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-346": {"operatives": {"demolisher": 1, "aegis": 1, "gunner": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-347": {"operatives": {"demolisher": 1, "aegis": 1, "gunner": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-348": {"operatives": {"demolisher": 1, "aegis": 1, "gunner": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-352": {"operatives": {"demolisher": 1, "aegis": 1, "marksman": 1, "headtaker": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-353": {"operatives": {"demolisher": 1, "aegis": 1, "marksman": 1, "headtaker": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-354": {"operatives": {"demolisher": 1, "aegis": 1, "marksman": 1, "headtaker": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-355": {"operatives": {"demolisher": 1, "aegis": 1, "marksman": 1, "headtaker": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-356": {"operatives": {"demolisher": 1, "aegis": 1, "marksman": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-357": {"operatives": {"demolisher": 1, "aegis": 1, "marksman": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-358": {"operatives": {"demolisher": 1, "aegis": 1, "marksman": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-362": {"operatives": {"demolisher": 1, "aegis": 1, "headtaker": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-363": {"operatives": {"demolisher": 1, "aegis": 1, "headtaker": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-364": {"operatives": {"demolisher": 1, "aegis": 1, "headtaker": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-372": {"operatives": {"demolisher": 1, "gunner": 1, "marksman": 1, "headtaker": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-373": {"operatives": {"demolisher": 1, "gunner": 1, "marksman": 1, "headtaker": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-374": {"operatives": {"demolisher": 1, "gunner": 1, "marksman": 1, "headtaker": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-375": {"operatives": {"demolisher": 1, "gunner": 1, "marksman": 1, "headtaker": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-376": {"operatives": {"demolisher": 1, "gunner": 1, "marksman": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-377": {"operatives": {"demolisher": 1, "gunner": 1, "marksman": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-378": {"operatives": {"demolisher": 1, "gunner": 1, "marksman": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-382": {"operatives": {"demolisher": 1, "gunner": 1, "headtaker": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-383": {"operatives": {"demolisher": 1, "gunner": 1, "headtaker": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-384": {"operatives": {"demolisher": 1, "gunner": 1, "headtaker": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-392": {"operatives": {"demolisher": 1, "marksman": 1, "headtaker": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-393": {"operatives": {"demolisher": 1, "marksman": 1, "headtaker": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-394": {"operatives": {"demolisher": 1, "marksman": 1, "headtaker": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-407": {"operatives": {"aegis": 1, "gunner": 1, "marksman": 1, "headtaker": 1, "disruptor": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-408": {"operatives": {"aegis": 1, "gunner": 1, "marksman": 1, "headtaker": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-409": {"operatives": {"aegis": 1, "gunner": 1, "marksman": 1, "headtaker": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-410": {"operatives": {"aegis": 1, "gunner": 1, "marksman": 1, "headtaker": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-411": {"operatives": {"aegis": 1, "gunner": 1, "marksman": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-412": {"operatives": {"aegis": 1, "gunner": 1, "marksman": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-413": {"operatives": {"aegis": 1, "gunner": 1, "marksman": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-417": {"operatives": {"aegis": 1, "gunner": 1, "headtaker": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-418": {"operatives": {"aegis": 1, "gunner": 1, "headtaker": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-419": {"operatives": {"aegis": 1, "gunner": 1, "headtaker": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-427": {"operatives": {"aegis": 1, "marksman": 1, "headtaker": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-428": {"operatives": {"aegis": 1, "marksman": 1, "headtaker": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-429": {"operatives": {"aegis": 1, "marksman": 1, "headtaker": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-442": {"operatives": {"gunner": 1, "marksman": 1, "headtaker": 1, "disruptor": 1, "horde-slayer": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-443": {"operatives": {"gunner": 1, "marksman": 1, "headtaker": 1, "disruptor": 1, "bombard": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]},
+    "selection-444": {"operatives": {"gunner": 1, "marksman": 1, "headtaker": 1, "disruptor": 1, "breacher": 1}, "auxiliaries": {}, "informational": ["Special Issue Ammunition", "Servo-thrall token"], "sources": ["deathwatch_rules"]}
   },
   "pathways": {
-    "conditional-group-model": {
+    "permanent": {
       "kind": "primary",
       "acceptance": "unknown",
       "recipes": [
         {
-          "id": "g1-option-1",
-          "variant": "g1-option-1",
+          "id": "watch-sergeant",
+          "variant": "watch-sergeant",
           "consumes": {
-            "group-1-body": 1
+            "body-1": 1
           },
           "operation": "M0",
-          "sources": []
+          "sources": [
+            "deathwatch_manual",
+            "deathwatch_article0"
+          ]
         },
         {
-          "id": "g1-option-2",
-          "variant": "g1-option-2",
+          "id": "blademaster",
+          "variant": "blademaster",
           "consumes": {
-            "group-1-body": 1
+            "body-1": 1
           },
           "operation": "M0",
-          "sources": []
+          "sources": [
+            "deathwatch_manual",
+            "deathwatch_article0"
+          ]
         },
         {
-          "id": "g1-option-3",
-          "variant": "g1-option-3",
+          "id": "demolisher",
+          "variant": "demolisher",
           "consumes": {
-            "group-1-body": 1
+            "body-2": 1
           },
           "operation": "M0",
-          "sources": []
+          "sources": [
+            "deathwatch_manual",
+            "deathwatch_article0"
+          ]
         },
         {
-          "id": "g2-option-1",
-          "variant": "g2-option-1",
+          "id": "aegis",
+          "variant": "aegis",
           "consumes": {
-            "group-2-body": 1
+            "body-2": 1
           },
           "operation": "M0",
-          "sources": []
+          "sources": [
+            "deathwatch_manual",
+            "deathwatch_article0"
+          ]
         },
         {
-          "id": "g2-option-2",
-          "variant": "g2-option-2",
+          "id": "gunner",
+          "variant": "gunner",
           "consumes": {
-            "group-2-body": 1
+            "body-3": 1
           },
           "operation": "M0",
-          "sources": []
+          "sources": [
+            "deathwatch_manual",
+            "deathwatch_article0"
+          ]
         },
         {
-          "id": "g3-option-1",
-          "variant": "g3-option-1",
+          "id": "marksman",
+          "variant": "marksman",
           "consumes": {
-            "group-3-body": 1
+            "body-3": 1
           },
           "operation": "M0",
-          "sources": []
+          "sources": [
+            "deathwatch_manual",
+            "deathwatch_article0"
+          ]
         },
         {
-          "id": "g3-option-2",
-          "variant": "g3-option-2",
+          "id": "headtaker",
+          "variant": "headtaker",
           "consumes": {
-            "group-3-body": 1
+            "body-4": 1
           },
           "operation": "M0",
-          "sources": []
+          "sources": [
+            "deathwatch_manual",
+            "deathwatch_article0"
+          ]
         },
         {
-          "id": "g4-option-1",
-          "variant": "g4-option-1",
+          "id": "disruptor",
+          "variant": "disruptor",
           "consumes": {
-            "group-4-body": 1
+            "body-4": 1
           },
           "operation": "M0",
-          "sources": []
+          "sources": [
+            "deathwatch_manual",
+            "deathwatch_article0"
+          ]
         },
         {
-          "id": "g4-option-2",
-          "variant": "g4-option-2",
+          "id": "horde-slayer",
+          "variant": "horde-slayer",
           "consumes": {
-            "group-4-body": 1
+            "body-5": 1
           },
           "operation": "M0",
-          "sources": []
+          "sources": [
+            "deathwatch_manual",
+            "deathwatch_article0"
+          ]
         },
         {
-          "id": "g5-option-1",
-          "variant": "g5-option-1",
+          "id": "bombard",
+          "variant": "bombard",
           "consumes": {
-            "group-5-body": 1
+            "body-5": 1
           },
           "operation": "M0",
-          "sources": []
+          "sources": [
+            "deathwatch_manual",
+            "deathwatch_article0"
+          ]
         },
         {
-          "id": "g5-option-2",
-          "variant": "g5-option-2",
+          "id": "breacher",
+          "variant": "breacher",
           "consumes": {
-            "group-5-body": 1
+            "body-5": 1
           },
           "operation": "M0",
-          "sources": []
+          "sources": [
+            "deathwatch_manual",
+            "deathwatch_article0"
+          ]
         }
-      ]
+      ],
+      "assembly_mode": "permanent"
     }
   },
   "competitive": {
@@ -296,6 +663,16 @@
       "revision": 1,
       "on": "2026-12-09",
       "decision": "Initial Gate 3 evidence packet."
+    },
+    {
+      "on": "2026-12-09",
+      "revision": 2,
+      "decision": "Source acquisition. Current team rules, dated eligibility context and physical demand recorded. Non-final packet."
+    },
+    {
+      "revision": 3,
+      "on": "2026-12-09",
+      "decision": "Transcribed normalized source observations. Evidence sufficiency and final tier remain under review."
     }
   ],
   "ppo_crosswalk": [
@@ -306,5 +683,19 @@
       "rules_equivalence_sources": [],
       "retail_equivalence_sources": []
     }
-  ]
+  ],
+  "demand_maxima": {
+    "watch-sergeant": 1,
+    "blademaster": 1,
+    "demolisher": 1,
+    "aegis": 1,
+    "gunner": 1,
+    "marksman": 1,
+    "headtaker": 1,
+    "disruptor": 1,
+    "horde-slayer": 1,
+    "bombard": 1,
+    "breacher": 1
+  },
+  "unresolved_recipes": {}
 }

@@ -1,20 +1,22 @@
 {
-  "schema_version": "1.0.0",
-  "packet_revision": 1,
+  "schema_version": "1.1.0",
+  "packet_revision": 3,
   "team_id": "tempestus-aquilons",
   "scope": {
-    "rules_version": null,
-    "rules_as_of": null,
-    "classified": "unknown",
-    "eligibility_as_of": null,
+    "rules_version": "3rd edition; official index 2026-08-26",
+    "rules_as_of": "2026-12-09",
+    "classified": "eligible",
+    "eligibility_as_of": "2026-12-09",
     "region": "US",
-    "retail_as_of": null,
-    "reference_scenario": "new_entrant_official_permanent_no_spares"
+    "retail_as_of": "2026-12-09",
+    "reference_scenario": "new_entrant_official_permanent_no_spares",
+    "observation_date": "2026-12-09",
+    "release_status": "released"
   },
-  "evidence_status": "insufficient",
+  "evidence_status": "conditional",
   "evidence": {
-    "rules": false,
-    "legal_rosters": false,
+    "rules": true,
+    "legal_rosters": true,
     "retail_scope": false,
     "build_groups": false,
     "search_bounds": false
@@ -28,20 +30,1244 @@
       "locator": "Kill Team download index",
       "status": "unverified",
       "claim": "Discovery lead for current rules, errata and Classified list."
+    },
+    "all_index": {
+      "url": "https://www.warhammer-community.com/en-gb/downloads/kill-team/",
+      "kind": "official_rules",
+      "checked_on": "2026-12-09",
+      "published_on": null,
+      "locator": "English > Team Rules; Key Downloads",
+      "status": "verified",
+      "claim": "Publisher lists all six dated revisions; new Approved Ops 2026 companion posted Dec 9."
+    },
+    "tempestus-aquilons_current": {
+      "url": "https://assets.warhammer-community.com/eng_tempestus_aquilons_online_rules-ulwuv6xiox-urjoo7nn95.pdf",
+      "kind": "official_rules",
+      "checked_on": "2026-12-09",
+      "published_on": "2026-08-26",
+      "locator": "Operative selection p. 4; update log p. 9 onward",
+      "status": "verified",
+      "claim": "One Tempestor, one sentry, nine other humans. The two gunner weapons are separate entries. Only Trooper can repeat.",
+      "artifact_sha256": "d1b5a63dd04a52966e437f60a0d4aaf80d9bd4d9094da12e3adcf7485e373acf",
+      "artifact_bytes": 11811379
+    },
+    "all_classified": {
+      "url": "https://assets.warhammer-community.com/eng_06-05_kt_approved_ops_2025_tournament_companion-9yxtdulpgd-ktlq8bvdto.pdf",
+      "kind": "official_eligibility",
+      "checked_on": "2026-12-09",
+      "published_on": "2026-05-06",
+      "locator": "Classified format and season lists, pp. 3\u20134",
+      "status": "verified",
+      "claim": "Earlier companion lists five calibration teams; Exodites had yet to appear in this copy.",
+      "artifact_sha256": "ddd4748947f90a0df9934e330404e6f5a920db3a0116b79c46ee4d029ab86f12",
+      "artifact_bytes": 8508306
+    },
+    "all_new-companion": {
+      "url": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf",
+      "kind": "official_eligibility",
+      "checked_on": "2026-12-09",
+      "published_on": "2026-12-09",
+      "locator": "Classified format and season lists, pp. 3\u20134",
+      "status": "verified",
+      "claim": "All six named under Classified rotation. Document posted on observation date. Event adoption of the new mission pack may differ.",
+      "artifact_sha256": "d5d79c1d327c1e9de2d20cf562babc7710262ebff1841b522b12f6b5dca2af18",
+      "artifact_bytes": 9953697
+    },
+    "tempestus-aquilons_manual": {
+      "url": "https://buildinstructions.com/pdf-downloads/Kill-Team-Tempestus-Aquilons-HQ.pdf",
+      "kind": "official_build",
+      "checked_on": "2026-12-09",
+      "published_on": null,
+      "locator": "PDF pp. 6 and 9, steps 4c\u2013d and 6b, mark shared arm pieces and part 10 \u00d71; step 8 gunner arms; step 15b sentry",
+      "status": "verified",
+      "claim": "Ten human builds plus one sentry; shared pistol and gunner arm alternatives.",
+      "artifact_sha256": "1b895efa1620de95abc3313fb4b63358ef3b2b7f1b4af3988db1ea983bc66031",
+      "artifact_bytes": 4042708
+    },
+    "tempestus-aquilons_review": {
+      "url": "https://taleofpainters.com/2024/09/review-kill-team-hivestorm-pt-1-the-models/",
+      "kind": "independent_build",
+      "locator": "Aquilons 2\u201310 and Servo-sentry",
+      "checked_on": "2026-12-09",
+      "published_on": null,
+      "status": "verified",
+      "claim": "Inspected by evidence acquisition team; used for the scoped observation in this packet."
+    },
+    "tempestus-aquilons_workaround": {
+      "url": "https://www.reddit.com/r/killteam/comments/1gdpgus/building_both_aquilons_plasma_and_melta_gunner/",
+      "kind": "community",
+      "locator": "Original post",
+      "checked_on": "2026-12-09",
+      "published_on": null,
+      "status": "verified",
+      "claim": "Inspected by evidence acquisition team; used for the scoped observation in this packet."
     }
   },
   "evidence_needs": [
-    "Verify sentry auxiliary inclusion, whether and when it enters play, and official equipment build options.",
-    "Verify sprue groups, repeated permissible specialists and current US standalone versus bundled contents.",
-    "Log a bounded competitive search and retain dated E1\u2013E3 roster or variant-only evidence separately.",
-    "Record source checks and independent coding effort. Keep practitioner identities outside this packet."
+    "Reconcile shared laspistol across steps 4 and 6 and alternate leader builds; event treatment of reusable sentry.",
+    "Independent coding and E1\u2013E3 bounded review.",
+    "Complete and verify the full selection space including both gunner entries. Verify alternate leader parts and the exact part 10 capacity before treating 3 packs as an upper bound."
   ],
-  "bounds_basis": null,
-  "variants": {},
-  "resources": {},
-  "products": {},
-  "rosters": {},
-  "pathways": {},
+  "bounds_basis": "Three dedicated permanent sentry builds require at least three packs. Three packs succeed within the encoded body and shared-part model.",
+  "variants": {
+    "tempestor-laspistol-power-weapon": {
+      "kind": "operative",
+      "label": "Tempestor laspistol + power weapon",
+      "sources": [
+        "tempestus-aquilons_current"
+      ]
+    },
+    "tempestor-bolt-pistol-chainsword": {
+      "kind": "operative",
+      "label": "Tempestor bolt pistol + chainsword",
+      "sources": [
+        "tempestus-aquilons_current"
+      ]
+    },
+    "tempestor-lascarbine": {
+      "kind": "operative",
+      "label": "Tempestor lascarbine",
+      "sources": [
+        "tempestus-aquilons_current"
+      ]
+    },
+    "sentry-flamer": {
+      "kind": "operative",
+      "label": "Sentry flamer",
+      "sources": [
+        "tempestus-aquilons_current"
+      ]
+    },
+    "sentry-grenade-launcher": {
+      "kind": "operative",
+      "label": "Sentry grenade launcher",
+      "sources": [
+        "tempestus-aquilons_current"
+      ]
+    },
+    "sentry-volley-gun": {
+      "kind": "operative",
+      "label": "Sentry volley gun",
+      "sources": [
+        "tempestus-aquilons_current"
+      ]
+    },
+    "grenadier": {
+      "kind": "operative",
+      "label": "Grenadier",
+      "sources": [
+        "tempestus-aquilons_current"
+      ]
+    },
+    "gunfighter": {
+      "kind": "operative",
+      "label": "Gunfighter",
+      "sources": [
+        "tempestus-aquilons_current"
+      ]
+    },
+    "gunner-melta": {
+      "kind": "operative",
+      "label": "Gunner melta",
+      "sources": [
+        "tempestus-aquilons_current"
+      ]
+    },
+    "gunner-plasma": {
+      "kind": "operative",
+      "label": "Gunner plasma",
+      "sources": [
+        "tempestus-aquilons_current"
+      ]
+    },
+    "marksman": {
+      "kind": "operative",
+      "label": "Marksman",
+      "sources": [
+        "tempestus-aquilons_current"
+      ]
+    },
+    "precursor": {
+      "kind": "operative",
+      "label": "Precursor",
+      "sources": [
+        "tempestus-aquilons_current"
+      ]
+    },
+    "trooper": {
+      "kind": "operative",
+      "label": "Trooper",
+      "sources": [
+        "tempestus-aquilons_current"
+      ]
+    }
+  },
+  "resources": {
+    "human-1": "body",
+    "human-2": "body",
+    "human-3": "body",
+    "human-4": "body",
+    "human-5": "body",
+    "human-6": "body",
+    "other-human": "body",
+    "sentry-body": "body",
+    "shared-laspistol-10": "component",
+    "gunner-arms-46-47": "component",
+    "shared-pistol-arm-set": "component"
+  },
+  "products": {
+    "aquilons-standalone": {
+      "provides": {
+        "human-1": 1,
+        "human-2": 1,
+        "human-3": 1,
+        "human-4": 1,
+        "human-5": 1,
+        "human-6": 1,
+        "other-human": 4,
+        "sentry-body": 1,
+        "shared-laspistol-10": 1,
+        "gunner-arms-46-47": 1,
+        "shared-pistol-arm-set": 1
+      },
+      "requires": {},
+      "max_units": 3,
+      "msrp_cents": null,
+      "price_as_of": null,
+      "availability": "unknown",
+      "availability_as_of": null,
+      "sources": [
+        "tempestus-aquilons_manual"
+      ],
+      "acquisition_role": "primary"
+    }
+  },
+  "rosters": {
+    "roster-1": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "trooper": 9}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-2": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-3": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "gunfighter": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-4": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "gunner-melta": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-5": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "gunner-plasma": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-6": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "marksman": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-7": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "precursor": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-8": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-9": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-melta": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-10": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-plasma": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-11": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-12": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-13": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-melta": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-14": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-plasma": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-15": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "gunfighter": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-16": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "gunfighter": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-17": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-18": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "gunner-melta": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-19": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "gunner-melta": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-20": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-21": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-22": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "marksman": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-23": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-24": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-25": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-26": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-27": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-28": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-melta": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-29": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-melta": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-30": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-31": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-32": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-33": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-34": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-35": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-melta": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-36": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-37": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-38": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "gunfighter": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-39": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-40": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-41": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-42": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-43": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-44": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-45": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-46": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-47": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-48": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-49": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-50": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-51": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-52": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-53": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-54": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-55": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-56": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-57": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-58": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-59": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-60": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-61": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-62": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-63": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-64": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 3}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-65": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "trooper": 9}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-66": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-67": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-68": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "gunner-melta": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-69": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "gunner-plasma": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-70": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "marksman": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-71": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "precursor": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-72": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-73": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-melta": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-74": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-plasma": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-75": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-76": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-77": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-melta": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-78": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-plasma": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-79": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-80": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-81": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-82": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "gunner-melta": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-83": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "gunner-melta": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-84": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-85": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-86": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "marksman": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-87": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-88": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-89": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-90": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-91": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-92": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-melta": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-93": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-melta": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-94": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-95": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-96": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-97": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-98": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-99": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-melta": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-100": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-101": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-102": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-103": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-104": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-105": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-106": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-107": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-108": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-109": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-110": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-111": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-112": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-113": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-114": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-115": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-116": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-117": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-118": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-119": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-120": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-121": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-122": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-123": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-124": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-125": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-126": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-127": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-128": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 3}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-129": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "trooper": 9}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-130": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-131": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "gunfighter": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-132": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "gunner-melta": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-133": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "gunner-plasma": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-134": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "marksman": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-135": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "precursor": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-136": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-137": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-melta": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-138": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-plasma": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-139": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-140": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-141": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-melta": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-142": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-plasma": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-143": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "gunfighter": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-144": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "gunfighter": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-145": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-146": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "gunner-melta": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-147": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "gunner-melta": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-148": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-149": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-150": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "marksman": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-151": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-152": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-153": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-154": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-155": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-156": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-melta": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-157": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-melta": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-158": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-159": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-160": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-161": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-162": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-163": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-melta": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-164": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-165": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-166": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "gunfighter": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-167": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-168": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-169": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-170": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-171": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-172": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-173": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-174": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-175": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-176": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-177": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-178": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-179": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-180": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-181": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-182": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-183": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-184": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-185": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-186": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-187": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-188": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-189": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-190": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-191": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-192": {"operatives": {"tempestor-laspistol-power-weapon": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 3}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-193": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "trooper": 9}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-194": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-195": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "gunfighter": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-196": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "gunner-melta": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-197": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "gunner-plasma": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-198": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "marksman": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-199": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "precursor": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-200": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-201": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-melta": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-202": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-plasma": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-203": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-204": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-205": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-melta": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-206": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-plasma": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-207": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "gunfighter": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-208": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "gunfighter": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-209": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-210": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "gunner-melta": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-211": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "gunner-melta": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-212": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-213": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-214": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "marksman": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-215": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-216": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-217": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-218": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-219": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-220": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-melta": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-221": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-melta": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-222": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-223": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-224": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-225": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-226": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-227": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-melta": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-228": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-229": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-230": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "gunfighter": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-231": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-232": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-233": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-234": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-235": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-236": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-237": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-238": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-239": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-240": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-241": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-242": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-243": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-244": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-245": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-246": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-247": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-248": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-249": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-250": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-251": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-252": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-253": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-254": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-255": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-256": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 3}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-257": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "trooper": 9}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-258": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-259": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-260": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "gunner-melta": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-261": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "gunner-plasma": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-262": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "marksman": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-263": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "precursor": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-264": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-265": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-melta": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-266": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-plasma": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-267": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-268": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-269": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-melta": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-270": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-plasma": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-271": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-272": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-273": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-274": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "gunner-melta": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-275": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "gunner-melta": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-276": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-277": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-278": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "marksman": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-279": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-280": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-281": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-282": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-283": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-284": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-melta": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-285": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-melta": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-286": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-287": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-288": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-289": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-290": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-291": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-melta": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-292": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-293": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-294": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-295": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-296": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-297": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-298": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-299": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-300": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-301": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-302": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-303": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-304": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-305": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-306": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-307": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-308": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-309": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-310": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-311": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-312": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-313": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-314": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-315": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-316": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-317": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-318": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-319": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-320": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 3}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-321": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "trooper": 9}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-322": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-323": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "gunfighter": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-324": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "gunner-melta": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-325": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "gunner-plasma": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-326": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "marksman": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-327": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "precursor": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-328": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-329": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-melta": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-330": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-plasma": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-331": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-332": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-333": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-melta": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-334": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-plasma": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-335": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "gunfighter": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-336": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "gunfighter": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-337": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-338": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "gunner-melta": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-339": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "gunner-melta": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-340": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-341": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-342": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "marksman": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-343": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-344": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-345": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-346": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-347": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-348": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-melta": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-349": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-melta": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-350": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-351": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-352": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-353": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-354": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-355": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-melta": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-356": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-357": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-358": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "gunfighter": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-359": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-360": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-361": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-362": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-363": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-364": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-365": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-366": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-367": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-368": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-369": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-370": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-371": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-372": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-373": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-374": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-375": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-376": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-377": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-378": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-379": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-380": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-381": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-382": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-383": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-384": {"operatives": {"tempestor-bolt-pistol-chainsword": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 3}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-385": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "trooper": 9}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-386": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-387": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "gunfighter": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-388": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "gunner-melta": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-389": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "gunner-plasma": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-390": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "marksman": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-391": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "precursor": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-392": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-393": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-melta": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-394": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-plasma": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-395": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-396": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-397": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-melta": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-398": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-plasma": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-399": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "gunfighter": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-400": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "gunfighter": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-401": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-402": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "gunner-melta": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-403": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "gunner-melta": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-404": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-405": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-406": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "marksman": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-407": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-408": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-409": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-410": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-411": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-412": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-melta": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-413": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-melta": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-414": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-415": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-416": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-417": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-418": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-419": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-melta": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-420": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-421": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-422": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "gunfighter": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-423": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-424": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-425": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-426": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-427": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-428": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-429": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-430": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-431": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-432": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-433": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-434": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-435": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-436": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-437": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-438": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-439": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-440": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-441": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-442": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-443": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-444": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-445": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-446": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-447": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-448": {"operatives": {"tempestor-lascarbine": 1, "sentry-flamer": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 3}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-449": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "trooper": 9}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-450": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-451": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-452": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "gunner-melta": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-453": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "gunner-plasma": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-454": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "marksman": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-455": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "precursor": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-456": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-457": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-melta": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-458": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-plasma": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-459": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-460": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-461": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-melta": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-462": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-plasma": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-463": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-464": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-465": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-466": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "gunner-melta": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-467": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "gunner-melta": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-468": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-469": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-470": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "marksman": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-471": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-472": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-473": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-474": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-475": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-476": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-melta": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-477": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-melta": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-478": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-479": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-480": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-481": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-482": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-483": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-melta": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-484": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-485": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-486": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-487": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-488": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-489": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-490": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-491": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-492": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-493": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-494": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-495": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-496": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-497": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-498": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-499": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-500": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-501": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-502": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-503": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-504": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-505": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-506": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-507": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-508": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-509": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-510": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-511": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-512": {"operatives": {"tempestor-lascarbine": 1, "sentry-grenade-launcher": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 3}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-513": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "trooper": 9}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-514": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-515": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "gunfighter": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-516": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "gunner-melta": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-517": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "gunner-plasma": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-518": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "marksman": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-519": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "precursor": 1, "trooper": 8}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-520": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-521": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-melta": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-522": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-plasma": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-523": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-524": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-525": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-melta": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-526": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-plasma": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-527": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "gunfighter": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-528": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "gunfighter": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-529": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-530": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "gunner-melta": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-531": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "gunner-melta": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-532": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-533": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-534": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "marksman": 1, "precursor": 1, "trooper": 7}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-535": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-536": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-537": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-538": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-539": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-540": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-melta": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-541": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-melta": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-542": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-543": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-544": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-545": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-546": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-547": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-melta": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-548": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-549": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-550": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "gunfighter": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-551": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-552": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-553": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-554": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 6}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-555": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-556": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-557": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-558": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-559": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-560": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-561": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-562": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-563": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-564": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-565": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-566": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-567": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-568": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-569": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 5}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-570": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-571": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-572": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-573": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-574": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-575": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 4}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]},
+    "roster-576": {"operatives": {"tempestor-lascarbine": 1, "sentry-volley-gun": 1, "grenadier": 1, "gunfighter": 1, "gunner-melta": 1, "gunner-plasma": 1, "marksman": 1, "precursor": 1, "trooper": 3}, "auxiliaries": {}, "informational": [], "sources": ["tempestus-aquilons_current"]}
+  },
+  "pathways": {
+    "permanent": {
+      "kind": "primary",
+      "acceptance": "unknown",
+      "assembly_mode": "permanent",
+      "recipes": [
+        {
+          "id": "tempestor-laspistol-power-weapon-human-1",
+          "variant": "tempestor-laspistol-power-weapon",
+          "consumes": {
+            "human-1": 1,
+            "shared-laspistol-10": 1,
+            "shared-pistol-arm-set": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "tempestor-bolt-pistol-chainsword-human-1",
+          "variant": "tempestor-bolt-pistol-chainsword",
+          "consumes": {
+            "human-1": 1,
+            "shared-pistol-arm-set": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "tempestor-lascarbine-human-1",
+          "variant": "tempestor-lascarbine",
+          "consumes": {
+            "human-1": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "grenadier-human-2",
+          "variant": "grenadier",
+          "consumes": {
+            "human-2": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "gunfighter-human-3",
+          "variant": "gunfighter",
+          "consumes": {
+            "human-3": 1,
+            "shared-laspistol-10": 1,
+            "shared-pistol-arm-set": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "marksman-human-4",
+          "variant": "marksman",
+          "consumes": {
+            "human-4": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "gunner-melta-human-5",
+          "variant": "gunner-melta",
+          "consumes": {
+            "human-5": 1,
+            "gunner-arms-46-47": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "gunner-plasma-human-5",
+          "variant": "gunner-plasma",
+          "consumes": {
+            "human-5": 1,
+            "gunner-arms-46-47": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "precursor-human-6",
+          "variant": "precursor",
+          "consumes": {
+            "human-6": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "sentry-flamer-sentry-body",
+          "variant": "sentry-flamer",
+          "consumes": {
+            "sentry-body": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "sentry-grenade-launcher-sentry-body",
+          "variant": "sentry-grenade-launcher",
+          "consumes": {
+            "sentry-body": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "sentry-volley-gun-sentry-body",
+          "variant": "sentry-volley-gun",
+          "consumes": {
+            "sentry-body": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "trooper-human-2",
+          "variant": "trooper",
+          "consumes": {
+            "human-2": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "trooper-human-3",
+          "variant": "trooper",
+          "consumes": {
+            "human-3": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "trooper-human-4",
+          "variant": "trooper",
+          "consumes": {
+            "human-4": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "trooper-human-5",
+          "variant": "trooper",
+          "consumes": {
+            "human-5": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "trooper-human-6",
+          "variant": "trooper",
+          "consumes": {
+            "human-6": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "trooper-other-human",
+          "variant": "trooper",
+          "consumes": {
+            "other-human": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        }
+      ]
+    },
+    "sentry-push-fit-sensitivity": {
+      "kind": "alternative",
+      "acceptance": "unknown",
+      "assembly_mode": "manufacturer_reversible",
+      "recipes": [],
+      "sources": [
+        "tempestus-aquilons_review"
+      ],
+      "notes": "Independent report of push-fit use; manufacturer support and event acceptance unverified."
+    },
+    "second-gunner-sensitivity": {
+      "kind": "alternative",
+      "acceptance": "unknown",
+      "assembly_mode": "unofficial",
+      "recipes": [
+        {
+          "id": "tempestor-laspistol-power-weapon-human-1",
+          "variant": "tempestor-laspistol-power-weapon",
+          "consumes": {
+            "human-1": 1,
+            "shared-laspistol-10": 1,
+            "shared-pistol-arm-set": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "tempestor-bolt-pistol-chainsword-human-1",
+          "variant": "tempestor-bolt-pistol-chainsword",
+          "consumes": {
+            "human-1": 1,
+            "shared-pistol-arm-set": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "tempestor-lascarbine-human-1",
+          "variant": "tempestor-lascarbine",
+          "consumes": {
+            "human-1": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "grenadier-human-2",
+          "variant": "grenadier",
+          "consumes": {
+            "human-2": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "gunfighter-human-3",
+          "variant": "gunfighter",
+          "consumes": {
+            "human-3": 1,
+            "shared-laspistol-10": 1,
+            "shared-pistol-arm-set": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "marksman-human-4",
+          "variant": "marksman",
+          "consumes": {
+            "human-4": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "gunner-melta-human-5",
+          "variant": "gunner-melta",
+          "consumes": {
+            "human-5": 1,
+            "gunner-arms-46-47": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "gunner-plasma-human-5",
+          "variant": "gunner-plasma",
+          "consumes": {
+            "human-5": 1,
+            "gunner-arms-46-47": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "precursor-human-6",
+          "variant": "precursor",
+          "consumes": {
+            "human-6": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "sentry-flamer-sentry-body",
+          "variant": "sentry-flamer",
+          "consumes": {
+            "sentry-body": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "sentry-grenade-launcher-sentry-body",
+          "variant": "sentry-grenade-launcher",
+          "consumes": {
+            "sentry-body": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "sentry-volley-gun-sentry-body",
+          "variant": "sentry-volley-gun",
+          "consumes": {
+            "sentry-body": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "trooper-human-2",
+          "variant": "trooper",
+          "consumes": {
+            "human-2": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "trooper-human-3",
+          "variant": "trooper",
+          "consumes": {
+            "human-3": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "trooper-human-4",
+          "variant": "trooper",
+          "consumes": {
+            "human-4": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "trooper-human-5",
+          "variant": "trooper",
+          "consumes": {
+            "human-5": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "trooper-human-6",
+          "variant": "trooper",
+          "consumes": {
+            "human-6": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "trooper-other-human",
+          "variant": "trooper",
+          "consumes": {
+            "other-human": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "tempestus-aquilons_manual"
+          ]
+        },
+        {
+          "id": "gunner-plasma-other-human",
+          "variant": "gunner-plasma",
+          "consumes": {
+            "other-human": 1
+          },
+          "operation": "M2",
+          "sources": [
+            "tempestus-aquilons_workaround"
+          ]
+        }
+      ],
+      "notes": "Self-reported fit. The alternate recipe claims a Trooper body and alternate arms; this is a sensitivity model only."
+    }
+  },
   "competitive": {
     "review": "pending",
     "targets": [],
@@ -52,7 +1278,37 @@
       "revision": 1,
       "on": "2026-12-09",
       "decision": "Initial Gate 3 evidence packet."
+    },
+    {
+      "on": "2026-12-09",
+      "revision": 2,
+      "decision": "Source acquisition. Current team rules, dated eligibility context and physical demand recorded. Non-final packet."
+    },
+    {
+      "revision": 3,
+      "on": "2026-12-09",
+      "decision": "Transcribed normalized source observations. Evidence sufficiency and final tier remain under review."
     }
   ],
-  "ppo_crosswalk": []
+  "ppo_crosswalk": [],
+  "demand_maxima": {
+    "tempestor-laspistol-power-weapon": 1,
+    "tempestor-bolt-pistol-chainsword": 1,
+    "tempestor-lascarbine": 1,
+    "sentry-flamer": 1,
+    "sentry-grenade-launcher": 1,
+    "sentry-volley-gun": 1,
+    "grenadier": 1,
+    "gunfighter": 1,
+    "gunner-melta": 1,
+    "gunner-plasma": 1,
+    "marksman": 1,
+    "precursor": 1,
+    "trooper": 9
+  },
+  "unresolved_recipes": {
+    "gunfighter": "The diagrams confirm part 10 and arm pieces are marked \u00d71. Compare sprue issue and confirm any alternate left/right arms outside depicted steps before changing compatibility.",
+    "tempestor-laspistol-power-weapon": "Confirm complete step 4 variant parts.",
+    "sentry-flamer": "Confirm official permanent mount and published reversible guidance; independent review is corroboration."
+  }
 }

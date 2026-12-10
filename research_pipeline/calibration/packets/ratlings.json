@@ -1,19 +1,21 @@
 {
-  "schema_version": "1.0.0",
-  "packet_revision": 1,
+  "schema_version": "1.1.0",
+  "packet_revision": 3,
   "team_id": "ratlings",
   "scope": {
-    "rules_version": null,
-    "rules_as_of": null,
-    "classified": "unknown",
-    "eligibility_as_of": null,
+    "rules_version": "3rd edition; official index 2026-12-02",
+    "rules_as_of": "2026-12-09",
+    "classified": "eligible",
+    "eligibility_as_of": "2026-12-09",
     "region": "US",
-    "retail_as_of": null,
-    "reference_scenario": "new_entrant_official_permanent_no_spares"
+    "retail_as_of": "2026-12-09",
+    "reference_scenario": "new_entrant_official_permanent_no_spares",
+    "observation_date": "2026-12-09",
+    "release_status": "released"
   },
-  "evidence_status": "insufficient",
+  "evidence_status": "conditional",
   "evidence": {
-    "rules": false,
+    "rules": true,
     "legal_rosters": false,
     "retail_scope": false,
     "build_groups": false,
@@ -28,20 +30,708 @@
       "locator": "Kill Team download index",
       "status": "unverified",
       "claim": "Discovery lead for current rules, errata and Classified list."
+    },
+    "all_index": {
+      "url": "https://www.warhammer-community.com/en-gb/downloads/kill-team/",
+      "kind": "official_rules",
+      "checked_on": "2026-12-09",
+      "published_on": null,
+      "locator": "English > Team Rules; Key Downloads",
+      "status": "verified",
+      "claim": "Publisher lists all six dated revisions; new Approved Ops 2026 companion posted Dec 9."
+    },
+    "ratlings_dec-rules": {
+      "url": "https://assets.warhammer-community.com/eng_02-12_kill_team_team_rules_ratlings-mcwb10vhdu-5taehpo65u.pdf",
+      "kind": "official_rules",
+      "checked_on": "2026-12-09",
+      "published_on": "2026-12-02",
+      "locator": "Operative selection p. 5; update log p. 9 onward; selection clarification, FAQ",
+      "status": "verified",
+      "claim": "One Fixer and ten others. Up to three combined Ogryn/Bullgryn; FAQ confirms all ten slots stay filled when taking discounted ploys. Battlemutt is selectable once.",
+      "artifact_sha256": "f0643a721a268b4ee34132aecb40f0916ef6e30a4647d3c706da58d77a489b2f",
+      "artifact_bytes": 10065982
+    },
+    "all_classified": {
+      "url": "https://assets.warhammer-community.com/eng_06-05_kt_approved_ops_2025_tournament_companion-9yxtdulpgd-ktlq8bvdto.pdf",
+      "kind": "official_eligibility",
+      "checked_on": "2026-12-09",
+      "published_on": "2026-05-06",
+      "locator": "Classified format and season lists, pp. 3\u20134",
+      "status": "verified",
+      "claim": "Earlier companion lists five calibration teams; Exodites had yet to appear in this copy.",
+      "artifact_sha256": "ddd4748947f90a0df9934e330404e6f5a920db3a0116b79c46ee4d029ab86f12",
+      "artifact_bytes": 8508306
+    },
+    "all_new-companion": {
+      "url": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf",
+      "kind": "official_eligibility",
+      "checked_on": "2026-12-09",
+      "published_on": "2026-12-09",
+      "locator": "Classified format and season lists, pp. 3\u20134",
+      "status": "verified",
+      "claim": "All six named under Classified rotation. Document posted on observation date. Event adoption of the new mission pack may differ.",
+      "artifact_sha256": "d5d79c1d327c1e9de2d20cf562babc7710262ebff1841b522b12f6b5dca2af18",
+      "artifact_bytes": 9953697
+    },
+    "ratlings_manual": {
+      "url": "https://buildinstructions.com/pdf-downloads/Kill-Team-Ratlings.pdf",
+      "kind": "official_build",
+      "checked_on": "2026-12-09",
+      "published_on": null,
+      "locator": "steps 1\u201314, pp. 4\u201313",
+      "status": "verified",
+      "claim": "Ten Ratling body steps including dedicated sniper; separate Battlemutt, step 11. Tripwires and cache follow.",
+      "artifact_sha256": "9264978cd3a5d883f9c054498af451fc7b1681e2a91bf703b0a83de9a861dc76",
+      "artifact_bytes": 5349373
+    },
+    "ratlings_manual4": {
+      "url": "https://buildinstructions.com/pdf-downloads/Astra-Militarum-Bullgryns-and-Ogryns.pdf",
+      "kind": "official_build",
+      "checked_on": "2026-12-09",
+      "published_on": null,
+      "locator": "PDF p. 4 shield choices (step 2), pp. 5\u201312 body branches (steps 5c, 9b and 12b for Bullgryn; 6, 10 and 13 for Ogryn)",
+      "status": "verified",
+      "claim": "Three bodies shared across Ogryn and Bullgryn builds. Shield and weapon choices branch within Bullgryn builds.",
+      "artifact_sha256": "2db2c09446cf3734438c2340b641fe66b9e65573e7717e5620e9b9f19cad77d8",
+      "artifact_bytes": 3364906
+    },
+    "ratlings_article10": {
+      "url": "https://www.warhammer-community.com/en-gb/articles/vwginx7i/saturday-pre-orders-faith-and-fury-come-to-kill-team/",
+      "kind": "official_retail",
+      "checked_on": "2026-12-09",
+      "published_on": "2025-03-22",
+      "locator": "Team or product subsection",
+      "status": "verified",
+      "claim": "Ratlings release identifies ten Ratlings and a Battlemutt."
     }
   },
   "evidence_needs": [
-    "Check the current dog auxiliary rule, timing and simultaneous physical-model demand.",
-    "Audit extra bodies, specialists and stock-dependent standalone or boxed contents, with instruction locators.",
-    "Log a bounded competitive search and retain dated E1\u2013E3 roster or variant-only evidence separately.",
-    "Record source checks and independent coding effort. Keep practitioner identities outside this packet."
+    "Recheck each abhuman arm and shield recipe and available copies, and confirm US component kit scope.",
+    "Independent coding and E1\u2013E3 bounded review.",
+    "Validate both Fixer weapon alternatives and all Ogryn/Bullgryn arm, weapon and shield pairings. Confirm US component SKU scope. Seven packs is a lower bound, with no accepted full witness."
   ],
-  "bounds_basis": null,
-  "variants": {},
-  "resources": {},
-  "products": {},
-  "rosters": {},
-  "pathways": {},
+  "bounds_basis": "Two ten-human Ratling packs and five three-body abhuman packs are forced by the distinct exact demand totals. The independent pack recipes provide a conditional seven-pack witness.",
+  "variants": {
+    "fixer-battle-rifle": {
+      "kind": "operative",
+      "label": "Fixer battle rifle",
+      "sources": [
+        "ratlings_dec-rules"
+      ]
+    },
+    "fixer-sniper-rifle": {
+      "kind": "operative",
+      "label": "Fixer sniper rifle",
+      "sources": [
+        "ratlings_dec-rules"
+      ]
+    },
+    "sniper": {
+      "kind": "operative",
+      "label": "Sniper",
+      "sources": [
+        "ratlings_dec-rules"
+      ]
+    },
+    "battlemutt": {
+      "kind": "operative",
+      "label": "Battlemutt",
+      "sources": [
+        "ratlings_dec-rules"
+      ]
+    },
+    "ogryn": {
+      "kind": "operative",
+      "label": "Ogryn",
+      "sources": [
+        "ratlings_dec-rules"
+      ]
+    },
+    "big-shot": {
+      "kind": "operative",
+      "label": "Big Shot",
+      "sources": [
+        "ratlings_dec-rules"
+      ]
+    },
+    "bomber": {
+      "kind": "operative",
+      "label": "Bomber",
+      "sources": [
+        "ratlings_dec-rules"
+      ]
+    },
+    "hardbit": {
+      "kind": "operative",
+      "label": "Hardbit",
+      "sources": [
+        "ratlings_dec-rules"
+      ]
+    },
+    "raider": {
+      "kind": "operative",
+      "label": "Raider",
+      "sources": [
+        "ratlings_dec-rules"
+      ]
+    },
+    "sneak": {
+      "kind": "operative",
+      "label": "Sneak",
+      "sources": [
+        "ratlings_dec-rules"
+      ]
+    },
+    "spotter": {
+      "kind": "operative",
+      "label": "Spotter",
+      "sources": [
+        "ratlings_dec-rules"
+      ]
+    },
+    "stashmaster": {
+      "kind": "operative",
+      "label": "Stashmaster",
+      "sources": [
+        "ratlings_dec-rules"
+      ]
+    },
+    "vox-thief": {
+      "kind": "operative",
+      "label": "Vox-thief",
+      "sources": [
+        "ratlings_dec-rules"
+      ]
+    },
+    "bullgryn-gauntlet-brute-shield": {
+      "kind": "operative",
+      "label": "Bullgryn gauntlet + brute shield",
+      "sources": [
+        "ratlings_dec-rules"
+      ]
+    },
+    "bullgryn-gauntlet-slabshield": {
+      "kind": "operative",
+      "label": "Bullgryn gauntlet + slabshield",
+      "sources": [
+        "ratlings_dec-rules"
+      ]
+    },
+    "bullgryn-maul-brute-shield": {
+      "kind": "operative",
+      "label": "Bullgryn maul + brute shield",
+      "sources": [
+        "ratlings_dec-rules"
+      ]
+    },
+    "bullgryn-maul-slabshield": {
+      "kind": "operative",
+      "label": "Bullgryn maul + slabshield",
+      "sources": [
+        "ratlings_dec-rules"
+      ]
+    }
+  },
+  "resources": {
+    "ratling-1": "body",
+    "ratling-2": "body",
+    "ratling-3": "body",
+    "ratling-4": "body",
+    "ratling-5": "body",
+    "ratling-6": "body",
+    "ratling-7": "body",
+    "ratling-8": "body",
+    "ratling-9": "body",
+    "ratling-10": "body",
+    "dog-body": "body",
+    "abhuman-1": "body",
+    "abhuman-2": "body",
+    "abhuman-3": "body",
+    "brute-shield": "component",
+    "slabshield": "component",
+    "gauntlet-set": "component",
+    "maul-set": "component"
+  },
+  "products": {
+    "ratlings-standalone": {
+      "provides": {
+        "ratling-1": 1,
+        "ratling-2": 1,
+        "ratling-3": 1,
+        "ratling-4": 1,
+        "ratling-5": 1,
+        "ratling-6": 1,
+        "ratling-7": 1,
+        "ratling-8": 1,
+        "ratling-9": 1,
+        "ratling-10": 1,
+        "dog-body": 1
+      },
+      "requires": {},
+      "max_units": 2,
+      "msrp_cents": null,
+      "price_as_of": null,
+      "availability": "unknown",
+      "availability_as_of": null,
+      "sources": [
+        "ratlings_manual"
+      ],
+      "acquisition_role": "primary"
+    },
+    "ogryn-bullgryn-standalone": {
+      "provides": {
+        "abhuman-1": 1,
+        "abhuman-2": 1,
+        "abhuman-3": 1,
+        "brute-shield": 3,
+        "slabshield": 3,
+        "gauntlet-set": 3,
+        "maul-set": 3
+      },
+      "requires": {},
+      "max_units": 5,
+      "msrp_cents": null,
+      "price_as_of": null,
+      "availability": "unknown",
+      "availability_as_of": null,
+      "sources": [
+        "ratlings_manual4"
+      ],
+      "acquisition_role": "primary"
+    }
+  },
+  "rosters": {
+    "core-only": {"operatives": {"fixer-battle-rifle": 1, "big-shot": 1, "bomber": 1, "hardbit": 1, "raider": 1, "sneak": 1, "spotter": 1, "stashmaster": 1, "vox-thief": 1, "sniper": 1, "battlemutt": 1}, "auxiliaries": {}, "informational": [], "sources": ["ratlings_dec-rules"]}
+  },
+  "pathways": {
+    "permanent": {
+      "kind": "primary",
+      "acceptance": "unknown",
+      "assembly_mode": "permanent",
+      "recipes": [
+        {
+          "id": "fixer-battle-rifle-ratling-1",
+          "variant": "fixer-battle-rifle",
+          "consumes": {
+            "ratling-1": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual"
+          ]
+        },
+        {
+          "id": "big-shot-ratling-2",
+          "variant": "big-shot",
+          "consumes": {
+            "ratling-2": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual"
+          ]
+        },
+        {
+          "id": "bomber-ratling-3",
+          "variant": "bomber",
+          "consumes": {
+            "ratling-3": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual"
+          ]
+        },
+        {
+          "id": "hardbit-ratling-4",
+          "variant": "hardbit",
+          "consumes": {
+            "ratling-4": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual"
+          ]
+        },
+        {
+          "id": "raider-ratling-5",
+          "variant": "raider",
+          "consumes": {
+            "ratling-5": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual"
+          ]
+        },
+        {
+          "id": "sneak-ratling-6",
+          "variant": "sneak",
+          "consumes": {
+            "ratling-6": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual"
+          ]
+        },
+        {
+          "id": "spotter-ratling-7",
+          "variant": "spotter",
+          "consumes": {
+            "ratling-7": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual"
+          ]
+        },
+        {
+          "id": "stashmaster-ratling-8",
+          "variant": "stashmaster",
+          "consumes": {
+            "ratling-8": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual"
+          ]
+        },
+        {
+          "id": "vox-thief-ratling-9",
+          "variant": "vox-thief",
+          "consumes": {
+            "ratling-9": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual"
+          ]
+        },
+        {
+          "id": "fixer-sniper-rifle-ratling-1",
+          "variant": "fixer-sniper-rifle",
+          "consumes": {
+            "ratling-1": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual"
+          ]
+        },
+        {
+          "id": "battlemutt-dog-body",
+          "variant": "battlemutt",
+          "consumes": {
+            "dog-body": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual"
+          ]
+        },
+        {
+          "id": "sniper-ratling-1",
+          "variant": "sniper",
+          "consumes": {
+            "ratling-1": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual"
+          ]
+        },
+        {
+          "id": "sniper-ratling-2",
+          "variant": "sniper",
+          "consumes": {
+            "ratling-2": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual"
+          ]
+        },
+        {
+          "id": "sniper-ratling-3",
+          "variant": "sniper",
+          "consumes": {
+            "ratling-3": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual"
+          ]
+        },
+        {
+          "id": "sniper-ratling-4",
+          "variant": "sniper",
+          "consumes": {
+            "ratling-4": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual"
+          ]
+        },
+        {
+          "id": "sniper-ratling-5",
+          "variant": "sniper",
+          "consumes": {
+            "ratling-5": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual"
+          ]
+        },
+        {
+          "id": "sniper-ratling-6",
+          "variant": "sniper",
+          "consumes": {
+            "ratling-6": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual"
+          ]
+        },
+        {
+          "id": "sniper-ratling-7",
+          "variant": "sniper",
+          "consumes": {
+            "ratling-7": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual"
+          ]
+        },
+        {
+          "id": "sniper-ratling-8",
+          "variant": "sniper",
+          "consumes": {
+            "ratling-8": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual"
+          ]
+        },
+        {
+          "id": "sniper-ratling-9",
+          "variant": "sniper",
+          "consumes": {
+            "ratling-9": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual"
+          ]
+        },
+        {
+          "id": "sniper-ratling-10",
+          "variant": "sniper",
+          "consumes": {
+            "ratling-10": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual"
+          ]
+        },
+        {
+          "id": "ogryn-abhuman-1",
+          "variant": "ogryn",
+          "consumes": {
+            "abhuman-1": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual4"
+          ]
+        },
+        {
+          "id": "bullgryn-gauntlet-brute-shield-abhuman-1",
+          "variant": "bullgryn-gauntlet-brute-shield",
+          "consumes": {
+            "abhuman-1": 1,
+            "brute-shield": 1,
+            "gauntlet-set": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual4"
+          ]
+        },
+        {
+          "id": "bullgryn-gauntlet-slabshield-abhuman-1",
+          "variant": "bullgryn-gauntlet-slabshield",
+          "consumes": {
+            "abhuman-1": 1,
+            "slabshield": 1,
+            "gauntlet-set": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual4"
+          ]
+        },
+        {
+          "id": "bullgryn-maul-brute-shield-abhuman-1",
+          "variant": "bullgryn-maul-brute-shield",
+          "consumes": {
+            "abhuman-1": 1,
+            "brute-shield": 1,
+            "maul-set": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual4"
+          ]
+        },
+        {
+          "id": "bullgryn-maul-slabshield-abhuman-1",
+          "variant": "bullgryn-maul-slabshield",
+          "consumes": {
+            "abhuman-1": 1,
+            "slabshield": 1,
+            "maul-set": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual4"
+          ]
+        },
+        {
+          "id": "ogryn-abhuman-2",
+          "variant": "ogryn",
+          "consumes": {
+            "abhuman-2": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual4"
+          ]
+        },
+        {
+          "id": "bullgryn-gauntlet-brute-shield-abhuman-2",
+          "variant": "bullgryn-gauntlet-brute-shield",
+          "consumes": {
+            "abhuman-2": 1,
+            "brute-shield": 1,
+            "gauntlet-set": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual4"
+          ]
+        },
+        {
+          "id": "bullgryn-gauntlet-slabshield-abhuman-2",
+          "variant": "bullgryn-gauntlet-slabshield",
+          "consumes": {
+            "abhuman-2": 1,
+            "slabshield": 1,
+            "gauntlet-set": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual4"
+          ]
+        },
+        {
+          "id": "bullgryn-maul-brute-shield-abhuman-2",
+          "variant": "bullgryn-maul-brute-shield",
+          "consumes": {
+            "abhuman-2": 1,
+            "brute-shield": 1,
+            "maul-set": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual4"
+          ]
+        },
+        {
+          "id": "bullgryn-maul-slabshield-abhuman-2",
+          "variant": "bullgryn-maul-slabshield",
+          "consumes": {
+            "abhuman-2": 1,
+            "slabshield": 1,
+            "maul-set": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual4"
+          ]
+        },
+        {
+          "id": "ogryn-abhuman-3",
+          "variant": "ogryn",
+          "consumes": {
+            "abhuman-3": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual4"
+          ]
+        },
+        {
+          "id": "bullgryn-gauntlet-brute-shield-abhuman-3",
+          "variant": "bullgryn-gauntlet-brute-shield",
+          "consumes": {
+            "abhuman-3": 1,
+            "brute-shield": 1,
+            "gauntlet-set": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual4"
+          ]
+        },
+        {
+          "id": "bullgryn-gauntlet-slabshield-abhuman-3",
+          "variant": "bullgryn-gauntlet-slabshield",
+          "consumes": {
+            "abhuman-3": 1,
+            "slabshield": 1,
+            "gauntlet-set": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual4"
+          ]
+        },
+        {
+          "id": "bullgryn-maul-brute-shield-abhuman-3",
+          "variant": "bullgryn-maul-brute-shield",
+          "consumes": {
+            "abhuman-3": 1,
+            "brute-shield": 1,
+            "maul-set": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual4"
+          ]
+        },
+        {
+          "id": "bullgryn-maul-slabshield-abhuman-3",
+          "variant": "bullgryn-maul-slabshield",
+          "consumes": {
+            "abhuman-3": 1,
+            "slabshield": 1,
+            "maul-set": 1
+          },
+          "operation": "M0",
+          "sources": [
+            "ratlings_manual4"
+          ]
+        }
+      ]
+    }
+  },
   "competitive": {
     "review": "pending",
     "targets": [],
@@ -52,7 +742,44 @@
       "revision": 1,
       "on": "2026-12-09",
       "decision": "Initial Gate 3 evidence packet."
+    },
+    {
+      "on": "2026-12-09",
+      "revision": 2,
+      "decision": "Source acquisition. Current team rules, dated eligibility context and physical demand recorded. Non-final packet."
+    },
+    {
+      "revision": 3,
+      "on": "2026-12-09",
+      "decision": "Transcribed normalized source observations. Evidence sufficiency and final tier remain under review."
     }
   ],
-  "ppo_crosswalk": []
+  "ppo_crosswalk": [],
+  "demand_maxima": {
+    "fixer-battle-rifle": 1,
+    "fixer-sniper-rifle": 1,
+    "sniper": 10,
+    "battlemutt": 1,
+    "ogryn": 3,
+    "big-shot": 1,
+    "bomber": 1,
+    "hardbit": 1,
+    "raider": 1,
+    "sneak": 1,
+    "spotter": 1,
+    "stashmaster": 1,
+    "vox-thief": 1,
+    "bullgryn-gauntlet-brute-shield": 3,
+    "bullgryn-gauntlet-slabshield": 3,
+    "bullgryn-maul-brute-shield": 3,
+    "bullgryn-maul-slabshield": 3
+  },
+  "unresolved_recipes": {
+    "ogryn": "Booklet supplies a candidate recipe. Confirm every depicted shield/weapon fit and counted arm set on the current US SKU before promoting the witness.",
+    "bullgryn-gauntlet-brute-shield": "Booklet supplies a candidate recipe. Confirm every depicted shield/weapon fit and counted arm set on the current US SKU before promoting the witness.",
+    "bullgryn-gauntlet-slabshield": "Booklet supplies a candidate recipe. Confirm every depicted shield/weapon fit and counted arm set on the current US SKU before promoting the witness.",
+    "bullgryn-maul-brute-shield": "Booklet supplies a candidate recipe. Confirm every depicted shield/weapon fit and counted arm set on the current US SKU before promoting the witness.",
+    "bullgryn-maul-slabshield": "Booklet supplies a candidate recipe. Confirm every depicted shield/weapon fit and counted arm set on the current US SKU before promoting the witness."
+  },
+  "baseline_proof": "One legal roster is witnessed with the core kit. A Fixer is required, so zero packs and any basket without the core kit cannot be legal. The witnessed roster has eleven required bodies."
 }

@@ -15,7 +15,7 @@ PYTHONDONTWRITEBYTECODE=1 python -m research_pipeline.calibration.allocate \
   research_pipeline/calibration/packets/deathwatch.json --conditional
 ```
 
-Use a Draft 2020-12 validator against [evidence schema v1.0.0](evidence-v1.schema.json)
+Use a Draft 2020-12 validator against [evidence schema v1.1.0](evidence-v1.1.schema.json)
 before reviewing a packet. The Python allocator uses the standard library
 and performs solver-specific checks on references, counts and recipes.
 Advance `packet_revision` for evidence changes and add a change-ledger record.
@@ -82,21 +82,9 @@ cases. Unresolved decisions include reusable-body alternatives, conditional
 retail substitution and per-unit matching across different production runs.
 Record dated inputs rather than inferring these details.
 
-## Deathwatch conditional example
+## Calibration results
 
-The frozen project rationale reports five bodies and eleven specialist builds.
-Treat it as an aggregate lead. The conditional packet tests a hypothetical
-3/2/2/2/2 split, one body for each group per box, no additional shared parts
-and three example selection vectors covering eleven builds. These assumptions
-yield `B=1`, `F=3`, `m0=5` and `mF=11`. A hypothetical 4/2/2/2/1 split
-with the same aggregate would require four packs under the same simple
-one-body-per-group assumptions. The group bottleneck can dominate the
-total-body lower bound, and shared components could change it further.
-
-The official group memberships, current errata and US acquisition scope are
-pending. The Cloud request to the official article was denied and the access
-change did not take effect. Before replacing the assumptions, transcribe the
-official instruction groups and alternative builds with step locators, verify
-the applicable rules and update, and record US products and per-pack sprues.
-Default execution returns insufficient evidence and a null tier.
-[Official build-design lead](https://www.warhammer-community.com/en-gb/articles/ernhblyw/the-new-deathwatch-kill-team-is-packed-with-specialists-and-shoulder-pads/)
+See the [findings, completeness matrix and unresolved evidence register](FINDINGS.md).
+The [conditional witnesses](conditional-witnesses-v1.1.json) record the
+allocation of documented variants. Use the default command to see the
+evidence gate and `--conditional` to reproduce a conditional result.

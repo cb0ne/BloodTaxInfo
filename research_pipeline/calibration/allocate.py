@@ -7,7 +7,8 @@ from functools import lru_cache
 from itertools import product
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
+SUPPORTED_VERSIONS = {"1.0.0", VERSION}
 REQUIRED_EVIDENCE = ("rules", "legal_rosters", "retail_scope", "build_groups", "search_bounds")
 
 
@@ -73,12 +74,15 @@ def baskets(products):
         yield basket, supplies
 
 
-def witness(basket, inventory, built, roster_id=None):
+def witness(basket, inventory, built, products, body_resources, roster_id=None):
+    purchased = sum(qty * sum(products[sku]["provides"].get(body, 0) for body in body_resources)
+                    for sku, qty in basket.items())
     return {"basket": dict(basket), "inventory": dict(inventory), "recipe_counts": built,
-            "roster_id": roster_id}
+            "roster_id": roster_id, "purchased_bodies": purchased,
+            "surplus_purchased_bodies": purchased - sum(inventory.values())}
 
 
-def optimize(demand, rosters, stock, recipes, products, *, limit_to_target=False):
+def optimize(demand, rosters, stock, recipes, products, body_resources, *, limit_to_target=False):
     baselines = []
     for basket, supplies in stock:
         for roster_id, roster in rosters.items():
@@ -98,12 +102,12 @@ def optimize(demand, rosters, stock, recipes, products, *, limit_to_target=False
             built = allocation(inventory, supplies, recipes)
             if built is None:
                 continue
-            choice = witness(basket, inventory, built, roster_id)
+            choice = witness(basket, inventory, built, products, body_resources, roster_id)
             full.append(choice)
             for baseline, models, baseline_built, baseline_id in minimum_baselines:
                 if baseline <= basket and (not limit_to_target or roster_id == baseline_id):
                     key = tuple(baseline.items())
-                    candidate = (choice, witness(baseline, models, baseline_built, baseline_id))
+                    candidate = (choice, witness(baseline, models, baseline_built, products, body_resources, baseline_id))
                     old = extensions.get(key)
                     if old is None or full_key(choice) < full_key(old[0]):
                         extensions[key] = candidate
@@ -139,14 +143,19 @@ def full_key(item):
 
 
 def assess(packet, *, conditional=False):
-    if packet["schema_version"] != VERSION:
+    if packet["schema_version"] not in SUPPORTED_VERSIONS:
         raise ValueError("Unsupported calibration schema version")
     status = packet["evidence_status"]
     missing = [key for key in REQUIRED_EVIDENCE if not packet["evidence"].get(key)]
+    declared_demand = packet.get("demand_maxima")
+    if declared_demand is not None:
+        positive_counts(declared_demand, packet["variants"], "structural demand")
+    if status == "verified" and packet.get("unresolved_recipes"):
+        missing.append("unresolved_recipes")
     if status == "insufficient" or ((missing or status == "conditional") and not
                                      (conditional and status == "conditional")):
         return {"status": "insufficient_evidence", "missing": missing,
-                "structural": None, "competitive": None, "tier": None}
+                "structural": None, "structural_target": declared_demand, "competitive": None, "tier": None}
 
     variants, products = packet["variants"], packet["products"]
     resources = set(packet["resources"])
@@ -162,6 +171,12 @@ def assess(packet, *, conditional=False):
     if not rosters or any(not roster for roster in rosters.values()):
         raise ValueError("An allocation requires at least one nonempty legal roster")
 
+    structural_demand = maxima(rosters.values())
+    if declared_demand is not None and declared_demand != dict(structural_demand):
+        if status != "conditional" or not packet.get("baseline_proof") or packet["evidence"]["legal_rosters"]:
+            raise ValueError("Declared demand differs from independently enumerated rosters")
+        structural_demand = Counter(declared_demand)
+
     competitive = packet["competitive"]
     target_vectors = []
     for entry in competitive["targets"]:
@@ -176,9 +191,19 @@ def assess(packet, *, conditional=False):
                 raise ValueError("A competitive variant demand exceeds every legal roster")
             target_vectors.append(Counter(counts))
 
-    stock = list(baskets(products))
     results = {}
     for path, pathway in packet["pathways"].items():
+        mode = pathway.get("assembly_mode", "permanent" if pathway["kind"] == "primary" else "unofficial")
+        if mode != "permanent" and pathway["kind"] == "primary":
+            raise ValueError("The primary pathway must use permanent assembly")
+        roles = {"primary"} if pathway["kind"] == "primary" else {"primary", "sensitivity"}
+        eligible = {sku: item for sku, item in products.items() if item.get("acquisition_role", "primary") in roles}
+        if mode == "manufacturer_reversible":
+            results[path] = {"pathway_kind": pathway["kind"], "assembly_mode": mode,
+                             "structural": None, "competitive": None,
+                             "reason": "One-body reusable assemblies require a coverage model."}
+            continue
+        stock = list(baskets(eligible))
         recipes = {}
         recipe_ids = set()
         for recipe in pathway["recipes"]:
@@ -191,16 +216,26 @@ def assess(packet, *, conditional=False):
             if pathway["kind"] == "primary" and recipe["operation"] not in {"M0", "M1"}:
                 raise ValueError("Primary recipes require M0 or documented official M1")
             recipes.setdefault(recipe["variant"], []).append(recipe)
-        structural_demand = maxima(rosters.values())
-        structural = optimize(structural_demand, rosters, stock, recipes, products)
+        structural = optimize(structural_demand, rosters, stock, recipes, eligible, body_resources)
         results[path] = {
-            "pathway_kind": pathway["kind"], "acceptance": pathway.get("acceptance", "unknown"),
+            "pathway_kind": pathway["kind"], "assembly_mode": mode,
+            "feasibility": (("verified_feasible" if structural["status"] == "solved" else "proven_infeasible_within_scope")
+                            if status == "verified" else "conditional"), "acceptance": pathway.get("acceptance", "unknown"),
             "structural_target": dict(structural_demand), "structural": structural,
-            "competitive_target": dict(maxima(target_vectors)) if competitive["review"] == "complete" else None,
-            "competitive": optimize(maxima(target_vectors), rosters, stock, recipes, products, limit_to_target=True)
-            if competitive["review"] == "complete" else None,
+            "competitive_target": dict(maxima(target_vectors)) if competitive["review"] == "complete" and not packet.get("baseline_proof") else None,
+            "competitive": optimize(maxima(target_vectors), rosters, stock, recipes, eligible, body_resources, limit_to_target=True)
+            if competitive["review"] == "complete" and not packet.get("baseline_proof") else None,
         }
+        if status == "verified" and pathway["kind"] == "primary" and structural["status"] == "solved":
+            results[path]["calibration_tier_candidate"] = structural_tier(structural)
     return {"status": status, "missing": missing, "pathways": results, "tier": None}
+
+
+def structural_tier(result):
+    extra_packs = result["delta_units"]
+    if extra_packs == 0:
+        return "A" if result["delta_models"] > 0 else "S"
+    return {1: "B", 2: "C"}.get(extra_packs, "D")
 
 
 def main():
@@ -211,7 +246,7 @@ def main():
     packet = json.loads(args.packet.read_text(encoding="utf-8"))
     result = assess(packet, conditional=args.conditional)
     print(json.dumps({
-        "schema_version": VERSION, "packet_revision": packet["packet_revision"],
+        "schema_version": packet["schema_version"], "packet_revision": packet["packet_revision"],
         "team_id": packet["team_id"], **result,
     }, indent=2))
 
