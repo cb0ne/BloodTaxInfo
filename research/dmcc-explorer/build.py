@@ -1,6 +1,7 @@
 """Generate the versioned frontend dataset and a portable HTML rendering."""
 import argparse
 import csv
+import hashlib
 import json
 import subprocess
 from pathlib import Path
@@ -11,7 +12,6 @@ SOURCE = "5cc39a176891114ba9a8feb5b890d4e538b7fd12"
 REPO = "https://github.com/cb0ne/BloodTaxInfo"
 PREFIX = "research_pipeline/"
 REFERENCE = "retrospective/reference.csv"
-EVIDENCE = "retrospective/measurement_evidence.csv"
 GATE = "calibration/gate3c/REVIEW.md"
 
 
@@ -33,69 +33,80 @@ def read_table(path):
     return indexed
 
 
-def measurement(value, status, origin, **metadata):
-    return {"value": value, "status": status, "origin": origin, **metadata}
-
-
 def number(raw):
     return int(raw) if raw else None
 
 
-def dataset():
+def measurement(row, field, status, scope=None):
+    value = number(row[field])
+    lower = number(row[field + "_lo"])
+    upper = number(row.get(field + "_hi", ""))
+    return {
+        "value": value,
+        "status": status,
+        "lowerBound": lower if value is None else None,
+        "upperBound": upper if value is None else None,
+        "scope": scope if value is None else None,
+        "origin": field,
+    }
+
+
+def dataset(audit_path):
     reference = read_table(REFERENCE)
-    evidence = read_table(EVIDENCE)
-    contexts = json.loads((HERE / "context.json").read_text())
-    if reference.keys() != evidence.keys() or len(reference) != 26:
-        raise ValueError("Expected matching source rows for 26 candidates")
-    if len({r["ppo_key"] for r in reference.values()}) != len(reference):
-        raise ValueError("Expected unique source team keys")
-    if "| Blades of Khaine | null | null (rules-only 8 → 21" not in read_source(GATE):
-        raise ValueError("The cited Blades rules-only floor changed")
+    with audit_path.open(encoding="utf-8-sig", newline="") as stream:
+        audit = list(csv.DictReader(stream))
+    candidates = [row for row in audit if row["companion_listing_verified"] == "listed"]
+    if len(candidates) != 26 or {row["team"] for row in candidates} != reference.keys():
+        raise ValueError("Expected the 26 known Classified candidates in the original audit")
+    if {row["audit_version"] for row in audit} != {"1.0.0"}:
+        raise ValueError("Expected audit version 1.0.0")
+    if sum(row["provisional_tier"] in ("S", "A", "B", "C", "D") for row in candidates) != 23:
+        raise ValueError("Expected 23 provisional point classifications")
+    if {row["team"] for row in candidates if row["tier_bound"] == "D_if_bound_holds"} != {
+        "Angels of Death", "Blades of Khaine", "Inquisitorial Agents",
+    }:
+        raise ValueError("Unexpected conditional D cohort")
 
     teams = []
-    for name, row in reference.items():
-        key = row["ppo_key"]
+    for row in sorted(candidates, key=lambda row: row["team"]):
+        name = row["team"]
+        ids = reference[name]
         measures = {}
         for unit in ("retail", "models"):
-            baseline = number(row[f"baseline_{unit}"])
-            extra = number(row[f"increment_{unit}"])
-            baseline_status = evidence[name][f"baseline_{unit}_status"]
-            dmcc_status = evidence[name][f"dmcc_{unit}_status"]
-            total = None
-            if baseline is not None and extra is not None and dmcc_status.endswith("_point"):
-                total = baseline + extra
-            coverage_origin = "baseline_plus_increment" if total is not None else REFERENCE
-            coverage = measurement(total, dmcc_status, coverage_origin)
-            increment = measurement(extra, dmcc_status, REFERENCE)
-            if key == "blades_of_khaine" and unit == "models":
-                coverage.update(lowerBound=21, origin=GATE, scope="Rules only")
-                increment.update(lowerBound=21 - baseline, origin=GATE, scope="Rules only")
+            baseline = f"baseline_{unit}"
+            coverage = f"dmcc_{unit}"
+            increment = f"increment_{unit}"
+            scope = "Named acquisition route" if unit == "retail" else "Rules only"
             measures[unit] = {
-                "baseline": measurement(baseline, baseline_status, REFERENCE),
-                "coverage": coverage,
-                "additional": increment,
+                "baseline": measurement(row, baseline, row[baseline + "_status"]),
+                "coverage": measurement(row, coverage, row[coverage + "_status"], scope),
+                "additional": measurement(row, increment, row[coverage + "_status"], scope),
             }
-        note = contexts.get(key)
         teams.append({
-            "id": key,
-            "ppoTeamId": int(row["ppo_team_id"]),
+            "id": ids["ppo_key"],
+            "ppoTeamId": int(ids["ppo_team_id"]),
             "name": name,
             "observationDate": row["observation_date"],
-            "auditEvidenceStatus": row["audit_evidence_status"],
-            "eligibility": {"label": "December Classified candidate", "source": row["companion_source"]},
+            "audit": row,
             "measurements": measures,
-            "sources": {"rules": row["rules_url"], "productOrBuild": row["product_or_build_url"]},
-            "constraint": {"text": note[0], "source": source_url(note[1])} if note else None,
+            "eligibility": {"source": row["companion_source"], "status": row["effective_eligibility"]},
+            "sources": {
+                "rules": row["rules_url"],
+                "productOrBuild": row["product_or_build_url"],
+                "additional": [url.strip() for url in row["additional_sources"].split("|") if url.strip()],
+            },
         })
     return {
-        "schemaVersion": 1,
+        "schemaVersion": 2,
         "datasetVersion": "1.0.0",
         "researchVersion": "DMCC v1.0.0",
         "provenance": {
+            "auditFile": audit_path.name,
+            "auditSha256": hashlib.sha256(audit_path.read_bytes()).hexdigest(),
+            "auditRowCount": len(audit),
             "branch": "research/dmcc-ppo-final",
             "commit": SOURCE,
             "reference": source_url(REFERENCE),
-            "evidence": source_url(EVIDENCE),
             "method": source_url(GATE),
             "findings": source_url("retrospective/FINAL_REVIEW.md"),
         },
@@ -105,9 +116,12 @@ def dataset():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--audit", type=Path, help="regenerate the dataset from the original audit CSV")
     parser.add_argument("--check", action="store_true", help="verify committed outputs")
     args = parser.parse_args()
-    raw = json.dumps(dataset(), ensure_ascii=False, indent=2)
+    dataset_file = HERE / "dmcc-v1.0.0.json"
+    raw = (json.dumps(dataset(args.audit), ensure_ascii=False, indent=2) if args.audit
+           else dataset_file.read_text().rstrip("\n"))
     html = (HERE / "page.html").read_text()
     for token, content in {
         "STYLE": (HERE / "styles.css").read_text(),

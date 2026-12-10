@@ -3,9 +3,9 @@
 const data = JSON.parse(document.querySelector("#dmcc-data").textContent);
 const units = { retail: "Retail products", models: "Physical models" };
 const evidence = {
-  documented_point: ["Documented point", "The released reference reports a point supported by documented evidence in the audit scope."],
-  conditional_point: ["Conditional point", "The released reference reports a point that depends on product, rules or assembly assumptions."],
-  conditional_lower_bound: ["Conditional lower bound", "A floor applies within the stated scope. The reference may withhold its numerical value."],
+  documented_point: ["Documented point", "The original audit reports a point supported by documented evidence in the audit scope."],
+  conditional_point: ["Conditional point", "The original audit reports a point that depends on product, rules or assembly assumptions."],
+  conditional_lower_bound: ["Conditional lower bound", "A floor applies within the stated scope. The team profile describes the assumptions behind the floor."],
   unresolved: ["Unresolved", "The source does not supply a usable estimate or a numerical bound."],
 };
 const phases = { baseline: "Baseline", additional: "Additional", coverage: "Coverage total" };
@@ -30,18 +30,22 @@ function node(tag, content, className) {
 
 function link(title, url) {
   const element = node("a", title);
-  element.href = url;
+  const target = new URL(url, location.href);
+  if (target.protocol === "https:") element.href = target.href;
   return element;
 }
 
 function hasUnresolved(measure) {
-  return measure.value === null && measure.lowerBound === undefined;
+  return measure.value === null && measure.lowerBound === null && measure.upperBound === null;
 }
 
 function fillMeasurement(cell, measure, phase, scale) {
   let text = "Unresolved";
   if (measure.value !== null) text = measure.value.toLocaleString("en");
-  else if (measure.lowerBound !== undefined) text = `≥${measure.lowerBound}`;
+  else if (measure.lowerBound !== null && measure.upperBound !== null) {
+    text = `${measure.lowerBound}–${measure.upperBound}`;
+  } else if (measure.lowerBound !== null) text = `≥${measure.lowerBound}`;
+  else if (measure.upperBound !== null) text = `≤${measure.upperBound}`;
   cell.append(node("span", text, measure.value === null ? "number uncertain" : "number"));
   const label = evidence[measure.status][0];
   const scope = measure.scope ? ` · ${measure.scope.toLowerCase()}` : "";
@@ -126,11 +130,11 @@ function showTeam(team) {
   const title = node("h2", team.name);
   title.id = "detail-name";
   details.replaceChildren(title);
-  const tier = reviewPlacement(team);
+  const tier = placement(team);
   if (tier) {
-    const caption = namedBounds.has(team.id)
+    const caption = isBound(team)
       ? "Provisional D placement · Conditional bound under the audit acquisition assumptions. Exact product requirements remain unresolved."
-      : `Tier ${tier} · Provisional placement from released point estimates.`;
+      : `Tier ${tier} · Provisional placement from the original audit.`;
     details.append(node("p", caption, "profile-tier"));
   }
   const table = node("table", undefined, "detail-table");
@@ -152,27 +156,34 @@ function showTeam(team) {
     }
   }
   details.append(table, node("h3", "Product and assembly constraints"));
-  if (team.constraint) {
-    details.append(node("p", team.constraint.text), link("Constraint evidence", team.constraint.source));
-  } else {
-    details.append(node("p", "The selection rules define the legal inventory. The linked product or build source shows the kit contents and available build choices. The released comparison tables provide the counts and evidence labels."));
+  details.append(node("p", team.audit.team_rationale_and_uncertainty));
+  if (team.audit.reconciliation_note) {
+    const qualifications = node("details");
+    qualifications.open = isBound(team);
+    qualifications.append(node("summary", "Audit qualifications"), node("p", team.audit.reconciliation_note));
+    details.append(qualifications);
   }
   details.append(node("h3", "Team sources"));
   const sources = node("ul");
-  for (const [title, url] of [
+  const entries = [
     ["Team selection rules", team.sources.rules],
     ["Product or assembly evidence", team.sources.productOrBuild],
-    ["Audit reference and counts", data.provenance.reference],
-    ["Measurement evidence labels", data.provenance.evidence],
-  ]) {
+    ...team.sources.additional.map(url => [new URL(url).hostname, url]),
+  ];
+  for (const [title, url] of entries) {
+    if (!url) continue;
     const item = node("li");
     item.append(link(title, url));
     sources.append(item);
   }
   details.append(sources, node("h3", "Eligibility context"));
-  const eligibility = node("p", `${team.eligibility.label} · ${team.observationDate}. `);
+  const timing = team.eligibility.status === "effective_event_period_unconfirmed"
+    ? "The effective event period is unconfirmed."
+    : "Application at individual events was unverified.";
+  const eligibility = node("p", `Listed in the December Classified companion · ${team.observationDate}. ${timing} `);
   eligibility.append(link("Tournament companion", team.eligibility.source));
   details.append(eligibility);
+  if (team.audit.competitive_context) details.append(node("p", team.audit.competitive_context));
   dialog.showModal();
   dialog.scrollTop = 0;
 }
@@ -182,7 +193,7 @@ for (const [title, definition] of Object.values(evidence)) {
   guide.append(node("dt", title), node("dd", definition));
 }
 for (const [title, key] of [
-  ["DMCC audit reference", "reference"], ["Measurement evidence labels", "evidence"],
+  ["Retrospective reference and team crosswalk", "reference"],
   ["Distinct coverage method", "method"], ["Final retrospective research notes", "findings"],
 ]) {
   const item = node("li");
@@ -190,7 +201,7 @@ for (const [title, key] of [
   document.querySelector("#source-list").append(item);
 }
 document.querySelector("#revision").textContent =
-  `Dataset ${data.datasetVersion} · Research commit ${data.provenance.commit.slice(0, 12)}`;
+  `Source: ${data.provenance.auditFile} · ${data.teams.length} Classified candidates from ${data.provenance.auditRowCount} audit rows.`;
 
 form.addEventListener("submit", event => event.preventDefault());
 form.addEventListener("input", event => {
@@ -207,18 +218,12 @@ const tierDescriptions = {
   C: "Two extra retail products",
   D: "Three or more extra retail products",
 };
-const namedBounds = new Set(["angel_of_death", "blades_of_khaine", "inquisitorial_agent"]);
+function isBound(team) {
+  return team.audit.tier_bound === "D_if_bound_holds";
+}
 
-function reviewPlacement(team) {
-  if (namedBounds.has(team.id)) return "D";
-  const { retail, models } = team.measurements;
-  const products = retail.additional.value;
-  if (products === null) return null;
-  if (products === 0) {
-    if (models.additional.value === null) return null;
-    return models.additional.value === 0 ? "S" : "A";
-  }
-  return products === 1 ? "B" : products === 2 ? "C" : "D";
+function placement(team) {
+  return isBound(team) ? "D" : team.audit.provisional_tier;
 }
 
 const monograms = {
@@ -238,7 +243,7 @@ for (const [tier, description] of Object.entries(tierDescriptions)) {
   const body = node("div", undefined, "tier-body");
   body.append(node("p", description, "tier-description"));
   const tiles = node("ul", undefined, "tiles");
-  for (const team of orderedTeams.filter(team => reviewPlacement(team) === tier)) {
+  for (const team of orderedTeams.filter(team => placement(team) === tier)) {
     const item = node("li");
     const button = node("button", undefined, "team-tile");
     button.type = "button";
@@ -248,7 +253,7 @@ for (const [tier, description] of Object.entries(tierDescriptions)) {
     badge.setAttribute("aria-hidden", "true");
     badge.style.setProperty("--hue", (team.ppoTeamId * 137.5) % 360);
     const label = node("span", team.name, "tile-name");
-    if (namedBounds.has(team.id)) {
+    if (isBound(team)) {
       label.append(node("sup", "†"));
       button.setAttribute("aria-label", `${team.name}, conditional D-tier bound`);
     }
