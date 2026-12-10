@@ -132,7 +132,7 @@ function explorer(snapshot) {
     const projected = horizon ? "About " + horizon + " months projected eligibility" : "Expected outgoing";
     const scenario = new URLSearchParams({ team: name, horizon: String(horizon) });
     $("detailbody").innerHTML = `
-      <p class="eyebrow">Provisional build classification · ${escape(evidence.confidence)} confidence</p>
+      <p class="eyebrow">Historical v0.6 team profile · ${escape(evidence.confidence)} confidence</p>
       <h2 id="detailtitle">${escape(name)}</h2>
       <p>${tierTag(team.buildTier)} <strong>${escape(buildTiers[team.buildTier].title)}</strong></p>
       <p>${escape(team.rationale)}</p>
@@ -231,9 +231,9 @@ function explorer(snapshot) {
     resetFilters("active");
     showView("tiers");
   });
-  $("export").addEventListener("click", () => exportTeams(filtered(), "kill_team_build_tiers.csv"));
-  $("rexport").addEventListener("click", () => exportTeams(renderResults(), "kill_team_worlds_results.csv"));
-  $("sexport").addEventListener("click", () => exportTeams(teams, "kill_team_armageddon_outlook.csv"));
+  $("export").addEventListener("click", () => exportTeams(filtered(), "kill_team_build_tiers_v0.6.csv"));
+  $("rexport").addEventListener("click", () => exportTeams(renderResults(), "kill_team_worlds_results_v0.6.csv"));
+  $("sexport").addEventListener("click", () => exportTeams(teams, "kill_team_armageddon_outlook_v0.6.csv"));
   renderTiers();
   renderResults();
   $("research").hidden = false;

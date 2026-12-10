@@ -50,8 +50,9 @@ async function populate(page, values) {
   for (const [id, value] of Object.entries(values)) await page.locator("#" + id).fill(String(value));
 }
 
-async function downloadText(page, name) {
+async function downloadText(page, name, expectedFilename) {
   const [download] = await Promise.all([page.waitForEvent("download"), button(page, name).click()]);
+  if (expectedFilename) assert.equal(download.suggestedFilename(), expectedFilename);
   const stream = await download.createReadStream();
   const chunks = [];
   for await (const chunk of stream) chunks.push(chunk);
@@ -218,6 +219,18 @@ test("research filters, profiles, CSV exports and calculator scenarios preserve 
     await page.goto(research.href);
     await researchReady(page);
     await page.getByText("Exploratory research preview · December 2026", { exact: true }).waitFor();
+    await heading(page, "Research update · v0.7").waitFor();
+    await heading(page, "Historical explorer · v0.6").waitFor();
+    assert.ok(await page.locator("#update-title").evaluate(el =>
+      Boolean(el.compareDocumentPosition(document.querySelector("#historical-title")) & Node.DOCUMENT_POSITION_FOLLOWING)));
+    const audit = page.getByRole("region", { name: "DMCC audit medians and denominators" });
+    assert.deepEqual(await audit.locator("tbody tr").evaluateAll(rows =>
+      rows.map(row => Array.from(row.cells, cell => cell.textContent))), [
+      ["Baseline retail products", "1", "26 of 26"],
+      ["Additional retail products", "1", "23 of 26"],
+      ["Baseline physical models", "8.5", "26 of 26"],
+      ["Additional physical models", "2", "25 of 26"],
+    ]);
     await page.getByLabel("Study frame").selectOption("worlds");
     assert.equal(await page.locator("#tierlist button").count(), 33);
     await page.getByLabel("Study frame").selectOption("out");
@@ -228,7 +241,7 @@ test("research filters, profiles, CSV exports and calculator scenarios preserve 
     await button(page, "Reset").click();
     await page.locator("#search").fill("Deathwatch");
     assert.equal(await page.locator("#tierlist button").count(), 1);
-    const filtered = await downloadText(page, "Download displayed teams (CSV)");
+    const filtered = await downloadText(page, "Download displayed teams (CSV)", "kill_team_build_tiers_v0.6.csv");
     assert.equal(filtered.split("\r\n").length, 2);
     assert.match(filtered, /"Deathwatch","D","Moderate"/);
     assert.match(filtered, /"2026-12-08","deathwatch"/);
@@ -238,12 +251,12 @@ test("research filters, profiles, CSV exports and calculator scenarios preserve 
     assert.deepEqual(await Promise.all(["entrants", "represented", "qualifiers"].map(id => page.locator("#" + id).textContent())), ["296", "33", "32"]);
     await page.getByLabel("Sort results").selectOption("name");
     assert.equal(await page.locator("#resultsbody button").first().textContent(), "Angels of Death");
-    assert.equal((await downloadText(page, "Download results CSV")).split("\r\n").length, 34);
+    assert.equal((await downloadText(page, "Download results CSV", "kill_team_worlds_results_v0.6.csv")).split("\r\n").length, 34);
 
     await button(page, "Armageddon outlook").click();
     assert.deepEqual(await Promise.all(["eligible", "outgoing", "announced"].map(id => page.locator("#" + id).textContent())), ["28", "8", "2"]);
     await page.getByText(/pre-release snapshot recorded a scheduled 19 December launch/).waitFor();
-    const outlook = await downloadText(page, "Download season dataset (CSV)");
+    const outlook = await downloadText(page, "Download season dataset (CSV)", "kill_team_armageddon_outlook_v0.6.csv");
     assert.equal(outlook.split("\r\n").length, 37);
     assert.match(outlook, /"Ork Nobz Mob","D","Low"/);
 
@@ -300,6 +313,7 @@ test("mobile resources, views, dialog and comparison reflow at 320 CSS pixels", 
 
     await page.goto(research.href);
     await researchReady(page);
+    await heading(page, "Research update · v0.7").waitFor();
     await accessibleLayout(page);
     await button(page, "Competitive results").tap();
     assert.equal(await page.evaluate(() => document.activeElement.id), "results-title");
