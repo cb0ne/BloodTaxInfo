@@ -1,3 +1,4 @@
+const { createHash } = require("node:crypto");
 const assert = require("node:assert/strict");
 const { before, after, test } = require("node:test");
 const { chromium } = require("playwright");
@@ -7,6 +8,8 @@ const snapshot = require("../research/cost-of-keeping-up/snapshot-v0.6.json");
 const root = new URL(process.env.ATLAS_URL || "http://127.0.0.1:3000/");
 const calculator = new URL("tools/modelling-burden/", root);
 const research = new URL("research/cost-of-keeping-up/", root);
+const archive = new URL("archive/", research);
+const preview = new URL("preview/", research);
 const fixture = {
   months: 12, base: 80, extra: 20, tools: 10, commission: 30, other: 5, creativecash: 5,
   assembly: 4, paint: 8, extrahrs: 2, modify: 1, creativehrs: 3,
@@ -38,7 +41,7 @@ async function calculatorReady(page) {
   await heading(page, "Your estimate").waitFor();
 }
 
-async function researchReady(page) {
+async function archiveReady(page) {
   await heading(page, "Competitive flexibility burden").waitFor();
 }
 
@@ -69,7 +72,7 @@ test("landing page links reach both standalone resources and existing Atlas and 
     await page.getByRole("link", { name: "Hobby Hazard Atlas", exact: true }).click();
     await page.getByRole("link", { name: "The Cost of Keeping Up (research preview)" }).click();
     assert.equal(page.url(), research.href);
-    await researchReady(page);
+    await heading(page, "Material flexibility tier rankings").waitFor();
     await page.goto(new URL("#A01", root).href);
     await page.getByRole("link", { name: "Try a 30-second bench check" }).click();
     await heading(page, "Build Companion").waitFor();
@@ -216,8 +219,8 @@ test("frozen research records preserve population, dates, missingness and source
 
 test("research filters, profiles, CSV exports and calculator scenarios preserve the historical boundary", async () => {
   await withPage(async page => {
-    await page.goto(research.href);
-    await researchReady(page);
+    await page.goto(archive.href);
+    await archiveReady(page);
     await page.getByText("Exploratory research preview · December 2026", { exact: true }).waitFor();
     await heading(page, "Research update · v0.7").waitFor();
     await heading(page, "Historical explorer · v0.6").waitFor();
@@ -311,8 +314,8 @@ test("mobile resources, views, dialog and comparison reflow at 320 CSS pixels", 
     await page.addStyleTag({ content: "html { font-size: 200%; }" });
     await accessibleLayout(page);
 
-    await page.goto(research.href);
-    await researchReady(page);
+    await page.goto(archive.href);
+    await archiveReady(page);
     await heading(page, "Research update · v0.7").waitFor();
     await accessibleLayout(page);
     await button(page, "Competitive results").tap();
@@ -325,4 +328,54 @@ test("mobile resources, views, dialog and comparison reflow at 320 CSS pixels", 
     await page.keyboard.press("Escape");
     assert.equal(await page.evaluate(() => document.activeElement.textContent), "Deathwatch");
   }, { viewport: { width: 320, height: 740 }, isMobile: true, hasTouch: true });
+});
+
+test("promoted research keeps the approved tier data, archive links and preview redirect", async () => {
+  await withPage(async page => {
+    await page.goto(preview.href);
+    await page.waitForURL(research.href);
+    await heading(page, "Material flexibility tier rankings").waitFor();
+    assert.equal(await page.locator('meta[name="robots"]').count(), 0);
+    assert.equal(await page.getByText("Exploratory research · Kill Team · DMCC v1.0.0", { exact: true }).count(), 1);
+    assert.equal(await page.locator("#feedback ol li").count(), 3);
+    assert.equal(await page.locator("#overlay").count(), 0);
+    assert.deepEqual(JSON.parse(await page.locator("#presentation-data").textContent()), { photos: {} });
+
+    const dataset = await page.locator("#dmcc-data").textContent();
+    assert.equal(createHash("sha256").update(dataset).digest("hex"), "656494af34b9858fb7fbcd3a449ffdd868b5f76f55fa5f4b6d1dc6e567b64400");
+    const placements = await page.locator(".tier-row").evaluateAll(rows =>
+      rows.map(row => [row.dataset.tier, row.querySelectorAll(".team-tile").length]));
+    assert.deepEqual(placements, [["S", 8], ["A", 1], ["B", 10], ["C", 2], ["D", 5]]);
+    assert.equal(await page.locator('[data-tier="D"] sup').count(), 3);
+
+    for (const width of [1440, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      await accessibleLayout(page);
+      const tile = page.getByRole("button", { name: /Blades of Khaine/ });
+      await tile.focus();
+      await page.keyboard.press("Enter");
+      const dialog = page.getByRole("dialog", { name: "Blades of Khaine" });
+      await dialog.waitFor();
+      assert.match(await dialog.innerText(), /≥12.*≥13.*≥21/s);
+      await accessibleLayout(page);
+      await page.keyboard.press("Escape");
+      assert.equal(await tile.evaluate(el => el === document.activeElement), true);
+    }
+
+    const selectors = [
+      ["Blood Tax homepage", root],
+      ["Modelling Burden Calculator", calculator],
+      ["Research archive · v0.7 and v0.6", archive],
+    ];
+    for (const [name, target] of selectors) {
+      const url = await page.getByRole("link", { name, exact: true }).evaluate(link => link.href);
+      assert.equal(url, target.href);
+      assert.equal((await page.request.get(url)).status(), 200);
+    }
+    await page.getByRole("link", { name: "Research archive · v0.7 and v0.6" }).click();
+    await archiveReady(page);
+    await heading(page, "Historical explorer · v0.6").waitFor();
+    await page.getByRole("link", { name: "Current DMCC explorer" }).click();
+    await page.waitForURL(research.href);
+  });
 });

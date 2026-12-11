@@ -6,7 +6,7 @@ const format = (value, digits = 1) => value == null ? "—" : value.toFixed(digi
 const total = (records, key) => records.reduce((sum, record) => sum + (record[key] ?? 0), 0);
 const percent = (part, whole) => whole ? format(100 * part / whole) + "%" : "—";
 const byName = (a, b) => a.name.localeCompare(b.name);
-const calculator = "../../tools/modelling-burden/";
+const calculator = new URL("../../tools/modelling-burden/", import.meta.url).href;
 
 function sourceLink(label, url) {
   const link = document.createElement("a");
@@ -241,7 +241,7 @@ function explorer(snapshot) {
 }
 
 try {
-  const response = await fetch("./snapshot-v0.6.json");
+  const response = await fetch(new URL("./snapshot-v0.6.json", import.meta.url));
   if (!response.ok) throw new Error("Research data unavailable");
   explorer(await response.json());
 } catch {
