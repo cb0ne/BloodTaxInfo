@@ -1,0 +1,3712 @@
+<!doctype html>
+<!-- Staging build from prototype commit 8834854cbcb7c7bea06f08ddcc42e93f93f7decf. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare retail products and physical models across 26 Kill Team Classified candidates using DMCC v1.0.0.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>The Cost of Keeping Up · Development preview</title>
+  <style>:root {
+  color-scheme: light;
+  --ink: #22251f;
+  --muted: #545a50;
+  --paper: #f7f7f1;
+  --surface: #fff;
+  --rule: #d9ddd2;
+  --base: #3d6654;
+  --extra: #af5a35;
+  --focus: #215cb4;
+  font-family: system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.wrap { width: min(100% - 3rem, 1152px); margin-inline: auto; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+a { color: #285747; text-underline-offset: .2em; }
+p { line-height: 1.6; margin: 0; }
+h1, h2, h3 { margin: 0; }
+h1, .section-heading h2, dialog h2 { font-family: Georgia, serif; font-weight: 500; letter-spacing: -.045em; }
+.site-header { background: #fff; border-bottom: 1px solid var(--rule); }
+.masthead { display: flex; justify-content: space-between; gap: 1rem; align-items: center; min-height: 64px; }
+.brand { display: flex; gap: .7rem; align-items: center; font-weight: 720; }
+.mark { width: 20px; height: 20px; background: linear-gradient(90deg, var(--base) 48%, transparent 48% 57%, var(--extra) 57%); border-radius: 2px; flex-shrink: 0; }
+nav { display: flex; gap: 1.4rem; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .85rem; font-weight: 650; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.hero { background: #e9eee4; border-bottom: 1px solid #d3ddcf; }
+.eyebrow { font-size: .73rem; font-weight: 750; text-transform: uppercase; letter-spacing: .13em; color: #3c5c4e; }
+h1 { font-size: clamp(3rem, 7vw, 6.5rem); line-height: .95; margin: .7rem 0 1.1rem; }
+.intro { max-width: 37ch; font-size: clamp(1rem, 1.6vw, 1.22rem); }
+.base { background: var(--base); }
+.extra { background: var(--extra); }
+.explorer, .methodology { padding-block: 2.6rem 0; scroll-margin-top: 1rem; }
+.section-heading { margin-bottom: 1rem; }
+.section-heading h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; }
+.section-heading p { margin-top: .4rem; }
+.panel { border: 1px solid var(--rule); background: var(--surface); border-radius: 12px; }
+#controls { display: flex; align-items: end; flex-wrap: wrap; gap: 1rem 1.7rem; padding: 1.15rem; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend, .filters label { padding: 0; font-size: .8rem; font-weight: 720; }
+.segmented { display: flex; margin-top: .42rem; border: 1px solid #a5aea2; border-radius: 7px; padding: 3px; background: var(--paper); }
+.segmented label { position: relative; }
+.segmented input { position: absolute; opacity: 0; }
+.segmented span { min-height: 44px; display: grid; place-items: center; border-radius: 4px; padding: .45rem .8rem; cursor: pointer; font-size: .89rem; font-weight: 660; text-align: center; }
+.segmented input:checked + span { background: #315446; color: white; }
+.segmented input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.filters { display: flex; gap: .8rem; flex: 1; flex-wrap: wrap; }
+.filters label { display: grid; gap: .42rem; flex: 1 1 155px; }
+.filters label.search { flex-grow: 1.3; }
+input[type=search], select { width: 100%; min-width: 0; min-height: 44px; border: 1px solid #a5aea2; border-radius: 6px; padding: .52rem .65rem; color: var(--ink); background: white; font: inherit; font-size: .9rem; font-weight: 450; }
+.panel-meta { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: .8rem; padding: 0 1.15rem .7rem; font-size: .81rem; }
+#results { font-weight: 720; color: var(--ink); }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+thead { background: #eef1ea; }
+th, td { text-align: left; vertical-align: top; padding: .76rem 1rem; border-block-start: 1px solid var(--rule); overflow-wrap: anywhere; }
+thead th { font-size: .8rem; color: #37483e; }
+th[scope=row] { width: 28%; }
+thead th:first-child { width: 28%; }
+tr:nth-child(even) { background: #fafbf8; }
+.team-button { cursor: pointer; text-align: left; padding: .15rem 0; min-height: 44px; background: none; border: 0; color: #245442; font: inherit; font-weight: 730; text-decoration: underline; text-decoration-color: #829d90; text-underline-offset: .24em; }
+.team-button:hover { text-decoration-thickness: 2px; }
+.dot { display: inline-block; width: .55rem; height: .55rem; border-radius: 100%; margin-right: .38rem; }
+.number { display: block; font-size: 1.26rem; line-height: 1.13; font-weight: 750; font-variant-numeric: tabular-nums; }
+.uncertain { font-size: 1rem; }
+.evidence, .missing-note { display: block; font-size: .74rem; margin-top: .24rem; line-height: 1.3; color: #4c554d; }
+.conditional_point, .conditional_lower_bound { color: #8c4429; }
+.track { display: block; width: 100%; background: #e8ebe5; height: 5px; border-radius: 4px; margin-top: .5rem; }
+.track span { display: block; height: inherit; border-radius: inherit; }
+.table-note, .empty { padding: .85rem 1.15rem; font-size: .82rem; }
+.table-note { border-top: 1px solid var(--rule); }
+.methodology { margin-bottom: 3rem; }
+details { border-top: 1px solid var(--rule); padding: .8rem 0; max-width: 78ch; }
+summary { font-weight: 720; cursor: pointer; }
+details p, details dl { margin: .7rem 0 0; }
+dt { font-weight: 720; margin-top: .6rem; }
+dd { margin: .2rem 0 0; }
+footer { padding-block: 1.3rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .85rem; }
+dialog { width: min(43rem, calc(100% - 1rem)); max-height: calc(100% - 1rem); border: 1px solid var(--rule); border-radius: 12px; padding: 1.2rem; color: var(--ink); }
+dialog::backdrop { background: #18271f9c; }
+.dialog-top { display: flex; justify-content: space-between; align-items: center; gap: .7rem; }
+.close { min-height: 44px; background: var(--paper); color: var(--ink); border: 1px solid #a5aea2; border-radius: 6px; padding-inline: .65rem; cursor: pointer; }
+dialog h2 { font-size: clamp(1.8rem, 6vw, 3rem); margin: .3rem 0 1rem; }
+dialog h3 { font-size: 1rem; margin: 1.2rem 0 .44rem; }
+dialog ul, details ul { padding-left: 1.25rem; line-height: 1.65; }
+dialog p + a { display: inline-block; margin-top: .4rem; }
+.skip { position: absolute; background: white; padding: .7rem; transform: translateY(-110%); z-index: 1; }
+.skip:focus { transform: translateY(0); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 700px) {
+  .wrap { width: calc(100% - 1.5rem); }
+  .masthead { flex-wrap: wrap; gap: 0 .6rem; padding-top: .55rem; }
+  .explorer, .methodology { padding-top: 1.8rem; }
+  #controls { align-items: stretch; flex-direction: column; padding: .75rem; }
+  .segmented label { flex: 1; }
+  .filters label { flex: 1 1 130px; }
+  .filters label.search { flex-basis: 100%; }
+  .panel-meta { padding-inline: .75rem; }
+  th, td { padding: .58rem .35rem; }
+  thead th:first-child { width: 29%; }
+  .dot { display: none; }
+  .team-button { font-size: .88rem; }
+  .evidence, .missing-note { font-size: .7rem; }
+  .number { font-size: 1.08rem; }
+  .uncertain { font-size: .8rem; }
+  dialog { padding: .8rem; }
+  .detail-table thead th:first-child { width: 32%; }
+  .detail-table th[scope=row] { font-size: .82rem; }
+  .detail-table thead th { font-size: .74rem; }
+}
+
+/* Tier board */
+:root { --paper: #f3f0e7; --ink: #222420; }
+.site-header { background: #222622; color: #fffdf4; border-bottom-color: #444c43; }
+.site-header nav a { color: #f3efe3; }
+.hero { background: #292e28; color: #fffdf4; border-bottom: 4px solid #ad704f; padding-block: clamp(1.3rem, 3.5vw, 3rem); }
+.hero .eyebrow { color: #c1cfbb; }
+.hero h1 { font-size: clamp(2.5rem, 6vw, 5rem); margin: .45rem 0 .7rem; }
+.hero .intro { max-width: 68ch; font-size: 1rem; color: #eee9dd; }
+#tier-board { display: grid; gap: .47rem; padding: .55rem; border-radius: .65rem; background: #222622; }
+.tier-row { display: grid; grid-template-columns: 5.4rem minmax(0, 1fr); gap: .47rem; }
+.tier-row[data-tier=S] { --tier: #a6bf83; }
+.tier-row[data-tier=A] { --tier: #ced290; }
+.tier-row[data-tier=B] { --tier: #e6cb86; }
+.tier-row[data-tier=C] { --tier: #e6aa78; }
+.tier-row[data-tier=D] { --tier: #d78f83; }
+.tier-letter { display: grid; place-items: center; border-radius: .3rem; background: var(--tier); color: #262522; font: 700 clamp(2rem, 5vw, 3.4rem)/1 Georgia, serif; }
+.tier-body { background: #303630; border-radius: .3rem; padding: .56rem .63rem .63rem; }
+.tier-description { color: #e4e8df; font-size: .79rem; font-weight: 650; margin: 0 0 .43rem; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 138px), 1fr)); margin: 0; padding: 0; gap: .35rem; list-style: none; }
+.tiles li { display: flex; }
+.team-tile { display: flex; align-items: center; gap: .35rem; width: 100%; min-height: 55px; border: 1px solid #686e63; background: #202420; border-radius: .25rem; color: #fffcf2; text-align: left; font: 700 .76rem/1.2 system-ui, sans-serif; padding: .26rem .34rem; cursor: pointer; }
+.team-tile:hover { border-color: var(--tier); background: #3e463d; }
+.team-tile:focus-visible, .site-header a:focus-visible { outline-color: #f1cf84; z-index: 1; }
+.tile-name { overflow-wrap: anywhere; }
+.tile-name sup { margin-left: .15em; color: #ffbc89; }
+.tier-note { color: var(--muted); font-size: .86rem; margin-top: .8rem; }
+.baseline-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: .7rem; }
+.baseline-card, .ppo-card { background: #fffdf7; border: 1px solid var(--rule); border-radius: .45rem; padding: .9rem 1rem; }
+.baseline-range { color: var(--base); font: 700 2.2rem/1.4 Georgia, serif; }
+.ppo-card p + p { margin-top: .55rem; }
+.profile-tier { border-left: 3px solid #ad704f; margin: 0 0 .85rem; padding-left: .6rem; font-size: .88rem; }
+#comparison { max-width: none; }
+#comparison .panel { margin-top: .65rem; }
+@media (max-width: 700px) {
+  .masthead nav { gap: 0 .8rem; flex-wrap: wrap; }
+  .masthead nav a { font-size: .78rem; }
+  .tier-row { grid-template-columns: 2.3rem minmax(0, 1fr); gap: .29rem; }
+  #tier-board { gap: .29rem; padding: .3rem; }
+  .tier-body { padding: .4rem; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .team-tile { min-height: 57px; }
+}
+
+/* Blood Tax research masthead and miniature roster */
+.brand { letter-spacing: .1em; white-space: nowrap; font-size: .88rem; }
+.brand small { font-size: .67rem; color: #d2c6ac; margin-left: .25rem; }
+.mark { width: .62rem; height: 1.18rem; border-radius: 0; background: #d98269; transform: skew(-12deg); }
+.masthead { min-height: 51px; }
+.hero { padding-block: .8rem 1rem; border-bottom-width: 2px; }
+.hero h1 { font-size: clamp(2.1rem, 5vw, 4.25rem); margin: .15rem 0 .35rem; }
+.hero .intro { max-width: 75ch; }
+#tiers { padding-top: 1.15rem; }
+#tiers .section-heading h2 { font-size: clamp(1.55rem, 3vw, 2.45rem); }
+#tiers .section-heading { margin-bottom: .6rem; }
+.overlay { margin-bottom: .65rem; }
+.overlay-switch { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; font-size: .88rem; font-weight: 700; cursor: pointer; }
+.overlay-switch input { width: 1.12rem; height: 1.12rem; accent-color: #315446; }
+#overlay-options { background: #fffdf7; border: 1px solid var(--rule); border-radius: .4rem; padding: .6rem .7rem; font-size: .82rem; }
+.overlay-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .55rem; margin-bottom: .4rem; }
+.overlay-fields label { font-weight: 700; display: grid; gap: .2rem; }
+#overlay-status { font-weight: 650; }
+
+.team-tile { display: grid; grid-template-columns: 3.1rem 1fr; align-items: center; gap: .15rem .42rem; min-height: 66px; padding: .24rem; }
+.tile-portrait {
+  position: relative; isolation: isolate; display: block; grid-row: span 2; width: 3.1rem; height: 3.15rem;
+  overflow: hidden; border-radius: .21rem; border: 1px solid hsl(var(--hue) 28% 51%);
+  background: radial-gradient(ellipse at 52% 35%, hsl(var(--hue) 31% 42%), hsl(var(--hue) 25% 17%) 79%);
+}
+.tile-portrait::before {
+  content: ""; position: absolute; inset: .15rem .25rem .3rem;
+  background: linear-gradient(145deg, hsl(var(--hue) 37% 75%), hsl(var(--hue) 39% 31%) 54%, #151713 90%);
+  clip-path: polygon(38% 11%, 62% 11%, 68% 33%, 86% 41%, 90% 63%, 75% 72%, 65% 70%, 75% 92%, 24% 92%, 33% 66%, 13% 72%, 6% 61%, 15% 42%, 32% 34%);
+}
+.tile-portrait[data-shape=armour]::before {
+  clip-path: polygon(38% 12%, 64% 12%, 70% 31%, 89% 31%, 99% 57%, 88% 76%, 74% 69%, 85% 94%, 15% 94%, 25% 70%, 9% 75%, 1% 56%, 10% 31%, 31% 30%);
+}
+.tile-portrait[data-shape=machine]::before {
+  clip-path: polygon(18% 18%, 36% 18%, 45% 4%, 57% 4%, 67% 20%, 83% 14%, 99% 42%, 89% 64%, 74% 68%, 91% 91%, 63% 91%, 49% 76%, 40% 91%, 12% 91%, 24% 66%, 5% 59%, 0% 43%);
+}
+.tile-portrait[data-shape=creature]::before {
+  clip-path: polygon(32% 6%, 49% 21%, 69% 5%, 65% 36%, 95% 25%, 80% 54%, 94% 77%, 69% 65%, 78% 94%, 19% 94%, 32% 63%, 5% 76%, 18% 52%, 3% 22%, 38% 35%);
+}
+.tile-portrait::after {
+  content: ""; position: absolute; inset: auto .27rem .24rem; height: .39rem;
+  border: 1px solid hsl(var(--hue) 25% 54%); border-radius: 50%; background: #151713; z-index: -1;
+}
+.portrait-code { position: absolute; left: .1rem; bottom: .03rem; font: 700 .56rem/1.2 system-ui, sans-serif; letter-spacing: .04em; color: #fffdf4; text-shadow: 0 1px 2px #000; }
+.tile-portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tile-rate { grid-column: 2; align-self: start; color: #e7d0bd; font-size: .68rem; }
+.tile-rate.available { color: #e1edba; font-size: .81rem; font-variant-numeric: tabular-nums; }
+.tile-rate[hidden] { display: none; }
+.tiles { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
+.tier-body { padding-block: .37rem .48rem; }
+.tier-note + .tier-note, .photo-credit, #ppo-screen { margin-top: .7rem; }
+@media (max-width: 700px) {
+  .masthead { padding-top: .48rem; }
+  .masthead nav a { min-height: 39px; }
+  .hero { padding-block: .62rem .75rem; }
+  .hero .intro { font-size: .9rem; line-height: 1.4; }
+  .overlay-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .team-tile { grid-template-columns: 2.1rem 1fr; }
+  .tile-portrait { width: 2.1rem; height: 2.65rem; }
+}
+.team-tile .tile-name { grid-row: span 2; }
+
+.preview-notice { background: #ffebb7; border-bottom: 2px solid #a86a34; color: #332515; padding-block: .6rem; }
+.preview-notice .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .25rem 1rem; }
+.preview-notice a { display: inline-flex; align-items: center; min-height: 44px; }
+#feedback { scroll-margin-top: 1rem; padding-block: 1.6rem 2rem; }
+#feedback ol { padding-inline-start: 1.5rem; line-height: 1.6; }
+</style>
+</head>
+<body>
+  <a class="skip" href="#tiers">Skip to tier rankings</a>
+  <header class="site-header">
+    <div class="wrap masthead">
+      <div class="brand"><span class="mark" aria-hidden="true"></span> <span>BLOOD TAX <small>RESEARCH</small></span></div>
+      <nav aria-label="Research sections">
+        <a href="#tiers">Tier rankings</a><a href="#getting-in">Getting in</a><a href="#outcomes">PPO evidence</a><a href="#method">Methods &amp; data</a>
+      </nav>
+    </div>
+  </header>
+
+  <aside class="preview-notice" aria-label="Development preview">
+    <div class="wrap"><strong>Development preview — seeking hobbyist feedback</strong><a href="#feedback">Try the review tasks</a></div>
+  </aside>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap">
+        <p class="eyebrow">Kill Team · DMCC v1.0.0</p>
+        <h1 id="title">The Cost of Keeping Up</h1>
+        <p class="intro">A Kill Team tier list for the extra kits and figures needed to cover distinct legal builds.</p>
+      </div>
+    </section>
+
+    <section class="wrap explorer" id="tiers" aria-labelledby="tier-title">
+      <div class="section-heading">
+        <h2 id="tier-title">Material flexibility tier rankings</h2>
+        <p>26 December Classified candidates · Select a team to see its build and evidence.</p>
+      </div>
+
+      <div id="tier-board"></div>
+      <p class="tier-note"><strong>† Conditional bound.</strong> The three marked D placements depend on the named acquisition routes in their team profiles. The other 23 are provisional points, some conditional on specific assumptions.</p>
+    </section>
+
+    <section class="wrap explorer" id="getting-in" aria-labelledby="baseline-title">
+      <div class="section-heading"><h2 id="baseline-title">Getting in</h2><p>Baseline requirements count what it takes to field one legal inventory. The tiers use incremental requirements beyond that baseline to cover distinct legal builds.</p></div>
+      <div id="baseline-cards" class="baseline-cards"></div>
+      <p class="tier-note"><a href="#method" id="open-table">See all baseline and coverage measurements</a></p>
+    </section>
+
+    <section class="wrap explorer" id="outcomes" aria-labelledby="ppo-title">
+      <div class="section-heading"><h2 id="ppo-title">Competitive outcomes</h2></div>
+      <p>The competitive overlay is unavailable in this preview while redistribution approval is pending.</p>
+      <p><a href="https://www.pretentiousplasticops.com/stats/rankings">Pretentious Plastic Ops rankings, developed by Eric Basham</a></p>
+    </section>
+
+    <section class="wrap methodology" id="method" aria-labelledby="method-title">
+      <div class="section-heading"><h2 id="method-title">Research methods &amp; data</h2></div>
+      <details id="comparison">
+        <summary>Advanced data view</summary>
+      <div class="panel">
+        <form id="controls">
+          <fieldset>
+            <legend>Compare by</legend>
+            <div class="segmented">
+              <label><input type="radio" name="unit" value="retail" checked><span>Retail products</span></label>
+              <label><input type="radio" name="unit" value="models"><span>Physical models</span></label>
+            </div>
+          </fieldset>
+          <div class="filters">
+            <label class="search">Find a team<input type="search" name="team" placeholder="Search team name" autocomplete="off"></label>
+            <label>Sort by<select name="sort">
+              <option value="name">Team name (A–Z)</option>
+              <option value="baseline-desc">Baseline (most first)</option>
+              <option value="baseline-asc">Baseline (fewest first)</option>
+              <option value="additional-desc">Additional (most first)</option>
+              <option value="additional-asc">Additional (fewest first)</option>
+            </select></label>
+            <label>Evidence status<select name="status" aria-describedby="filter-help"></select></label>
+          </div>
+        </form>
+        <div class="panel-meta">
+          <p id="results" role="status"></p>
+          <p id="filter-help">Evidence matches any measure in the selected unit.</p>
+        </div>
+        <div class="table-wrap" role="region" aria-label="Team comparison table" tabindex="0">
+          <table>
+            <caption class="visually-hidden" id="table-caption"></caption>
+            <thead><tr>
+              <th scope="col">Team</th>
+              <th scope="col"><span class="dot base" aria-hidden="true"></span>Baseline</th>
+              <th scope="col"><span class="dot extra" aria-hidden="true"></span>Additional</th>
+              <th scope="col">Coverage total</th>
+            </tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="table-note">Bars share a scale within each unit and show point estimates, including conditional points. Numeric sorts place bounds and unresolved values after points.</p>
+      </div>
+      <noscript><p>Enable JavaScript to compare the 26 teams.</p></noscript>
+      </details>
+      <details open>
+        <summary>What the measures capture</summary>
+        <p>Distinct Material Configuration Coverage (DMCC) estimates requirements for a new entrant using official products, standalone kits where available, and conventional permanent assembly. Retail products count acquisition units. Physical models count assembled figures. Each measure is minimised independently. Coverage totals use the baseline and increment for the same unit. Across units, the estimates can have different product or assembly witnesses.</p>
+        <p>The tiers describe structural material flexibility. They do not rank competitive strength, recommend purchases or classify injury risk. Competitive necessity, personal expenditure, realised modelling labour and injury risk fall outside these measures. Classified eligibility is dated context. Check the relevant event rules for actual eligibility.</p>
+      </details>
+      <details>
+        <summary>How to read evidence</summary>
+        <dl id="evidence-guide"></dl>
+      </details>
+      <details>
+        <summary>Research provenance</summary>
+        <ul id="source-list"></ul>
+        <p id="revision"></p>
+      </details>
+    </section>
+    <section class="wrap" id="feedback" aria-labelledby="feedback-title">
+      <div class="section-heading"><h2 id="feedback-title">Help review the explorer</h2></div>
+      <p>Try these tasks with a team you know, then share what was clear or confusing with the person who invited you to review.</p>
+      <ol>
+        <li>Find your team and explain what its tier says about covering extra builds.</li>
+        <li>Open its profile and find the products and models needed to field one legal team.</li>
+        <li>Open a D-tier team marked † and explain what its conditional bound tells you.</li>
+      </ol>
+      <p>Include your device and the step where you got stuck or hesitated. <a href="../">View the current public research page</a></p>
+    </section>
+  </main>
+  <footer><div class="wrap">Blood Tax Research · DMCC v1.0.0</div></footer>
+
+  <dialog id="team-detail" aria-labelledby="detail-name">
+    <div class="dialog-top">
+      <span class="eyebrow">Team evidence</span>
+      <form method="dialog"><button class="close" aria-label="Close team detail">Close <span aria-hidden="true">×</span></button></form>
+    </div>
+    <div id="detail-content"></div>
+  </dialog>
+
+  <script type="application/json" id="dmcc-data">{
+  "schemaVersion": 2,
+  "datasetVersion": "1.0.0",
+  "researchVersion": "DMCC v1.0.0",
+  "provenance": {
+    "auditFile": "dmcc_audit_v1.0.0.csv",
+    "auditSha256": "837a3f3161c86807c77dcaf884aa9418360e32699d315aba1343a4c7f40dd11e",
+    "auditRowCount": 48,
+    "branch": "research/dmcc-ppo-final",
+    "commit": "5cc39a176891114ba9a8feb5b890d4e538b7fd12",
+    "reference": "https://github.com/cb0ne/BloodTaxInfo/blob/5cc39a176891114ba9a8feb5b890d4e538b7fd12/research_pipeline/retrospective/reference.csv",
+    "method": "https://github.com/cb0ne/BloodTaxInfo/blob/5cc39a176891114ba9a8feb5b890d4e538b7fd12/research_pipeline/calibration/gate3c/REVIEW.md",
+    "findings": "https://github.com/cb0ne/BloodTaxInfo/blob/5cc39a176891114ba9a8feb5b890d4e538b7fd12/research_pipeline/retrospective/FINAL_REVIEW.md"
+  },
+  "teams": [
+    {
+      "id": "angel_of_death",
+      "ppoTeamId": 1,
+      "name": "Angels of Death",
+      "observationDate": "2026-12-09",
+      "audit": {
+        "observation_date": "2026-12-09",
+        "team": "Angels of Death",
+        "classified_2026_companion": "listed",
+        "legal_products": "1",
+        "coverage_products": "6+",
+        "legal_physical_models": "6",
+        "coverage_physical_models": "35",
+        "assessment_status": "Classified: conditional purchase or assembly count",
+        "team_rationale_and_uncertainty": "Selection grid yields nine Assault Sergeant, fifteen Intercessor Sergeant, one Captain, three Intercessor Gunner, three Intercessor Warrior and four fixed non-leader builds. A Starter Set plus at least two Assault Intercessor kits and three Intercessor kits is a body-count route. Paired-arm and holstered-rifle builds still need confirmation before the minimum can be certified.",
+        "rules_url": "https://assets.warhammer-community.com/eng_30-04_kill_team_team_rules_angels_of_death-xqda7gpzoe-zsibu32psi.pdf#page=4",
+        "product_or_build_url": "https://spruesandbrews.com/2024/10/26/kill-team-starter-set-unboxing-review-warhammer-40000/comment-page-1/",
+        "additional_sources": "",
+        "audit_version": "1.0.0",
+        "source_record": "1",
+        "input_sha256": "83eb71b039920cac439528814217bda3942de0a4f2d472ae9336ac827ea2b28e",
+        "companion_listing_verified": "listed",
+        "companion_source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "effective_eligibility": "listed_event_application_unverified",
+        "baseline_retail": "1",
+        "baseline_retail_lo": "1",
+        "baseline_retail_hi": "1",
+        "baseline_retail_status": "conditional_point",
+        "dmcc_retail": "",
+        "dmcc_retail_lo": "6",
+        "dmcc_retail_hi": "",
+        "dmcc_retail_status": "conditional_lower_bound",
+        "baseline_models": "6",
+        "baseline_models_lo": "6",
+        "baseline_models_hi": "6",
+        "baseline_models_status": "conditional_point",
+        "dmcc_models": "35",
+        "dmcc_models_lo": "35",
+        "dmcc_models_hi": "35",
+        "dmcc_models_status": "conditional_point",
+        "increment_retail": "",
+        "increment_retail_lo": "5",
+        "increment_models": "29",
+        "increment_models_lo": "29",
+        "provisional_tier": "",
+        "tier_bound": "D_if_bound_holds",
+        "audit_evidence_status": "bounded_or_partial",
+        "reconciliation_note": "6+ retained as a named-route lower bound, no validated upper. 9+15+1+3+3+4=35 candidate builds. A Starter Set plus two Assault Intercessor and three Intercessor packs is a six-product capacity proposal. Verify legal six-model witness, role-by-role arms/holsters, and scope before certifying feasibility or a global minimum.",
+        "competitive_context": ""
+      },
+      "measurements": {
+        "retail": {
+          "baseline": {
+            "value": 1,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_retail"
+          },
+          "coverage": {
+            "value": null,
+            "status": "conditional_lower_bound",
+            "lowerBound": 6,
+            "upperBound": null,
+            "scope": "Named acquisition route",
+            "origin": "dmcc_retail"
+          },
+          "additional": {
+            "value": null,
+            "status": "conditional_lower_bound",
+            "lowerBound": 5,
+            "upperBound": null,
+            "scope": "Named acquisition route",
+            "origin": "increment_retail"
+          }
+        },
+        "models": {
+          "baseline": {
+            "value": 6,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_models"
+          },
+          "coverage": {
+            "value": 35,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_models"
+          },
+          "additional": {
+            "value": 29,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_models"
+          }
+        }
+      },
+      "eligibility": {
+        "source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "status": "listed_event_application_unverified"
+      },
+      "sources": {
+        "rules": "https://assets.warhammer-community.com/eng_30-04_kill_team_team_rules_angels_of_death-xqda7gpzoe-zsibu32psi.pdf#page=4",
+        "productOrBuild": "https://spruesandbrews.com/2024/10/26/kill-team-starter-set-unboxing-review-warhammer-40000/comment-page-1/",
+        "additional": []
+      }
+    },
+    {
+      "id": "battleclade",
+      "ppoTeamId": 44,
+      "name": "Battleclade",
+      "observationDate": "2026-12-09",
+      "audit": {
+        "observation_date": "2026-12-09",
+        "team": "Battleclade",
+        "classified_2026_companion": "listed",
+        "legal_products": "1",
+        "coverage_products": "1",
+        "legal_physical_models": "10",
+        "coverage_physical_models": "10",
+        "assessment_status": "Classified: sourced assembly allocation",
+        "team_rationale_and_uncertainty": "Build the three specialists on bodies 1–3, then equip bodies 4–6 with one phosphor blaster, one meltagun and one incendine igniter. The two Gun Servitor bodies take the arc rifle and heavy bolter. Add both fixed leads; all ten deploy.",
+        "rules_url": "https://assets.warhammer-community.com/eng_25-06_kill_team_team_rules_battleclade-einfab6xm8-61kjobanf9.pdf#page=14",
+        "product_or_build_url": "https://taleofpainters.com/2025/06/review-kill-team-typhon/",
+        "additional_sources": "https://spruesandbrews.com/2025/06/14/kill-team-typhon-review-warhammer-40000/",
+        "audit_version": "1.0.0",
+        "source_record": "2",
+        "input_sha256": "83eb71b039920cac439528814217bda3942de0a4f2d472ae9336ac827ea2b28e",
+        "companion_listing_verified": "listed",
+        "companion_source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "effective_eligibility": "listed_event_application_unverified",
+        "baseline_retail": "1",
+        "baseline_retail_lo": "1",
+        "baseline_retail_hi": "1",
+        "baseline_retail_status": "documented_point",
+        "dmcc_retail": "1",
+        "dmcc_retail_lo": "1",
+        "dmcc_retail_hi": "1",
+        "dmcc_retail_status": "documented_point",
+        "baseline_models": "10",
+        "baseline_models_lo": "10",
+        "baseline_models_hi": "10",
+        "baseline_models_status": "documented_point",
+        "dmcc_models": "10",
+        "dmcc_models_lo": "10",
+        "dmcc_models_hi": "10",
+        "dmcc_models_status": "documented_point",
+        "increment_retail": "0",
+        "increment_retail_lo": "0",
+        "increment_models": "0",
+        "increment_models_lo": "0",
+        "provisional_tier": "S",
+        "tier_bound": "",
+        "audit_evidence_status": "documented_point",
+        "reconciliation_note": "Submitted source-linked observations retained within their stated scope.",
+        "competitive_context": ""
+      },
+      "measurements": {
+        "retail": {
+          "baseline": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_retail"
+          },
+          "coverage": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_retail"
+          },
+          "additional": {
+            "value": 0,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_retail"
+          }
+        },
+        "models": {
+          "baseline": {
+            "value": 10,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_models"
+          },
+          "coverage": {
+            "value": 10,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_models"
+          },
+          "additional": {
+            "value": 0,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_models"
+          }
+        }
+      },
+      "eligibility": {
+        "source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "status": "listed_event_application_unverified"
+      },
+      "sources": {
+        "rules": "https://assets.warhammer-community.com/eng_25-06_kill_team_team_rules_battleclade-einfab6xm8-61kjobanf9.pdf#page=14",
+        "productOrBuild": "https://taleofpainters.com/2025/06/review-kill-team-typhon/",
+        "additional": [
+          "https://spruesandbrews.com/2025/06/14/kill-team-typhon-review-warhammer-40000/"
+        ]
+      }
+    },
+    {
+      "id": "blades_of_khaine",
+      "ppoTeamId": 2,
+      "name": "Blades of Khaine",
+      "observationDate": "2026-12-09",
+      "audit": {
+        "observation_date": "2026-12-09",
+        "team": "Blades of Khaine",
+        "classified_2026_companion": "listed",
+        "legal_products": "1",
+        "coverage_products": "12 documented; 14 conditional",
+        "legal_physical_models": "8",
+        "coverage_physical_models": "17 conditional",
+        "assessment_status": "Classified: conditional purchase or assembly count",
+        "team_rationale_and_uncertainty": "One Scorpion box fields a legal team. Full rules coverage is six Dire Avenger, five Banshee and three Scorpion Exarch builds plus three Warrior identities. Each dedicated Exarch body supports one build. Twelve builds have documented recipes; pistol/power weapon and triskele/power weapon Banshee fits remain conditional.",
+        "rules_url": "https://assets.warhammer-community.com/eng_29-04_killl_team_team_rules_blades_of_khaine-p7jsqt6jno-y4kh2lus1f.pdf#page=3",
+        "product_or_build_url": "https://buildinstructions.com/pdf-downloads/Kill-Team-Blades-Of-Khaine-Instructions-HQ.pdf",
+        "additional_sources": "https://buildinstructions.com/pdf-downloads/Aeldari-Dire-Avengers-HQ.pdf | https://buildinstructions.com/pdf-downloads/Aeldari-Howling-Banshees-HQ.pdf",
+        "audit_version": "1.0.0",
+        "source_record": "3",
+        "input_sha256": "83eb71b039920cac439528814217bda3942de0a4f2d472ae9336ac827ea2b28e",
+        "companion_listing_verified": "listed",
+        "companion_source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "effective_eligibility": "listed_event_application_unverified",
+        "baseline_retail": "1",
+        "baseline_retail_lo": "1",
+        "baseline_retail_hi": "1",
+        "baseline_retail_status": "conditional_point",
+        "dmcc_retail": "",
+        "dmcc_retail_lo": "13",
+        "dmcc_retail_hi": "",
+        "dmcc_retail_status": "conditional_lower_bound",
+        "baseline_models": "8",
+        "baseline_models_lo": "8",
+        "baseline_models_hi": "8",
+        "baseline_models_status": "conditional_point",
+        "dmcc_models": "",
+        "dmcc_models_lo": "21",
+        "dmcc_models_hi": "",
+        "dmcc_models_status": "conditional_lower_bound",
+        "increment_retail": "",
+        "increment_retail_lo": "12",
+        "increment_models": "",
+        "increment_models_lo": "13",
+        "provisional_tier": "",
+        "tier_bound": "D_if_bound_holds",
+        "audit_evidence_status": "bounded_or_partial",
+        "reconciliation_note": "17 distinct configurations omit four Warrior copies required by a legal roster. Fourteen Exarchs plus seven Warriors give a 21-model rules floor. On the archived six Dire / five Banshee / three Scorpion variant counts and 1/1/2 Exarch bodies per box, the named three-box-family route needs at least 6+5+2=13 packs. Twelve documented recipes and fourteen candidate builds are not retail counts. Two Banshee pairings, Dire crossed arm fit and current SKU equivalence need clearance.",
+        "competitive_context": ""
+      },
+      "measurements": {
+        "retail": {
+          "baseline": {
+            "value": 1,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_retail"
+          },
+          "coverage": {
+            "value": null,
+            "status": "conditional_lower_bound",
+            "lowerBound": 13,
+            "upperBound": null,
+            "scope": "Named acquisition route",
+            "origin": "dmcc_retail"
+          },
+          "additional": {
+            "value": null,
+            "status": "conditional_lower_bound",
+            "lowerBound": 12,
+            "upperBound": null,
+            "scope": "Named acquisition route",
+            "origin": "increment_retail"
+          }
+        },
+        "models": {
+          "baseline": {
+            "value": 8,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_models"
+          },
+          "coverage": {
+            "value": null,
+            "status": "conditional_lower_bound",
+            "lowerBound": 21,
+            "upperBound": null,
+            "scope": "Rules only",
+            "origin": "dmcc_models"
+          },
+          "additional": {
+            "value": null,
+            "status": "conditional_lower_bound",
+            "lowerBound": 13,
+            "upperBound": null,
+            "scope": "Rules only",
+            "origin": "increment_models"
+          }
+        }
+      },
+      "eligibility": {
+        "source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "status": "listed_event_application_unverified"
+      },
+      "sources": {
+        "rules": "https://assets.warhammer-community.com/eng_29-04_killl_team_team_rules_blades_of_khaine-p7jsqt6jno-y4kh2lus1f.pdf#page=3",
+        "productOrBuild": "https://buildinstructions.com/pdf-downloads/Kill-Team-Blades-Of-Khaine-Instructions-HQ.pdf",
+        "additional": [
+          "https://buildinstructions.com/pdf-downloads/Aeldari-Dire-Avengers-HQ.pdf",
+          "https://buildinstructions.com/pdf-downloads/Aeldari-Howling-Banshees-HQ.pdf"
+        ]
+      }
+    },
+    {
+      "id": "brood_brother",
+      "ppoTeamId": 4,
+      "name": "Brood Brothers",
+      "observationDate": "2026-12-09",
+      "audit": {
+        "observation_date": "2026-12-09",
+        "team": "Brood Brothers",
+        "classified_2026_companion": "listed",
+        "legal_products": "1",
+        "coverage_products": "2",
+        "legal_physical_models": "10",
+        "coverage_physical_models": "21",
+        "assessment_status": "Classified: rules and kit reconciliation",
+        "team_rationale_and_uncertainty": "Two 15-model team packs cover 16 infantry builds and one each of the five Broodcoven figures. One infantry set has only ten bodies. Three commander and four special-weapon builds are distinct. The three free-ploy substitutions give a legal ten-model baseline.",
+        "rules_url": "https://assets.warhammer-community.com/brood_brothers-ejx4dqmipe-cxqwddde1i.pdf#page=4",
+        "product_or_build_url": "https://taleofpainters.com/2024/06/review-kill-team-termination/",
+        "additional_sources": "https://taleofpainters.com/2024/06/review-kill-team-termination/",
+        "audit_version": "1.0.0",
+        "source_record": "5",
+        "input_sha256": "83eb71b039920cac439528814217bda3942de0a4f2d472ae9336ac827ea2b28e",
+        "companion_listing_verified": "listed",
+        "companion_source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "effective_eligibility": "listed_event_application_unverified",
+        "baseline_retail": "1",
+        "baseline_retail_lo": "1",
+        "baseline_retail_hi": "1",
+        "baseline_retail_status": "documented_point",
+        "dmcc_retail": "2",
+        "dmcc_retail_lo": "2",
+        "dmcc_retail_hi": "2",
+        "dmcc_retail_status": "documented_point",
+        "baseline_models": "10",
+        "baseline_models_lo": "10",
+        "baseline_models_hi": "10",
+        "baseline_models_status": "documented_point",
+        "dmcc_models": "21",
+        "dmcc_models_lo": "21",
+        "dmcc_models_hi": "21",
+        "dmcc_models_status": "documented_point",
+        "increment_retail": "1",
+        "increment_retail_lo": "1",
+        "increment_models": "11",
+        "increment_models_lo": "11",
+        "provisional_tier": "B",
+        "tier_bound": "",
+        "audit_evidence_status": "documented_point",
+        "reconciliation_note": "Submitted source-linked observations retained within their stated scope.",
+        "competitive_context": ""
+      },
+      "measurements": {
+        "retail": {
+          "baseline": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_retail"
+          },
+          "coverage": {
+            "value": 2,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_retail"
+          },
+          "additional": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_retail"
+          }
+        },
+        "models": {
+          "baseline": {
+            "value": 10,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_models"
+          },
+          "coverage": {
+            "value": 21,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_models"
+          },
+          "additional": {
+            "value": 11,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_models"
+          }
+        }
+      },
+      "eligibility": {
+        "source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "status": "listed_event_application_unverified"
+      },
+      "sources": {
+        "rules": "https://assets.warhammer-community.com/brood_brothers-ejx4dqmipe-cxqwddde1i.pdf#page=4",
+        "productOrBuild": "https://taleofpainters.com/2024/06/review-kill-team-termination/",
+        "additional": [
+          "https://taleofpainters.com/2024/06/review-kill-team-termination/"
+        ]
+      }
+    },
+    {
+      "id": "canoptek",
+      "ppoTeamId": 46,
+      "name": "Canoptek Circle",
+      "observationDate": "2026-12-09",
+      "audit": {
+        "observation_date": "2026-12-09",
+        "team": "Canoptek Circle",
+        "classified_2026_companion": "listed",
+        "legal_products": "1",
+        "coverage_products": "1",
+        "legal_physical_models": "8",
+        "coverage_physical_models": "8",
+        "assessment_status": "Rules and kit evidence; ≥ denotes lower bound",
+        "team_rationale_and_uncertainty": "One Geomancer, two Crawlers with different weapons, one Accelerator, one Reanimator and three Warriors including both weapon variants fill a legal roster.",
+        "rules_url": "https://assets.warhammer-community.com/eng_17-12_kill_team_team_rules_canoptek_circle-stf6m3yj17-5iuzdwavp7.pdf#page=4",
+        "product_or_build_url": "https://spruesandbrews.com/2025/08/30/kill-team-tomb-world-unboxing-and-review-warhammer-40k/",
+        "additional_sources": "",
+        "audit_version": "1.0.0",
+        "source_record": "6",
+        "input_sha256": "83eb71b039920cac439528814217bda3942de0a4f2d472ae9336ac827ea2b28e",
+        "companion_listing_verified": "listed",
+        "companion_source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=4",
+        "effective_eligibility": "listed_event_application_unverified",
+        "baseline_retail": "1",
+        "baseline_retail_lo": "1",
+        "baseline_retail_hi": "1",
+        "baseline_retail_status": "documented_point",
+        "dmcc_retail": "1",
+        "dmcc_retail_lo": "1",
+        "dmcc_retail_hi": "1",
+        "dmcc_retail_status": "documented_point",
+        "baseline_models": "8",
+        "baseline_models_lo": "8",
+        "baseline_models_hi": "8",
+        "baseline_models_status": "documented_point",
+        "dmcc_models": "8",
+        "dmcc_models_lo": "8",
+        "dmcc_models_hi": "8",
+        "dmcc_models_status": "documented_point",
+        "increment_retail": "0",
+        "increment_retail_lo": "0",
+        "increment_models": "0",
+        "increment_models_lo": "0",
+        "provisional_tier": "S",
+        "tier_bound": "",
+        "audit_evidence_status": "documented_point",
+        "reconciliation_note": "Submitted source-linked observations retained within their stated scope.",
+        "competitive_context": ""
+      },
+      "measurements": {
+        "retail": {
+          "baseline": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_retail"
+          },
+          "coverage": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_retail"
+          },
+          "additional": {
+            "value": 0,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_retail"
+          }
+        },
+        "models": {
+          "baseline": {
+            "value": 8,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_models"
+          },
+          "coverage": {
+            "value": 8,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_models"
+          },
+          "additional": {
+            "value": 0,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_models"
+          }
+        }
+      },
+      "eligibility": {
+        "source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=4",
+        "status": "listed_event_application_unverified"
+      },
+      "sources": {
+        "rules": "https://assets.warhammer-community.com/eng_17-12_kill_team_team_rules_canoptek_circle-stf6m3yj17-5iuzdwavp7.pdf#page=4",
+        "productOrBuild": "https://spruesandbrews.com/2025/08/30/kill-team-tomb-world-unboxing-and-review-warhammer-40k/",
+        "additional": []
+      }
+    },
+    {
+      "id": "celestian_insidiant",
+      "ppoTeamId": 49,
+      "name": "Celestian Insidiants",
+      "observationDate": "2026-12-09",
+      "audit": {
+        "observation_date": "2026-12-09",
+        "team": "Celestian Insidiants",
+        "classified_2026_companion": "listed",
+        "legal_products": "1",
+        "coverage_products": "2",
+        "legal_physical_models": "9",
+        "coverage_physical_models": "10",
+        "assessment_status": "Classified: rules and kit reconciliation",
+        "team_rationale_and_uncertainty": "Superior weapon branches share model 1. One copy per Superior, six named non-leaders and two more bodies fill the legal nine-model selection. The second kit supplies the second Superior.",
+        "rules_url": "https://assets.warhammer-community.com/eng_28-01_kill_team_team_rules_celestian_insidiants-de5ycilovy-6fa4cw56e9.pdf#page=4",
+        "product_or_build_url": "https://taleofpainters.com/2026/01/review-kill-team-shadowhunt/",
+        "additional_sources": "https://taleofpainters.com/2026/01/review-kill-team-shadowhunt/",
+        "audit_version": "1.0.0",
+        "source_record": "7",
+        "input_sha256": "83eb71b039920cac439528814217bda3942de0a4f2d472ae9336ac827ea2b28e",
+        "companion_listing_verified": "listed",
+        "companion_source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=4",
+        "effective_eligibility": "listed_event_application_unverified",
+        "baseline_retail": "1",
+        "baseline_retail_lo": "1",
+        "baseline_retail_hi": "1",
+        "baseline_retail_status": "documented_point",
+        "dmcc_retail": "2",
+        "dmcc_retail_lo": "2",
+        "dmcc_retail_hi": "2",
+        "dmcc_retail_status": "documented_point",
+        "baseline_models": "9",
+        "baseline_models_lo": "9",
+        "baseline_models_hi": "9",
+        "baseline_models_status": "documented_point",
+        "dmcc_models": "10",
+        "dmcc_models_lo": "10",
+        "dmcc_models_hi": "10",
+        "dmcc_models_status": "documented_point",
+        "increment_retail": "1",
+        "increment_retail_lo": "1",
+        "increment_models": "1",
+        "increment_models_lo": "1",
+        "provisional_tier": "B",
+        "tier_bound": "",
+        "audit_evidence_status": "documented_point",
+        "reconciliation_note": "Submitted source-linked observations retained within their stated scope.",
+        "competitive_context": ""
+      },
+      "measurements": {
+        "retail": {
+          "baseline": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_retail"
+          },
+          "coverage": {
+            "value": 2,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_retail"
+          },
+          "additional": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_retail"
+          }
+        },
+        "models": {
+          "baseline": {
+            "value": 9,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_models"
+          },
+          "coverage": {
+            "value": 10,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_models"
+          },
+          "additional": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_models"
+          }
+        }
+      },
+      "eligibility": {
+        "source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=4",
+        "status": "listed_event_application_unverified"
+      },
+      "sources": {
+        "rules": "https://assets.warhammer-community.com/eng_28-01_kill_team_team_rules_celestian_insidiants-de5ycilovy-6fa4cw56e9.pdf#page=4",
+        "productOrBuild": "https://taleofpainters.com/2026/01/review-kill-team-shadowhunt/",
+        "additional": [
+          "https://taleofpainters.com/2026/01/review-kill-team-shadowhunt/"
+        ]
+      }
+    },
+    {
+      "id": "chaos_cult",
+      "ppoTeamId": 5,
+      "name": "Chaos Cult",
+      "observationDate": "2026-12-09",
+      "audit": {
+        "observation_date": "2026-12-09",
+        "team": "Chaos Cult",
+        "classified_2026_companion": "listed",
+        "legal_products": "3",
+        "coverage_products": "3",
+        "legal_physical_models": "22",
+        "coverage_physical_models": "22",
+        "assessment_status": "Calibration-based; see row limitations",
+        "team_rationale_and_uncertainty": "Three released kits supply 14 starters plus five Mutants and three Torments. Dated manufacturer catalogue status unknown.",
+        "rules_url": "https://assets.warhammer-community.com/eng_02-12_kt_team_rules_chaos_cult-klbi4z9dd8-w1mltgicbg.pdf#page=3",
+        "product_or_build_url": "https://buildinstructions.com/pdf-downloads/Accursed-Cultists-HQ.pdf",
+        "additional_sources": "https://buildinstructions.com/pdf-downloads/Chaos-Cultists-HQ.pdf | https://buildinstructions.com/pdf-downloads/Chaos-Space-Marines-Dark-Commune.pdf | https://valhallahobby.com/shop/product/warhammer-40k-chaos-space-marines-chaos-cultists/ | https://valhallahobby.com/shop/product/warhammer-40k-chaos-space-marines-accursed-cultists/ | https://valhallahobby.com/shop/product/warhammer-40k-chaos-space-marines-dark-commune/",
+        "audit_version": "1.0.0",
+        "source_record": "8",
+        "input_sha256": "83eb71b039920cac439528814217bda3942de0a4f2d472ae9336ac827ea2b28e",
+        "companion_listing_verified": "listed",
+        "companion_source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "effective_eligibility": "listed_event_application_unverified",
+        "baseline_retail": "3",
+        "baseline_retail_lo": "3",
+        "baseline_retail_hi": "3",
+        "baseline_retail_status": "conditional_point",
+        "dmcc_retail": "3",
+        "dmcc_retail_lo": "3",
+        "dmcc_retail_hi": "3",
+        "dmcc_retail_status": "conditional_point",
+        "baseline_models": "22",
+        "baseline_models_lo": "22",
+        "baseline_models_hi": "22",
+        "baseline_models_status": "conditional_point",
+        "dmcc_models": "22",
+        "dmcc_models_lo": "22",
+        "dmcc_models_hi": "22",
+        "dmcc_models_status": "conditional_point",
+        "increment_retail": "0",
+        "increment_retail_lo": "0",
+        "increment_models": "0",
+        "increment_models_lo": "0",
+        "provisional_tier": "S",
+        "tier_bound": "",
+        "audit_evidence_status": "conditional_point",
+        "reconciliation_note": "Physical assembly supported by Gate 3: 14 starters plus eight replacements and all three kit families. Dated US product scope remains open.",
+        "competitive_context": ""
+      },
+      "measurements": {
+        "retail": {
+          "baseline": {
+            "value": 3,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_retail"
+          },
+          "coverage": {
+            "value": 3,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_retail"
+          },
+          "additional": {
+            "value": 0,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_retail"
+          }
+        },
+        "models": {
+          "baseline": {
+            "value": 22,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_models"
+          },
+          "coverage": {
+            "value": 22,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_models"
+          },
+          "additional": {
+            "value": 0,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_models"
+          }
+        }
+      },
+      "eligibility": {
+        "source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "status": "listed_event_application_unverified"
+      },
+      "sources": {
+        "rules": "https://assets.warhammer-community.com/eng_02-12_kt_team_rules_chaos_cult-klbi4z9dd8-w1mltgicbg.pdf#page=3",
+        "productOrBuild": "https://buildinstructions.com/pdf-downloads/Accursed-Cultists-HQ.pdf",
+        "additional": [
+          "https://buildinstructions.com/pdf-downloads/Chaos-Cultists-HQ.pdf",
+          "https://buildinstructions.com/pdf-downloads/Chaos-Space-Marines-Dark-Commune.pdf",
+          "https://valhallahobby.com/shop/product/warhammer-40k-chaos-space-marines-chaos-cultists/",
+          "https://valhallahobby.com/shop/product/warhammer-40k-chaos-space-marines-accursed-cultists/",
+          "https://valhallahobby.com/shop/product/warhammer-40k-chaos-space-marines-dark-commune/"
+        ]
+      }
+    },
+    {
+      "id": "deathwatch",
+      "ppoTeamId": 45,
+      "name": "Deathwatch",
+      "observationDate": "2026-12-09",
+      "audit": {
+        "observation_date": "2026-12-09",
+        "team": "Deathwatch",
+        "classified_2026_companion": "listed",
+        "legal_products": "1",
+        "coverage_products": "2–3",
+        "legal_physical_models": "5",
+        "coverage_physical_models": "11",
+        "assessment_status": "Classified: bundle and conditional standalone routes",
+        "team_rationale_and_uncertainty": "Two Tomb World kits supply four five-body sets. Standalone-first route takes three packs if each standalone pack matches one five-body set. Exact standalone frame match and US bundle availability remain open.",
+        "rules_url": "https://assets.warhammer-community.com/eng_02-12_kt_team_rules_deathwatch-qxpeepdfhx-ztib6txakz.pdf#page=4",
+        "product_or_build_url": "https://buildinstructions.com/pdf-downloads/Deathwatch-Kill-Team-from-Kill-Team-Tomb-World-Box-Set-HQ.pdf",
+        "additional_sources": "https://www.youtube.com/watch?v=woyPMQOSBag | https://www.warhammer-community.com/en-gb/articles/ernhblyw/the-new-deathwatch-kill-team-is-packed-with-specialists-and-shoulder-pads/",
+        "audit_version": "1.0.0",
+        "source_record": "11",
+        "input_sha256": "83eb71b039920cac439528814217bda3942de0a4f2d472ae9336ac827ea2b28e",
+        "companion_listing_verified": "listed",
+        "companion_source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=4",
+        "effective_eligibility": "listed_event_application_unverified",
+        "baseline_retail": "1",
+        "baseline_retail_lo": "1",
+        "baseline_retail_hi": "1",
+        "baseline_retail_status": "conditional_point",
+        "dmcc_retail": "3",
+        "dmcc_retail_lo": "3",
+        "dmcc_retail_hi": "3",
+        "dmcc_retail_status": "conditional_point",
+        "baseline_models": "5",
+        "baseline_models_lo": "5",
+        "baseline_models_hi": "5",
+        "baseline_models_status": "conditional_point",
+        "dmcc_models": "11",
+        "dmcc_models_lo": "11",
+        "dmcc_models_hi": "11",
+        "dmcc_models_status": "conditional_point",
+        "increment_retail": "2",
+        "increment_retail_lo": "2",
+        "increment_models": "6",
+        "increment_models_lo": "6",
+        "provisional_tier": "C",
+        "tier_bound": "",
+        "audit_evidence_status": "conditional_point",
+        "reconciliation_note": "Standalone-first conditional B/F 1/3 and models 5/11. At least three Gravis bodies are needed at one per standalone set. Two Tomb World bundles are a separate scope. Archived booklet covers Tomb World, not standalone sprue equivalence.",
+        "competitive_context": ""
+      },
+      "measurements": {
+        "retail": {
+          "baseline": {
+            "value": 1,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_retail"
+          },
+          "coverage": {
+            "value": 3,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_retail"
+          },
+          "additional": {
+            "value": 2,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_retail"
+          }
+        },
+        "models": {
+          "baseline": {
+            "value": 5,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_models"
+          },
+          "coverage": {
+            "value": 11,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_models"
+          },
+          "additional": {
+            "value": 6,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_models"
+          }
+        }
+      },
+      "eligibility": {
+        "source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=4",
+        "status": "listed_event_application_unverified"
+      },
+      "sources": {
+        "rules": "https://assets.warhammer-community.com/eng_02-12_kt_team_rules_deathwatch-qxpeepdfhx-ztib6txakz.pdf#page=4",
+        "productOrBuild": "https://buildinstructions.com/pdf-downloads/Deathwatch-Kill-Team-from-Kill-Team-Tomb-World-Box-Set-HQ.pdf",
+        "additional": [
+          "https://www.youtube.com/watch?v=woyPMQOSBag",
+          "https://www.warhammer-community.com/en-gb/articles/ernhblyw/the-new-deathwatch-kill-team-is-packed-with-specialists-and-shoulder-pads/"
+        ]
+      }
+    },
+    {
+      "id": "exodite",
+      "ppoTeamId": 57,
+      "name": "Exodite Dragon Masters",
+      "observationDate": "2026-12-09",
+      "audit": {
+        "observation_date": "2026-12-09",
+        "team": "Exodite Dragon Masters",
+        "classified_2026_companion": "listed",
+        "legal_products": "1",
+        "coverage_products": "1",
+        "legal_physical_models": "5",
+        "coverage_physical_models": "5",
+        "assessment_status": "Calibration-based; see row limitations",
+        "team_rationale_and_uncertainty": "August launch bundle supplies three riders and two Drakolithes. December 19 standalone is outside cutoff. Rules-only rider upgrades use the same figures.",
+        "rules_url": "https://assets.warhammer-community.com/eng_02-12_kt_team_rules_exodite_dragon_masters-keb0dy4o25-yphc7eh2ct.pdf#page=3",
+        "product_or_build_url": "https://www.dragonparlorgames.com/warhammer-new-releases-sat-december-19th/",
+        "additional_sources": "https://valhallahobby.com/shop/product/kill-team-exodite/ | https://www.acdd.com/99120104147-warhammer-40-000-kill-team-exodite-dragon-masters/ | https://taleofpainters.com/2026/07/kill-team-exodite-review-space-elves-on-dinosaurs-at-last/",
+        "audit_version": "1.0.0",
+        "source_record": "14",
+        "input_sha256": "83eb71b039920cac439528814217bda3942de0a4f2d472ae9336ac827ea2b28e",
+        "companion_listing_verified": "listed",
+        "companion_source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=4",
+        "effective_eligibility": "effective_event_period_unconfirmed",
+        "baseline_retail": "1",
+        "baseline_retail_lo": "1",
+        "baseline_retail_hi": "1",
+        "baseline_retail_status": "conditional_point",
+        "dmcc_retail": "1",
+        "dmcc_retail_lo": "1",
+        "dmcc_retail_hi": "1",
+        "dmcc_retail_status": "conditional_point",
+        "baseline_models": "5",
+        "baseline_models_lo": "5",
+        "baseline_models_hi": "5",
+        "baseline_models_status": "conditional_point",
+        "dmcc_models": "5",
+        "dmcc_models_lo": "5",
+        "dmcc_models_hi": "5",
+        "dmcc_models_status": "conditional_point",
+        "increment_retail": "0",
+        "increment_retail_lo": "0",
+        "increment_models": "0",
+        "increment_models_lo": "0",
+        "provisional_tier": "S",
+        "tier_bound": "",
+        "audit_evidence_status": "conditional_point",
+        "reconciliation_note": "Five fixed models supported by dated rules. One launch bundle is conditional on effective US acquisition and assembly. Listed on companion p. 4; event-effective status open.",
+        "competitive_context": ""
+      },
+      "measurements": {
+        "retail": {
+          "baseline": {
+            "value": 1,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_retail"
+          },
+          "coverage": {
+            "value": 1,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_retail"
+          },
+          "additional": {
+            "value": 0,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_retail"
+          }
+        },
+        "models": {
+          "baseline": {
+            "value": 5,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_models"
+          },
+          "coverage": {
+            "value": 5,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_models"
+          },
+          "additional": {
+            "value": 0,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_models"
+          }
+        }
+      },
+      "eligibility": {
+        "source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=4",
+        "status": "effective_event_period_unconfirmed"
+      },
+      "sources": {
+        "rules": "https://assets.warhammer-community.com/eng_02-12_kt_team_rules_exodite_dragon_masters-keb0dy4o25-yphc7eh2ct.pdf#page=3",
+        "productOrBuild": "https://www.dragonparlorgames.com/warhammer-new-releases-sat-december-19th/",
+        "additional": [
+          "https://valhallahobby.com/shop/product/kill-team-exodite/",
+          "https://www.acdd.com/99120104147-warhammer-40-000-kill-team-exodite-dragon-masters/",
+          "https://taleofpainters.com/2026/07/kill-team-exodite-review-space-elves-on-dinosaurs-at-last/"
+        ]
+      }
+    },
+    {
+      "id": "goremonger",
+      "ppoTeamId": 13,
+      "name": "Goremongers",
+      "observationDate": "2026-12-09",
+      "audit": {
+        "observation_date": "2026-12-09",
+        "team": "Goremongers",
+        "classified_2026_companion": "listed",
+        "legal_products": "1",
+        "coverage_products": "1",
+        "legal_physical_models": "8",
+        "coverage_physical_models": "8",
+        "assessment_status": "Classified: rules and kit reconciliation",
+        "team_rationale_and_uncertainty": "Eight-body kit supplies Blood Herald and five named non-leader specialists plus two Aspirants to fill the roster. No operative weapon branches in selection.",
+        "rules_url": "https://assets.warhammer-community.com/eng_jul25_kt_teamrules_goremongers-eiartrdtca-uoouahirzs.pdf#page=3",
+        "product_or_build_url": "https://taleofpainters.com/2025/03/review-kill-team-blood-and-zeal/",
+        "additional_sources": "",
+        "audit_version": "1.0.0",
+        "source_record": "18",
+        "input_sha256": "83eb71b039920cac439528814217bda3942de0a4f2d472ae9336ac827ea2b28e",
+        "companion_listing_verified": "listed",
+        "companion_source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "effective_eligibility": "listed_event_application_unverified",
+        "baseline_retail": "1",
+        "baseline_retail_lo": "1",
+        "baseline_retail_hi": "1",
+        "baseline_retail_status": "documented_point",
+        "dmcc_retail": "1",
+        "dmcc_retail_lo": "1",
+        "dmcc_retail_hi": "1",
+        "dmcc_retail_status": "documented_point",
+        "baseline_models": "8",
+        "baseline_models_lo": "8",
+        "baseline_models_hi": "8",
+        "baseline_models_status": "documented_point",
+        "dmcc_models": "8",
+        "dmcc_models_lo": "8",
+        "dmcc_models_hi": "8",
+        "dmcc_models_status": "documented_point",
+        "increment_retail": "0",
+        "increment_retail_lo": "0",
+        "increment_models": "0",
+        "increment_models_lo": "0",
+        "provisional_tier": "S",
+        "tier_bound": "",
+        "audit_evidence_status": "documented_point",
+        "reconciliation_note": "Submitted source-linked observations retained within their stated scope.",
+        "competitive_context": ""
+      },
+      "measurements": {
+        "retail": {
+          "baseline": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_retail"
+          },
+          "coverage": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_retail"
+          },
+          "additional": {
+            "value": 0,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_retail"
+          }
+        },
+        "models": {
+          "baseline": {
+            "value": 8,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_models"
+          },
+          "coverage": {
+            "value": 8,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_models"
+          },
+          "additional": {
+            "value": 0,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_models"
+          }
+        }
+      },
+      "eligibility": {
+        "source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "status": "listed_event_application_unverified"
+      },
+      "sources": {
+        "rules": "https://assets.warhammer-community.com/eng_jul25_kt_teamrules_goremongers-eiartrdtca-uoouahirzs.pdf#page=3",
+        "productOrBuild": "https://taleofpainters.com/2025/03/review-kill-team-blood-and-zeal/",
+        "additional": []
+      }
+    },
+    {
+      "id": "hernkyn_yaegir",
+      "ppoTeamId": 16,
+      "name": "Hernkyn Yaegirs",
+      "observationDate": "2026-12-09",
+      "audit": {
+        "observation_date": "2026-12-09",
+        "team": "Hernkyn Yaegirs",
+        "classified_2026_companion": "listed",
+        "legal_products": "1",
+        "coverage_products": "1",
+        "legal_physical_models": "10",
+        "coverage_physical_models": "10",
+        "assessment_status": "Rules and kit evidence; ≥ denotes lower bound",
+        "team_rationale_and_uncertainty": "One Theyn and six different specialists leave three Warrior slots, enough for both Warrior loadouts plus one filler.",
+        "rules_url": "https://assets.warhammer-community.com/rules-downloads/kill-team/team-rules/hernkyn-yaegirs/killteam_teamrules_hernkynyaegirs_eng_02.10.24.pdf#page=4",
+        "product_or_build_url": "https://taleofpainters.com/2024/06/review-kill-team-termination/",
+        "additional_sources": "",
+        "audit_version": "1.0.0",
+        "source_record": "21",
+        "input_sha256": "83eb71b039920cac439528814217bda3942de0a4f2d472ae9336ac827ea2b28e",
+        "companion_listing_verified": "listed",
+        "companion_source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "effective_eligibility": "listed_event_application_unverified",
+        "baseline_retail": "1",
+        "baseline_retail_lo": "1",
+        "baseline_retail_hi": "1",
+        "baseline_retail_status": "documented_point",
+        "dmcc_retail": "1",
+        "dmcc_retail_lo": "1",
+        "dmcc_retail_hi": "1",
+        "dmcc_retail_status": "documented_point",
+        "baseline_models": "10",
+        "baseline_models_lo": "10",
+        "baseline_models_hi": "10",
+        "baseline_models_status": "documented_point",
+        "dmcc_models": "10",
+        "dmcc_models_lo": "10",
+        "dmcc_models_hi": "10",
+        "dmcc_models_status": "documented_point",
+        "increment_retail": "0",
+        "increment_retail_lo": "0",
+        "increment_models": "0",
+        "increment_models_lo": "0",
+        "provisional_tier": "S",
+        "tier_bound": "",
+        "audit_evidence_status": "documented_point",
+        "reconciliation_note": "Submitted source-linked observations retained within their stated scope.",
+        "competitive_context": ""
+      },
+      "measurements": {
+        "retail": {
+          "baseline": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_retail"
+          },
+          "coverage": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_retail"
+          },
+          "additional": {
+            "value": 0,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_retail"
+          }
+        },
+        "models": {
+          "baseline": {
+            "value": 10,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_models"
+          },
+          "coverage": {
+            "value": 10,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_models"
+          },
+          "additional": {
+            "value": 0,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_models"
+          }
+        }
+      },
+      "eligibility": {
+        "source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "status": "listed_event_application_unverified"
+      },
+      "sources": {
+        "rules": "https://assets.warhammer-community.com/rules-downloads/kill-team/team-rules/hernkyn-yaegirs/killteam_teamrules_hernkynyaegirs_eng_02.10.24.pdf#page=4",
+        "productOrBuild": "https://taleofpainters.com/2024/06/review-kill-team-termination/",
+        "additional": []
+      }
+    },
+    {
+      "id": "inquisitorial_agent",
+      "ppoTeamId": 20,
+      "name": "Inquisitorial Agents",
+      "observationDate": "2026-12-09",
+      "audit": {
+        "observation_date": "2026-12-09",
+        "team": "Inquisitorial Agents",
+        "classified_2026_companion": "listed",
+        "legal_products": "2",
+        "coverage_products": "13+",
+        "legal_physical_models": "12",
+        "coverage_physical_models": "77",
+        "assessment_status": "Classified: conditional purchase or assembly count",
+        "team_rationale_and_uncertainty": "Native variants: 13 including three Gun Servitor weapons. Requisition variants by group: Death Korps 17, Exaction 13, Breachers 12, Kasrkin 11, Sisters of Silence 3, Scions 8. A standalone-first body-and-special-weapon lower bound is three Agents, two Death Korps, two Arbites, one Breachers minimum, two Kasrkin, one Sisters and two Scions. Confirm the alternate plasma cannon source and weapon/arm counts to establish the exact basket.",
+        "rules_url": "https://assets.warhammer-community.com/eng_02-12_kt_team_rules_inquisitorial_agents_online_rules-zkyu3ofz96-omof4qhenj.pdf#page=7",
+        "product_or_build_url": "https://spruesandbrews.com/2023/05/20/warhammer-40000-kill-team-ashes-of-faith-review-unboxing/",
+        "additional_sources": "https://taleofpainters.com/2023/05/review-kill-team-ashes-of-faith/",
+        "audit_version": "1.0.0",
+        "source_record": "25",
+        "input_sha256": "83eb71b039920cac439528814217bda3942de0a4f2d472ae9336ac827ea2b28e",
+        "companion_listing_verified": "listed",
+        "companion_source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "effective_eligibility": "listed_event_application_unverified",
+        "baseline_retail": "2",
+        "baseline_retail_lo": "2",
+        "baseline_retail_hi": "2",
+        "baseline_retail_status": "conditional_point",
+        "dmcc_retail": "",
+        "dmcc_retail_lo": "13",
+        "dmcc_retail_hi": "",
+        "dmcc_retail_status": "conditional_lower_bound",
+        "baseline_models": "12",
+        "baseline_models_lo": "12",
+        "baseline_models_hi": "12",
+        "baseline_models_status": "conditional_point",
+        "dmcc_models": "77",
+        "dmcc_models_lo": "77",
+        "dmcc_models_hi": "77",
+        "dmcc_models_status": "conditional_point",
+        "increment_retail": "",
+        "increment_retail_lo": "11",
+        "increment_models": "65",
+        "increment_models_lo": "65",
+        "provisional_tier": "",
+        "tier_bound": "D_if_bound_holds",
+        "audit_evidence_status": "bounded_or_partial",
+        "reconciliation_note": "13+ is a conditional named-route product bound, not a minimum. Native 13 plus 17+13+12+11+3+8 = 77 conditional distinct figures, spanning different legal requisition groups. Named packs sum 3+2+2+1+2+1+2 = 13. Verify one legal 12-model witness, requisition availability, alternate plasma cannon and arm/weapon supply.",
+        "competitive_context": ""
+      },
+      "measurements": {
+        "retail": {
+          "baseline": {
+            "value": 2,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_retail"
+          },
+          "coverage": {
+            "value": null,
+            "status": "conditional_lower_bound",
+            "lowerBound": 13,
+            "upperBound": null,
+            "scope": "Named acquisition route",
+            "origin": "dmcc_retail"
+          },
+          "additional": {
+            "value": null,
+            "status": "conditional_lower_bound",
+            "lowerBound": 11,
+            "upperBound": null,
+            "scope": "Named acquisition route",
+            "origin": "increment_retail"
+          }
+        },
+        "models": {
+          "baseline": {
+            "value": 12,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_models"
+          },
+          "coverage": {
+            "value": 77,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_models"
+          },
+          "additional": {
+            "value": 65,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_models"
+          }
+        }
+      },
+      "eligibility": {
+        "source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "status": "listed_event_application_unverified"
+      },
+      "sources": {
+        "rules": "https://assets.warhammer-community.com/eng_02-12_kt_team_rules_inquisitorial_agents_online_rules-zkyu3ofz96-omof4qhenj.pdf#page=7",
+        "productOrBuild": "https://spruesandbrews.com/2023/05/20/warhammer-40000-kill-team-ashes-of-faith-review-unboxing/",
+        "additional": [
+          "https://taleofpainters.com/2023/05/review-kill-team-ashes-of-faith/"
+        ]
+      }
+    },
+    {
+      "id": "mandrake",
+      "ppoTeamId": 25,
+      "name": "Mandrakes",
+      "observationDate": "2026-12-09",
+      "audit": {
+        "observation_date": "2026-12-09",
+        "team": "Mandrakes",
+        "classified_2026_companion": "listed",
+        "legal_products": "1",
+        "coverage_products": "1",
+        "legal_physical_models": "9",
+        "coverage_physical_models": "9",
+        "assessment_status": "Classified: rules and kit reconciliation",
+        "team_rationale_and_uncertainty": "One ten-body kit supplies Nightfiend, four named specialists and four Warriors for the nine-model roster.",
+        "rules_url": "https://assets.warhammer-community.com/eng_02-12_kill_team_team_rules_mandrakes-4r3ce9lvn0-2y6g3camgx.pdf#page=4",
+        "product_or_build_url": "https://taleofpainters.com/2024/04/review-kill-team-nightmare/",
+        "additional_sources": "https://spruesandbrews.com/2024/04/06/kill-team-nightmare-review-and-unboxing-warhammer-40000/",
+        "audit_version": "1.0.0",
+        "source_record": "29",
+        "input_sha256": "83eb71b039920cac439528814217bda3942de0a4f2d472ae9336ac827ea2b28e",
+        "companion_listing_verified": "listed",
+        "companion_source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "effective_eligibility": "listed_event_application_unverified",
+        "baseline_retail": "1",
+        "baseline_retail_lo": "1",
+        "baseline_retail_hi": "1",
+        "baseline_retail_status": "documented_point",
+        "dmcc_retail": "1",
+        "dmcc_retail_lo": "1",
+        "dmcc_retail_hi": "1",
+        "dmcc_retail_status": "documented_point",
+        "baseline_models": "9",
+        "baseline_models_lo": "9",
+        "baseline_models_hi": "9",
+        "baseline_models_status": "documented_point",
+        "dmcc_models": "9",
+        "dmcc_models_lo": "9",
+        "dmcc_models_hi": "9",
+        "dmcc_models_status": "documented_point",
+        "increment_retail": "0",
+        "increment_retail_lo": "0",
+        "increment_models": "0",
+        "increment_models_lo": "0",
+        "provisional_tier": "S",
+        "tier_bound": "",
+        "audit_evidence_status": "documented_point",
+        "reconciliation_note": "Submitted source-linked observations retained within their stated scope.",
+        "competitive_context": ""
+      },
+      "measurements": {
+        "retail": {
+          "baseline": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_retail"
+          },
+          "coverage": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_retail"
+          },
+          "additional": {
+            "value": 0,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_retail"
+          }
+        },
+        "models": {
+          "baseline": {
+            "value": 9,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_models"
+          },
+          "coverage": {
+            "value": 9,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_models"
+          },
+          "additional": {
+            "value": 0,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_models"
+          }
+        }
+      },
+      "eligibility": {
+        "source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "status": "listed_event_application_unverified"
+      },
+      "sources": {
+        "rules": "https://assets.warhammer-community.com/eng_02-12_kill_team_team_rules_mandrakes-4r3ce9lvn0-2y6g3camgx.pdf#page=4",
+        "productOrBuild": "https://taleofpainters.com/2024/04/review-kill-team-nightmare/",
+        "additional": [
+          "https://spruesandbrews.com/2024/04/06/kill-team-nightmare-review-and-unboxing-warhammer-40000/"
+        ]
+      }
+    },
+    {
+      "id": "murderwing",
+      "ppoTeamId": 50,
+      "name": "Murderwing",
+      "observationDate": "2026-12-09",
+      "audit": {
+        "observation_date": "2026-12-09",
+        "team": "Murderwing",
+        "classified_2026_companion": "listed",
+        "legal_products": "1",
+        "coverage_products": "7",
+        "legal_physical_models": "6",
+        "coverage_physical_models": "21",
+        "assessment_status": "Classified: rules and kit reconciliation",
+        "team_rationale_and_uncertainty": "Seven Lord pairings need seven Lord bodies. Four Champion, two Raptor, three Skysear and five other role builds need fourteen Raptor bodies. Three Murderwing packs plus four standalone Jump Pack Lords provide those capacities. Champion model 1 also builds Depredator, so four Champion builds and one Depredator require five copies of model 1 unless ordinary compatible bodies are used. Five Murderwing packs plus two Lords avoids the body conflict at the same seven-product total.",
+        "rules_url": "https://assets.warhammer-community.com/eng_28-01_kill_team_team_rules_murderwing-nk5ocpzzgd-qcvchireiu.pdf#page=5",
+        "product_or_build_url": "https://taleofpainters.com/2026/01/review-kill-team-shadowhunt/",
+        "additional_sources": "https://taleofpainters.com/2026/01/review-kill-team-shadowhunt/",
+        "audit_version": "1.0.0",
+        "source_record": "30",
+        "input_sha256": "83eb71b039920cac439528814217bda3942de0a4f2d472ae9336ac827ea2b28e",
+        "companion_listing_verified": "listed",
+        "companion_source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=4",
+        "effective_eligibility": "listed_event_application_unverified",
+        "baseline_retail": "1",
+        "baseline_retail_lo": "1",
+        "baseline_retail_hi": "1",
+        "baseline_retail_status": "conditional_point",
+        "dmcc_retail": "7",
+        "dmcc_retail_lo": "7",
+        "dmcc_retail_hi": "7",
+        "dmcc_retail_status": "conditional_point",
+        "baseline_models": "6",
+        "baseline_models_lo": "6",
+        "baseline_models_hi": "6",
+        "baseline_models_status": "conditional_point",
+        "dmcc_models": "21",
+        "dmcc_models_lo": "21",
+        "dmcc_models_hi": "21",
+        "dmcc_models_status": "conditional_point",
+        "increment_retail": "6",
+        "increment_retail_lo": "6",
+        "increment_models": "15",
+        "increment_models_lo": "15",
+        "provisional_tier": "D",
+        "tier_bound": "",
+        "audit_evidence_status": "conditional_point",
+        "reconciliation_note": "Seven-product conditional point retained. Seven Lord variants imply at least seven units if every eligible product supplies at most one conventional Lord. The supplied four Champion variants and Depredator consume five copies of shared model 1. Three Murderwing packs plus four Lords leave a deficit of two shared bodies. Five packs plus two Lords passes that named bottleneck. Exact selection pairings and other component capacities are unverified independently; retain 21 as conditional.",
+        "competitive_context": ""
+      },
+      "measurements": {
+        "retail": {
+          "baseline": {
+            "value": 1,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_retail"
+          },
+          "coverage": {
+            "value": 7,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_retail"
+          },
+          "additional": {
+            "value": 6,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_retail"
+          }
+        },
+        "models": {
+          "baseline": {
+            "value": 6,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_models"
+          },
+          "coverage": {
+            "value": 21,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_models"
+          },
+          "additional": {
+            "value": 15,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_models"
+          }
+        }
+      },
+      "eligibility": {
+        "source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=4",
+        "status": "listed_event_application_unverified"
+      },
+      "sources": {
+        "rules": "https://assets.warhammer-community.com/eng_28-01_kill_team_team_rules_murderwing-nk5ocpzzgd-qcvchireiu.pdf#page=5",
+        "productOrBuild": "https://taleofpainters.com/2026/01/review-kill-team-shadowhunt/",
+        "additional": [
+          "https://taleofpainters.com/2026/01/review-kill-team-shadowhunt/"
+        ]
+      }
+    },
+    {
+      "id": "nemesis_claw",
+      "ppoTeamId": 26,
+      "name": "Nemesis Claw",
+      "observationDate": "2026-12-09",
+      "audit": {
+        "observation_date": "2026-12-09",
+        "team": "Nemesis Claw",
+        "classified_2026_companion": "listed",
+        "legal_products": "1",
+        "coverage_products": "2",
+        "legal_physical_models": "6",
+        "coverage_physical_models": "15",
+        "assessment_status": "Classified: rules and kit reconciliation",
+        "team_rationale_and_uncertainty": "Four Visionaries, three Gunners, two Heavy Gunners, four fixed named specialists and two Warriors. Two ten-body packs provide the bodies. One kit supplies the first legal six.",
+        "rules_url": "https://assets.warhammer-community.com/eng_kt_teamrules_nemesis_claw_jan25-uedoq3iw0y-igfuclf6ez.pdf#page=4",
+        "product_or_build_url": "https://spruesandbrews.com/2024/04/06/kill-team-nightmare-review-and-unboxing-warhammer-40000/",
+        "additional_sources": "https://taleofpainters.com/2024/04/review-kill-team-nightmare/ | https://www.warhammer-community.com/en-gb/articles/UgBLUN1k/flayers-poisoners-and-prophetic-powers-getting-under-the-skin-of-the-nemesis-claw-kill-team/",
+        "audit_version": "1.0.0",
+        "source_record": "31",
+        "input_sha256": "83eb71b039920cac439528814217bda3942de0a4f2d472ae9336ac827ea2b28e",
+        "companion_listing_verified": "listed",
+        "companion_source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "effective_eligibility": "listed_event_application_unverified",
+        "baseline_retail": "1",
+        "baseline_retail_lo": "1",
+        "baseline_retail_hi": "1",
+        "baseline_retail_status": "documented_point",
+        "dmcc_retail": "2",
+        "dmcc_retail_lo": "2",
+        "dmcc_retail_hi": "2",
+        "dmcc_retail_status": "documented_point",
+        "baseline_models": "6",
+        "baseline_models_lo": "6",
+        "baseline_models_hi": "6",
+        "baseline_models_status": "documented_point",
+        "dmcc_models": "15",
+        "dmcc_models_lo": "15",
+        "dmcc_models_hi": "15",
+        "dmcc_models_status": "documented_point",
+        "increment_retail": "1",
+        "increment_retail_lo": "1",
+        "increment_models": "9",
+        "increment_models_lo": "9",
+        "provisional_tier": "B",
+        "tier_bound": "",
+        "audit_evidence_status": "documented_point",
+        "reconciliation_note": "Submitted source-linked observations retained within their stated scope.",
+        "competitive_context": ""
+      },
+      "measurements": {
+        "retail": {
+          "baseline": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_retail"
+          },
+          "coverage": {
+            "value": 2,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_retail"
+          },
+          "additional": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_retail"
+          }
+        },
+        "models": {
+          "baseline": {
+            "value": 6,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_models"
+          },
+          "coverage": {
+            "value": 15,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_models"
+          },
+          "additional": {
+            "value": 9,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_models"
+          }
+        }
+      },
+      "eligibility": {
+        "source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "status": "listed_event_application_unverified"
+      },
+      "sources": {
+        "rules": "https://assets.warhammer-community.com/eng_kt_teamrules_nemesis_claw_jan25-uedoq3iw0y-igfuclf6ez.pdf#page=4",
+        "productOrBuild": "https://spruesandbrews.com/2024/04/06/kill-team-nightmare-review-and-unboxing-warhammer-40000/",
+        "additional": [
+          "https://taleofpainters.com/2024/04/review-kill-team-nightmare/",
+          "https://www.warhammer-community.com/en-gb/articles/UgBLUN1k/flayers-poisoners-and-prophetic-powers-getting-under-the-skin-of-the-nemesis-claw-kill-team/"
+        ]
+      }
+    },
+    {
+      "id": "plague_marine",
+      "ppoTeamId": 30,
+      "name": "Plague Marines",
+      "observationDate": "2026-12-09",
+      "audit": {
+        "observation_date": "2026-12-09",
+        "team": "Plague Marines",
+        "classified_2026_companion": "listed",
+        "legal_products": "1",
+        "coverage_products": "1",
+        "legal_physical_models": "6",
+        "coverage_physical_models": "7",
+        "assessment_status": "Classified: rules and kit reconciliation",
+        "team_rationale_and_uncertainty": "Starter Set includes the seven fixed sculpts. Champion plus any five legally selected roles fields six figures.",
+        "rules_url": "https://assets.warhammer-community.com/eng_kt_plague_marines_mar25-inckg7wchm-oudlvlnkcm.pdf#page=3",
+        "product_or_build_url": "https://www.warhammer-community.com/en-gb/articles/B3EtzIYC/kill-team-starter-set-space-marines-vs-plague-marines/",
+        "additional_sources": "",
+        "audit_version": "1.0.0",
+        "source_record": "35",
+        "input_sha256": "83eb71b039920cac439528814217bda3942de0a4f2d472ae9336ac827ea2b28e",
+        "companion_listing_verified": "listed",
+        "companion_source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "effective_eligibility": "listed_event_application_unverified",
+        "baseline_retail": "1",
+        "baseline_retail_lo": "1",
+        "baseline_retail_hi": "1",
+        "baseline_retail_status": "documented_point",
+        "dmcc_retail": "1",
+        "dmcc_retail_lo": "1",
+        "dmcc_retail_hi": "1",
+        "dmcc_retail_status": "documented_point",
+        "baseline_models": "6",
+        "baseline_models_lo": "6",
+        "baseline_models_hi": "6",
+        "baseline_models_status": "documented_point",
+        "dmcc_models": "7",
+        "dmcc_models_lo": "7",
+        "dmcc_models_hi": "7",
+        "dmcc_models_status": "documented_point",
+        "increment_retail": "0",
+        "increment_retail_lo": "0",
+        "increment_models": "1",
+        "increment_models_lo": "1",
+        "provisional_tier": "A",
+        "tier_bound": "",
+        "audit_evidence_status": "documented_point",
+        "reconciliation_note": "Submitted source-linked observations retained within their stated scope.",
+        "competitive_context": ""
+      },
+      "measurements": {
+        "retail": {
+          "baseline": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_retail"
+          },
+          "coverage": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_retail"
+          },
+          "additional": {
+            "value": 0,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_retail"
+          }
+        },
+        "models": {
+          "baseline": {
+            "value": 6,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_models"
+          },
+          "coverage": {
+            "value": 7,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_models"
+          },
+          "additional": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_models"
+          }
+        }
+      },
+      "eligibility": {
+        "source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "status": "listed_event_application_unverified"
+      },
+      "sources": {
+        "rules": "https://assets.warhammer-community.com/eng_kt_plague_marines_mar25-inckg7wchm-oudlvlnkcm.pdf#page=3",
+        "productOrBuild": "https://www.warhammer-community.com/en-gb/articles/B3EtzIYC/kill-team-starter-set-space-marines-vs-plague-marines/",
+        "additional": []
+      }
+    },
+    {
+      "id": "ratling",
+      "ppoTeamId": 31,
+      "name": "Ratlings",
+      "observationDate": "2026-12-09",
+      "audit": {
+        "observation_date": "2026-12-09",
+        "team": "Ratlings",
+        "classified_2026_companion": "listed",
+        "legal_products": "1",
+        "coverage_products": "4",
+        "legal_physical_models": "11",
+        "coverage_physical_models": "17",
+        "assessment_status": "Calibration-based; see row limitations",
+        "team_rationale_and_uncertainty": "Two Ratlings boxes supply both Fixers and infantry. Two Bullgryn boxes supply four pairings and one Ogryn. August player advice favoured three abhumans, with two in some close-quarters matchups.",
+        "rules_url": "https://assets.warhammer-community.com/eng_02-12_kill_team_team_rules_ratlings-mcwb10vhdu-5taehpo65u.pdf#page=5",
+        "product_or_build_url": "https://buildinstructions.com/pdf-downloads/Kill-Team-Ratlings.pdf",
+        "additional_sources": "https://buildinstructions.com/pdf-downloads/Astra-Militarum-Bullgryns-and-Ogryns.pdf | https://www.reddit.com/r/killteam/comments/1vjkvad/ratlings_kill_team/",
+        "audit_version": "1.0.0",
+        "source_record": "36",
+        "input_sha256": "83eb71b039920cac439528814217bda3942de0a4f2d472ae9336ac827ea2b28e",
+        "companion_listing_verified": "listed",
+        "companion_source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "effective_eligibility": "listed_event_application_unverified",
+        "baseline_retail": "1",
+        "baseline_retail_lo": "1",
+        "baseline_retail_hi": "1",
+        "baseline_retail_status": "conditional_point",
+        "dmcc_retail": "4",
+        "dmcc_retail_lo": "4",
+        "dmcc_retail_hi": "4",
+        "dmcc_retail_status": "conditional_point",
+        "baseline_models": "11",
+        "baseline_models_lo": "11",
+        "baseline_models_hi": "11",
+        "baseline_models_status": "conditional_point",
+        "dmcc_models": "17",
+        "dmcc_models_lo": "17",
+        "dmcc_models_hi": "17",
+        "dmcc_models_status": "conditional_point",
+        "increment_retail": "3",
+        "increment_retail_lo": "3",
+        "increment_models": "6",
+        "increment_models_lo": "6",
+        "provisional_tier": "D",
+        "tier_bound": "",
+        "audit_evidence_status": "conditional_point",
+        "reconciliation_note": "Retain Gate 3C conditional 1→4 packs and 11→17 models. Official part and SKU constraints remain open.",
+        "competitive_context": "Supplied August player discussion recommends three abhumans, or two in some close-quarters matchups. Single community account; currency and context limited."
+      },
+      "measurements": {
+        "retail": {
+          "baseline": {
+            "value": 1,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_retail"
+          },
+          "coverage": {
+            "value": 4,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_retail"
+          },
+          "additional": {
+            "value": 3,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_retail"
+          }
+        },
+        "models": {
+          "baseline": {
+            "value": 11,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_models"
+          },
+          "coverage": {
+            "value": 17,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_models"
+          },
+          "additional": {
+            "value": 6,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_models"
+          }
+        }
+      },
+      "eligibility": {
+        "source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "status": "listed_event_application_unverified"
+      },
+      "sources": {
+        "rules": "https://assets.warhammer-community.com/eng_02-12_kill_team_team_rules_ratlings-mcwb10vhdu-5taehpo65u.pdf#page=5",
+        "productOrBuild": "https://buildinstructions.com/pdf-downloads/Kill-Team-Ratlings.pdf",
+        "additional": [
+          "https://buildinstructions.com/pdf-downloads/Astra-Militarum-Bullgryns-and-Ogryns.pdf",
+          "https://www.reddit.com/r/killteam/comments/1vjkvad/ratlings_kill_team/"
+        ]
+      }
+    },
+    {
+      "id": "ravener",
+      "ppoTeamId": 43,
+      "name": "Raveners",
+      "observationDate": "2026-12-09",
+      "audit": {
+        "observation_date": "2026-12-09",
+        "team": "Raveners",
+        "classified_2026_companion": "listed",
+        "legal_products": "1",
+        "coverage_products": "2",
+        "legal_physical_models": "5",
+        "coverage_physical_models": "6",
+        "assessment_status": "Rules and kit evidence; ≥ denotes lower bound",
+        "team_rationale_and_uncertainty": "One Prime plus the five selectable types. The fifth body branches between Venomspitter and Warrior, so a second kit supplies the sixth body.",
+        "rules_url": "https://assets.warhammer-community.com/eng_17-12_kt_raveners_online_rules-essk6jkv2r-uoltqtiunq.pdf#page=3",
+        "product_or_build_url": "https://taleofpainters.com/2025/06/review-kill-team-typhon/",
+        "additional_sources": "",
+        "audit_version": "1.0.0",
+        "source_record": "37",
+        "input_sha256": "83eb71b039920cac439528814217bda3942de0a4f2d472ae9336ac827ea2b28e",
+        "companion_listing_verified": "listed",
+        "companion_source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "effective_eligibility": "listed_event_application_unverified",
+        "baseline_retail": "1",
+        "baseline_retail_lo": "1",
+        "baseline_retail_hi": "1",
+        "baseline_retail_status": "documented_point",
+        "dmcc_retail": "2",
+        "dmcc_retail_lo": "2",
+        "dmcc_retail_hi": "2",
+        "dmcc_retail_status": "documented_point",
+        "baseline_models": "5",
+        "baseline_models_lo": "5",
+        "baseline_models_hi": "5",
+        "baseline_models_status": "documented_point",
+        "dmcc_models": "6",
+        "dmcc_models_lo": "6",
+        "dmcc_models_hi": "6",
+        "dmcc_models_status": "documented_point",
+        "increment_retail": "1",
+        "increment_retail_lo": "1",
+        "increment_models": "1",
+        "increment_models_lo": "1",
+        "provisional_tier": "B",
+        "tier_bound": "",
+        "audit_evidence_status": "documented_point",
+        "reconciliation_note": "Submitted source-linked observations retained within their stated scope.",
+        "competitive_context": ""
+      },
+      "measurements": {
+        "retail": {
+          "baseline": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_retail"
+          },
+          "coverage": {
+            "value": 2,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_retail"
+          },
+          "additional": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_retail"
+          }
+        },
+        "models": {
+          "baseline": {
+            "value": 5,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_models"
+          },
+          "coverage": {
+            "value": 6,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_models"
+          },
+          "additional": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_models"
+          }
+        }
+      },
+      "eligibility": {
+        "source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "status": "listed_event_application_unverified"
+      },
+      "sources": {
+        "rules": "https://assets.warhammer-community.com/eng_17-12_kt_raveners_online_rules-essk6jkv2r-uoltqtiunq.pdf#page=3",
+        "productOrBuild": "https://taleofpainters.com/2025/06/review-kill-team-typhon/",
+        "additional": []
+      }
+    },
+    {
+      "id": "sanctifier",
+      "ppoTeamId": 32,
+      "name": "Sanctifiers",
+      "observationDate": "2026-12-09",
+      "audit": {
+        "observation_date": "2026-12-09",
+        "team": "Sanctifiers",
+        "classified_2026_companion": "listed",
+        "legal_products": "1",
+        "coverage_products": "2",
+        "legal_physical_models": "11",
+        "coverage_physical_models": "14",
+        "assessment_status": "Classified: rules and kit reconciliation",
+        "team_rationale_and_uncertainty": "Two kits provide duplicate Missionary bodies and brazier/icon arms. Allocate the two builds of Missionary 1 across copies to plasma and melta and the two builds of Missionary 2 to flamer/brazier and flamer/relic. Keep the Confessor, Cherub and eight other role builds.",
+        "rules_url": "https://assets.warhammer-community.com/eng_kt_teamrules_sanctifiers-q8qo0bjsrl-dzctvhlcn3.pdf#page=5",
+        "product_or_build_url": "https://taleofpainters.com/2025/03/review-kill-team-blood-and-zeal/",
+        "additional_sources": "https://taleofpainters.com/category/kill-team/page/2/ | https://taleofpainters.com/2025/03/review-kill-team-blood-and-zeal/",
+        "audit_version": "1.0.0",
+        "source_record": "38",
+        "input_sha256": "83eb71b039920cac439528814217bda3942de0a4f2d472ae9336ac827ea2b28e",
+        "companion_listing_verified": "listed",
+        "companion_source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "effective_eligibility": "listed_event_application_unverified",
+        "baseline_retail": "1",
+        "baseline_retail_lo": "1",
+        "baseline_retail_hi": "1",
+        "baseline_retail_status": "documented_point",
+        "dmcc_retail": "2",
+        "dmcc_retail_lo": "2",
+        "dmcc_retail_hi": "2",
+        "dmcc_retail_status": "documented_point",
+        "baseline_models": "11",
+        "baseline_models_lo": "11",
+        "baseline_models_hi": "11",
+        "baseline_models_status": "documented_point",
+        "dmcc_models": "14",
+        "dmcc_models_lo": "14",
+        "dmcc_models_hi": "14",
+        "dmcc_models_status": "documented_point",
+        "increment_retail": "1",
+        "increment_retail_lo": "1",
+        "increment_models": "3",
+        "increment_models_lo": "3",
+        "provisional_tier": "B",
+        "tier_bound": "",
+        "audit_evidence_status": "documented_point",
+        "reconciliation_note": "Submitted source-linked observations retained within their stated scope.",
+        "competitive_context": ""
+      },
+      "measurements": {
+        "retail": {
+          "baseline": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_retail"
+          },
+          "coverage": {
+            "value": 2,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_retail"
+          },
+          "additional": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_retail"
+          }
+        },
+        "models": {
+          "baseline": {
+            "value": 11,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_models"
+          },
+          "coverage": {
+            "value": 14,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_models"
+          },
+          "additional": {
+            "value": 3,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_models"
+          }
+        }
+      },
+      "eligibility": {
+        "source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "status": "listed_event_application_unverified"
+      },
+      "sources": {
+        "rules": "https://assets.warhammer-community.com/eng_kt_teamrules_sanctifiers-q8qo0bjsrl-dzctvhlcn3.pdf#page=5",
+        "productOrBuild": "https://taleofpainters.com/2025/03/review-kill-team-blood-and-zeal/",
+        "additional": [
+          "https://taleofpainters.com/category/kill-team/page/2/",
+          "https://taleofpainters.com/2025/03/review-kill-team-blood-and-zeal/"
+        ]
+      }
+    },
+    {
+      "id": "scout_squad",
+      "ppoTeamId": 33,
+      "name": "Scout Squad",
+      "observationDate": "2026-12-09",
+      "audit": {
+        "observation_date": "2026-12-09",
+        "team": "Scout Squad",
+        "classified_2026_companion": "listed",
+        "legal_products": "1",
+        "coverage_products": "2",
+        "legal_physical_models": "9",
+        "coverage_physical_models": "11",
+        "assessment_status": "Classified: rules and kit reconciliation",
+        "team_rationale_and_uncertainty": "Each kit has two identical five-body frames. The third Sergeant fit and the other eight builds require more than ten bodies; a second kit provides two additional copies of every frame.",
+        "rules_url": "https://assets.warhammer-community.com/eng_02-12_kill_team_team_rules_scout_squad-ypsc7zp9g9-laxgtgda9k.pdf#page=3",
+        "product_or_build_url": "https://www.youtube.com/watch?v=EYg6-nvG8Tc",
+        "additional_sources": "https://www.warhammer-community.com/en-gb/articles/dd1aYLCB/space-marine-scout-squad-kit-focus-anatomy-of-a-novitiate/",
+        "audit_version": "1.0.0",
+        "source_record": "39",
+        "input_sha256": "83eb71b039920cac439528814217bda3942de0a4f2d472ae9336ac827ea2b28e",
+        "companion_listing_verified": "listed",
+        "companion_source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "effective_eligibility": "listed_event_application_unverified",
+        "baseline_retail": "1",
+        "baseline_retail_lo": "1",
+        "baseline_retail_hi": "1",
+        "baseline_retail_status": "documented_point",
+        "dmcc_retail": "2",
+        "dmcc_retail_lo": "2",
+        "dmcc_retail_hi": "2",
+        "dmcc_retail_status": "documented_point",
+        "baseline_models": "9",
+        "baseline_models_lo": "9",
+        "baseline_models_hi": "9",
+        "baseline_models_status": "documented_point",
+        "dmcc_models": "11",
+        "dmcc_models_lo": "11",
+        "dmcc_models_hi": "11",
+        "dmcc_models_status": "documented_point",
+        "increment_retail": "1",
+        "increment_retail_lo": "1",
+        "increment_models": "2",
+        "increment_models_lo": "2",
+        "provisional_tier": "B",
+        "tier_bound": "",
+        "audit_evidence_status": "documented_point",
+        "reconciliation_note": "Submitted source-linked observations retained within their stated scope.",
+        "competitive_context": ""
+      },
+      "measurements": {
+        "retail": {
+          "baseline": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_retail"
+          },
+          "coverage": {
+            "value": 2,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_retail"
+          },
+          "additional": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_retail"
+          }
+        },
+        "models": {
+          "baseline": {
+            "value": 9,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_models"
+          },
+          "coverage": {
+            "value": 11,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_models"
+          },
+          "additional": {
+            "value": 2,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_models"
+          }
+        }
+      },
+      "eligibility": {
+        "source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "status": "listed_event_application_unverified"
+      },
+      "sources": {
+        "rules": "https://assets.warhammer-community.com/eng_02-12_kill_team_team_rules_scout_squad-ypsc7zp9g9-laxgtgda9k.pdf#page=3",
+        "productOrBuild": "https://www.youtube.com/watch?v=EYg6-nvG8Tc",
+        "additional": [
+          "https://www.warhammer-community.com/en-gb/articles/dd1aYLCB/space-marine-scout-squad-kit-focus-anatomy-of-a-novitiate/"
+        ]
+      }
+    },
+    {
+      "id": "spectre_squad",
+      "ppoTeamId": 55,
+      "name": "Spectre Squad",
+      "observationDate": "2026-12-09",
+      "audit": {
+        "observation_date": "2026-12-09",
+        "team": "Spectre Squad",
+        "classified_2026_companion": "listed",
+        "legal_products": "1",
+        "coverage_products": "2",
+        "legal_physical_models": "11",
+        "coverage_physical_models": "14",
+        "assessment_status": "Rules and kit evidence; ≥ denotes lower bound",
+        "team_rationale_and_uncertainty": "Ten soldiers and the Beacon deploy. Full coverage uses the leader, eight fixed specialists, two Gunners, two Troopers and the Beacon. One kit provides ten soldier bodies.",
+        "rules_url": "https://assets.warhammer-community.com/eng_06-05_kill_team_team_rules_spectre_squad-1hh9tzldof-o7cbgock2y.pdf#page=5",
+        "product_or_build_url": "https://spruesandbrews.com/2026/05/09/kill-team-terror-on-devlan-unboxing-and-review-warhammer-40000/",
+        "additional_sources": "",
+        "audit_version": "1.0.0",
+        "source_record": "40",
+        "input_sha256": "83eb71b039920cac439528814217bda3942de0a4f2d472ae9336ac827ea2b28e",
+        "companion_listing_verified": "listed",
+        "companion_source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=4",
+        "effective_eligibility": "listed_event_application_unverified",
+        "baseline_retail": "1",
+        "baseline_retail_lo": "1",
+        "baseline_retail_hi": "1",
+        "baseline_retail_status": "documented_point",
+        "dmcc_retail": "2",
+        "dmcc_retail_lo": "2",
+        "dmcc_retail_hi": "2",
+        "dmcc_retail_status": "documented_point",
+        "baseline_models": "11",
+        "baseline_models_lo": "11",
+        "baseline_models_hi": "11",
+        "baseline_models_status": "documented_point",
+        "dmcc_models": "14",
+        "dmcc_models_lo": "14",
+        "dmcc_models_hi": "14",
+        "dmcc_models_status": "documented_point",
+        "increment_retail": "1",
+        "increment_retail_lo": "1",
+        "increment_models": "3",
+        "increment_models_lo": "3",
+        "provisional_tier": "B",
+        "tier_bound": "",
+        "audit_evidence_status": "documented_point",
+        "reconciliation_note": "Submitted source-linked observations retained within their stated scope.",
+        "competitive_context": ""
+      },
+      "measurements": {
+        "retail": {
+          "baseline": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_retail"
+          },
+          "coverage": {
+            "value": 2,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_retail"
+          },
+          "additional": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_retail"
+          }
+        },
+        "models": {
+          "baseline": {
+            "value": 11,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_models"
+          },
+          "coverage": {
+            "value": 14,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_models"
+          },
+          "additional": {
+            "value": 3,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_models"
+          }
+        }
+      },
+      "eligibility": {
+        "source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=4",
+        "status": "listed_event_application_unverified"
+      },
+      "sources": {
+        "rules": "https://assets.warhammer-community.com/eng_06-05_kill_team_team_rules_spectre_squad-1hh9tzldof-o7cbgock2y.pdf#page=5",
+        "productOrBuild": "https://spruesandbrews.com/2026/05/09/kill-team-terror-on-devlan-unboxing-and-review-warhammer-40000/",
+        "additional": []
+      }
+    },
+    {
+      "id": "tempestus_aquilon",
+      "ppoTeamId": 35,
+      "name": "Tempestus Aquilons",
+      "observationDate": "2026-12-09",
+      "audit": {
+        "observation_date": "2026-12-09",
+        "team": "Tempestus Aquilons",
+        "classified_2026_companion": "listed",
+        "legal_products": "1",
+        "coverage_products": "3",
+        "legal_physical_models": "11",
+        "coverage_physical_models": "15",
+        "assessment_status": "Calibration-based; see row limitations",
+        "team_rationale_and_uncertainty": "Three permanent sentry mounts require three kits. Two Gunner weapons share arms and the laspistol Tempestor shares pistol 10 with the Gunfighter.",
+        "rules_url": "https://assets.warhammer-community.com/eng_tempestus_aquilons_online_rules-ulwuv6xiox-urjoo7nn95.pdf#page=4",
+        "product_or_build_url": "https://buildinstructions.com/pdf-downloads/Kill-Team-Tempestus-Aquilons-HQ.pdf",
+        "additional_sources": "",
+        "audit_version": "1.0.0",
+        "source_record": "41",
+        "input_sha256": "83eb71b039920cac439528814217bda3942de0a4f2d472ae9336ac827ea2b28e",
+        "companion_listing_verified": "listed",
+        "companion_source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "effective_eligibility": "listed_event_application_unverified",
+        "baseline_retail": "1",
+        "baseline_retail_lo": "1",
+        "baseline_retail_hi": "1",
+        "baseline_retail_status": "conditional_point",
+        "dmcc_retail": "3",
+        "dmcc_retail_lo": "3",
+        "dmcc_retail_hi": "3",
+        "dmcc_retail_status": "conditional_point",
+        "baseline_models": "11",
+        "baseline_models_lo": "11",
+        "baseline_models_hi": "11",
+        "baseline_models_status": "conditional_point",
+        "dmcc_models": "15",
+        "dmcc_models_lo": "15",
+        "dmcc_models_hi": "15",
+        "dmcc_models_status": "conditional_point",
+        "increment_retail": "2",
+        "increment_retail_lo": "2",
+        "increment_models": "4",
+        "increment_models_lo": "4",
+        "provisional_tier": "C",
+        "tier_bound": "",
+        "audit_evidence_status": "conditional_point",
+        "reconciliation_note": "Retain Gate 3C conditional 1→3 packs and 11→15 models. Provisional assembly under shared parts and three permanent sentry mounts.",
+        "competitive_context": ""
+      },
+      "measurements": {
+        "retail": {
+          "baseline": {
+            "value": 1,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_retail"
+          },
+          "coverage": {
+            "value": 3,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_retail"
+          },
+          "additional": {
+            "value": 2,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_retail"
+          }
+        },
+        "models": {
+          "baseline": {
+            "value": 11,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_models"
+          },
+          "coverage": {
+            "value": 15,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_models"
+          },
+          "additional": {
+            "value": 4,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_models"
+          }
+        }
+      },
+      "eligibility": {
+        "source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "status": "listed_event_application_unverified"
+      },
+      "sources": {
+        "rules": "https://assets.warhammer-community.com/eng_tempestus_aquilons_online_rules-ulwuv6xiox-urjoo7nn95.pdf#page=4",
+        "productOrBuild": "https://buildinstructions.com/pdf-downloads/Kill-Team-Tempestus-Aquilons-HQ.pdf",
+        "additional": []
+      }
+    },
+    {
+      "id": "vespid_stingwing",
+      "ppoTeamId": 37,
+      "name": "Vespid Stingwings",
+      "observationDate": "2026-12-09",
+      "audit": {
+        "observation_date": "2026-12-09",
+        "team": "Vespid Stingwings",
+        "classified_2026_companion": "listed",
+        "legal_products": "1",
+        "coverage_products": "1",
+        "legal_physical_models": "11",
+        "coverage_physical_models": "11",
+        "assessment_status": "Calibration-based; see row limitations",
+        "team_rationale_and_uncertainty": "Leader, four specialists, five Warriors and drone coexist. A sixth Warrior is optional in play and outside one-of-each inventory.",
+        "rules_url": "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_vespid_stingwings-nlzpwv7uek-hi7rw05vox.pdf#page=4",
+        "product_or_build_url": "https://valhallahobby.com/shop/product/kill-team-vespid-stingwings/",
+        "additional_sources": "https://buildinstructions.com/pdf-downloads/Kill-Team-Vespid-Stingwings.pdf",
+        "audit_version": "1.0.0",
+        "source_record": "42",
+        "input_sha256": "83eb71b039920cac439528814217bda3942de0a4f2d472ae9336ac827ea2b28e",
+        "companion_listing_verified": "listed",
+        "companion_source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "effective_eligibility": "listed_event_application_unverified",
+        "baseline_retail": "1",
+        "baseline_retail_lo": "1",
+        "baseline_retail_hi": "1",
+        "baseline_retail_status": "conditional_point",
+        "dmcc_retail": "1",
+        "dmcc_retail_lo": "1",
+        "dmcc_retail_hi": "1",
+        "dmcc_retail_status": "conditional_point",
+        "baseline_models": "11",
+        "baseline_models_lo": "11",
+        "baseline_models_hi": "11",
+        "baseline_models_status": "conditional_point",
+        "dmcc_models": "11",
+        "dmcc_models_lo": "11",
+        "dmcc_models_hi": "11",
+        "dmcc_models_status": "conditional_point",
+        "increment_retail": "0",
+        "increment_retail_lo": "0",
+        "increment_models": "0",
+        "increment_models_lo": "0",
+        "provisional_tier": "S",
+        "tier_bound": "",
+        "audit_evidence_status": "conditional_point",
+        "reconciliation_note": "Retain submitted one-pack, 11-model point as conditional. Gate 3C independent assembly was a hypothesis.",
+        "competitive_context": ""
+      },
+      "measurements": {
+        "retail": {
+          "baseline": {
+            "value": 1,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_retail"
+          },
+          "coverage": {
+            "value": 1,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_retail"
+          },
+          "additional": {
+            "value": 0,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_retail"
+          }
+        },
+        "models": {
+          "baseline": {
+            "value": 11,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_models"
+          },
+          "coverage": {
+            "value": 11,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_models"
+          },
+          "additional": {
+            "value": 0,
+            "status": "conditional_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_models"
+          }
+        }
+      },
+      "eligibility": {
+        "source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "status": "listed_event_application_unverified"
+      },
+      "sources": {
+        "rules": "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_vespid_stingwings-nlzpwv7uek-hi7rw05vox.pdf#page=4",
+        "productOrBuild": "https://valhallahobby.com/shop/product/kill-team-vespid-stingwings/",
+        "additional": [
+          "https://buildinstructions.com/pdf-downloads/Kill-Team-Vespid-Stingwings.pdf"
+        ]
+      }
+    },
+    {
+      "id": "wolf_scout",
+      "ppoTeamId": 47,
+      "name": "Wolf Scouts",
+      "observationDate": "2026-12-09",
+      "audit": {
+        "observation_date": "2026-12-09",
+        "team": "Wolf Scouts",
+        "classified_2026_companion": "listed",
+        "legal_products": "1",
+        "coverage_products": "2",
+        "legal_physical_models": "6",
+        "coverage_physical_models": "8",
+        "assessment_status": "Rules and kit evidence; ≥ denotes lower bound",
+        "team_rationale_and_uncertainty": "Two kit copies give both Pack Leader and Frosteye, both Hunter and Trapmaster, and a second copy of the backpack shared by the Pack Leader and Skjald.",
+        "rules_url": "https://assets.warhammer-community.com/eng_17-12_killteam_wolf_scouts_online_rules-horilonqxy-kie3resg88.pdf#page=4",
+        "product_or_build_url": "https://taleofpainters.com/2025/11/review-kill-team-dead-silence/",
+        "additional_sources": "",
+        "audit_version": "1.0.0",
+        "source_record": "45",
+        "input_sha256": "83eb71b039920cac439528814217bda3942de0a4f2d472ae9336ac827ea2b28e",
+        "companion_listing_verified": "listed",
+        "companion_source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=4",
+        "effective_eligibility": "listed_event_application_unverified",
+        "baseline_retail": "1",
+        "baseline_retail_lo": "1",
+        "baseline_retail_hi": "1",
+        "baseline_retail_status": "documented_point",
+        "dmcc_retail": "2",
+        "dmcc_retail_lo": "2",
+        "dmcc_retail_hi": "2",
+        "dmcc_retail_status": "documented_point",
+        "baseline_models": "6",
+        "baseline_models_lo": "6",
+        "baseline_models_hi": "6",
+        "baseline_models_status": "documented_point",
+        "dmcc_models": "8",
+        "dmcc_models_lo": "8",
+        "dmcc_models_hi": "8",
+        "dmcc_models_status": "documented_point",
+        "increment_retail": "1",
+        "increment_retail_lo": "1",
+        "increment_models": "2",
+        "increment_models_lo": "2",
+        "provisional_tier": "B",
+        "tier_bound": "",
+        "audit_evidence_status": "documented_point",
+        "reconciliation_note": "Submitted source-linked observations retained within their stated scope.",
+        "competitive_context": ""
+      },
+      "measurements": {
+        "retail": {
+          "baseline": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_retail"
+          },
+          "coverage": {
+            "value": 2,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_retail"
+          },
+          "additional": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_retail"
+          }
+        },
+        "models": {
+          "baseline": {
+            "value": 6,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_models"
+          },
+          "coverage": {
+            "value": 8,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_models"
+          },
+          "additional": {
+            "value": 2,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_models"
+          }
+        }
+      },
+      "eligibility": {
+        "source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=4",
+        "status": "listed_event_application_unverified"
+      },
+      "sources": {
+        "rules": "https://assets.warhammer-community.com/eng_17-12_killteam_wolf_scouts_online_rules-horilonqxy-kie3resg88.pdf#page=4",
+        "productOrBuild": "https://taleofpainters.com/2025/11/review-kill-team-dead-silence/",
+        "additional": []
+      }
+    },
+    {
+      "id": "wrecka_krew",
+      "ppoTeamId": 41,
+      "name": "Wrecka Krew",
+      "observationDate": "2026-12-09",
+      "audit": {
+        "observation_date": "2026-12-09",
+        "team": "Wrecka Krew",
+        "classified_2026_companion": "listed",
+        "legal_products": "1",
+        "coverage_products": "2",
+        "legal_physical_models": "8",
+        "coverage_physical_models": "11",
+        "assessment_status": "Rules and kit evidence; ≥ denotes lower bound",
+        "team_rationale_and_uncertainty": "Two Boss Nob builds, three Breaka Boy identities, two Gunner weapons, two Rokkit profiles and the two mandatory Bomb Squigs.",
+        "rules_url": "https://assets.warhammer-community.com/eng_kt_wrecka_krew_mar25-gcwijtoqyj-sidvfdvxzw.pdf#page=4",
+        "product_or_build_url": "https://taleofpainters.com/2024/12/review-kill-team-brutal-and-cunning/",
+        "additional_sources": "https://spruesandbrews.com/2024/12/07/kill-team-brutal-and-cunning-unboxing-video-and-review-warhammer-40000/",
+        "audit_version": "1.0.0",
+        "source_record": "46",
+        "input_sha256": "83eb71b039920cac439528814217bda3942de0a4f2d472ae9336ac827ea2b28e",
+        "companion_listing_verified": "listed",
+        "companion_source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "effective_eligibility": "listed_event_application_unverified",
+        "baseline_retail": "1",
+        "baseline_retail_lo": "1",
+        "baseline_retail_hi": "1",
+        "baseline_retail_status": "documented_point",
+        "dmcc_retail": "2",
+        "dmcc_retail_lo": "2",
+        "dmcc_retail_hi": "2",
+        "dmcc_retail_status": "documented_point",
+        "baseline_models": "8",
+        "baseline_models_lo": "8",
+        "baseline_models_hi": "8",
+        "baseline_models_status": "documented_point",
+        "dmcc_models": "11",
+        "dmcc_models_lo": "11",
+        "dmcc_models_hi": "11",
+        "dmcc_models_status": "documented_point",
+        "increment_retail": "1",
+        "increment_retail_lo": "1",
+        "increment_models": "3",
+        "increment_models_lo": "3",
+        "provisional_tier": "B",
+        "tier_bound": "",
+        "audit_evidence_status": "documented_point",
+        "reconciliation_note": "Submitted source-linked observations retained within their stated scope.",
+        "competitive_context": ""
+      },
+      "measurements": {
+        "retail": {
+          "baseline": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_retail"
+          },
+          "coverage": {
+            "value": 2,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_retail"
+          },
+          "additional": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_retail"
+          }
+        },
+        "models": {
+          "baseline": {
+            "value": 8,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_models"
+          },
+          "coverage": {
+            "value": 11,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_models"
+          },
+          "additional": {
+            "value": 3,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_models"
+          }
+        }
+      },
+      "eligibility": {
+        "source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=3",
+        "status": "listed_event_application_unverified"
+      },
+      "sources": {
+        "rules": "https://assets.warhammer-community.com/eng_kt_wrecka_krew_mar25-gcwijtoqyj-sidvfdvxzw.pdf#page=4",
+        "productOrBuild": "https://taleofpainters.com/2024/12/review-kill-team-brutal-and-cunning/",
+        "additional": [
+          "https://spruesandbrews.com/2024/12/07/kill-team-brutal-and-cunning-unboxing-video-and-review-warhammer-40000/"
+        ]
+      }
+    },
+    {
+      "id": "xv26_stealth_suit",
+      "ppoTeamId": 48,
+      "name": "XV26 Stealth Battlesuits",
+      "observationDate": "2026-12-09",
+      "audit": {
+        "observation_date": "2026-12-09",
+        "team": "XV26 Stealth Battlesuits",
+        "classified_2026_companion": "listed",
+        "legal_products": "1",
+        "coverage_products": "2",
+        "legal_physical_models": "7",
+        "coverage_physical_models": "10",
+        "assessment_status": "Classified: rules and kit reconciliation",
+        "team_rationale_and_uncertainty": "Two Shas’vre, two Infiltrators, four fixed battlesuit specialists and both mandatory drones. One pack has five battlesuits. Two pack copies allow the alternative Shas’vre and spare Infiltrators.",
+        "rules_url": "https://assets.warhammer-community.com/eng_17-12_killteam_xv26_stealth_battlesuits_online_rules-noe604q009-vmw72m7mmx.pdf#page=4",
+        "product_or_build_url": "https://taleofpainters.com/2025/11/review-kill-team-dead-silence/",
+        "additional_sources": "https://taleofpainters.com/category/reviews/page/8/ | https://taleofpainters.com/2025/11/review-kill-team-dead-silence/",
+        "audit_version": "1.0.0",
+        "source_record": "48",
+        "input_sha256": "83eb71b039920cac439528814217bda3942de0a4f2d472ae9336ac827ea2b28e",
+        "companion_listing_verified": "listed",
+        "companion_source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=4",
+        "effective_eligibility": "listed_event_application_unverified",
+        "baseline_retail": "1",
+        "baseline_retail_lo": "1",
+        "baseline_retail_hi": "1",
+        "baseline_retail_status": "documented_point",
+        "dmcc_retail": "2",
+        "dmcc_retail_lo": "2",
+        "dmcc_retail_hi": "2",
+        "dmcc_retail_status": "documented_point",
+        "baseline_models": "7",
+        "baseline_models_lo": "7",
+        "baseline_models_hi": "7",
+        "baseline_models_status": "documented_point",
+        "dmcc_models": "10",
+        "dmcc_models_lo": "10",
+        "dmcc_models_hi": "10",
+        "dmcc_models_status": "documented_point",
+        "increment_retail": "1",
+        "increment_retail_lo": "1",
+        "increment_models": "3",
+        "increment_models_lo": "3",
+        "provisional_tier": "B",
+        "tier_bound": "",
+        "audit_evidence_status": "documented_point",
+        "reconciliation_note": "Submitted source-linked observations retained within their stated scope.",
+        "competitive_context": ""
+      },
+      "measurements": {
+        "retail": {
+          "baseline": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_retail"
+          },
+          "coverage": {
+            "value": 2,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_retail"
+          },
+          "additional": {
+            "value": 1,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_retail"
+          }
+        },
+        "models": {
+          "baseline": {
+            "value": 7,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "baseline_models"
+          },
+          "coverage": {
+            "value": 10,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "dmcc_models"
+          },
+          "additional": {
+            "value": 3,
+            "status": "documented_point",
+            "lowerBound": null,
+            "upperBound": null,
+            "scope": null,
+            "origin": "increment_models"
+          }
+        }
+      },
+      "eligibility": {
+        "source": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf#page=4",
+        "status": "listed_event_application_unverified"
+      },
+      "sources": {
+        "rules": "https://assets.warhammer-community.com/eng_17-12_killteam_xv26_stealth_battlesuits_online_rules-noe604q009-vmw72m7mmx.pdf#page=4",
+        "productOrBuild": "https://taleofpainters.com/2025/11/review-kill-team-dead-silence/",
+        "additional": [
+          "https://taleofpainters.com/category/reviews/page/8/",
+          "https://taleofpainters.com/2025/11/review-kill-team-dead-silence/"
+        ]
+      }
+    }
+  ]
+}</script>
+  <script type="application/json" id="presentation-data">{"photos": {}}</script>
+  <script>"use strict";
+
+const data = JSON.parse(document.querySelector("#dmcc-data").textContent);
+const presentation = JSON.parse(document.querySelector("#presentation-data").textContent);
+const units = { retail: "Retail products", models: "Physical models" };
+const evidence = {
+  documented_point: ["Documented point", "The original audit reports a point supported by documented evidence in the audit scope."],
+  conditional_point: ["Conditional point", "The original audit reports a point that depends on product, rules or assembly assumptions."],
+  conditional_lower_bound: ["Conditional lower bound", "A floor applies within the stated scope. The team profile describes the assumptions behind the floor."],
+  unresolved: ["Unresolved", "The source does not supply a usable estimate or a numerical bound."],
+};
+const phases = { baseline: "Baseline", additional: "Additional", coverage: "Coverage total" };
+const form = document.querySelector("#controls");
+const statusSelect = form.elements.status;
+const rows = document.querySelector("#rows");
+const dialog = document.querySelector("#team-detail");
+const details = document.querySelector("#detail-content");
+const collator = new Intl.Collator("en", { sensitivity: "base" });
+const scales = Object.fromEntries(Object.keys(units).map(unit => [
+  unit, Math.max(1, ...data.teams.flatMap(team =>
+    Object.values(team.measurements[unit]).map(measure => measure.value ?? 0)
+  )),
+]));
+
+function node(tag, content, className) {
+  const element = document.createElement(tag);
+  if (content !== undefined) element.textContent = content;
+  if (className) element.className = className;
+  return element;
+}
+
+function link(title, url) {
+  const element = node("a", title);
+  const target = new URL(url, location.href);
+  if (target.protocol === "https:") element.href = target.href;
+  return element;
+}
+
+function hasUnresolved(measure) {
+  return measure.value === null && measure.lowerBound === null && measure.upperBound === null;
+}
+
+function fillMeasurement(cell, measure, phase, scale) {
+  let text = "Unresolved";
+  if (measure.value !== null) text = measure.value.toLocaleString("en");
+  else if (measure.lowerBound !== null && measure.upperBound !== null) {
+    text = `${measure.lowerBound}–${measure.upperBound}`;
+  } else if (measure.lowerBound !== null) text = `≥${measure.lowerBound}`;
+  else if (measure.upperBound !== null) text = `≤${measure.upperBound}`;
+  cell.append(node("span", text, measure.value === null ? "number uncertain" : "number"));
+  const label = evidence[measure.status][0];
+  const scope = measure.scope ? ` · ${measure.scope.toLowerCase()}` : "";
+  cell.append(node("span", label + scope, `evidence ${measure.status}`));
+  if (hasUnresolved(measure) && measure.status === "conditional_lower_bound") {
+    cell.append(node("span", "Bound value unavailable", "missing-note"));
+  }
+  if (scale && measure.value !== null && phase !== "coverage") {
+    const track = node("span", undefined, "track");
+    const bar = node("span", undefined, phase === "baseline" ? "base" : "extra");
+    bar.style.width = `${(100 * measure.value) / scale}%`;
+    track.setAttribute("aria-hidden", "true");
+    track.append(bar);
+    cell.append(track);
+  }
+}
+
+function updateStatuses(unit) {
+  const previous = statusSelect.value;
+  const measures = data.teams.flatMap(team => Object.values(team.measurements[unit]));
+  const available = new Set(measures.map(measure => measure.status));
+  if (measures.some(hasUnresolved)) available.add("unresolved");
+  statusSelect.replaceChildren(new Option("All evidence", ""));
+  for (const [key, [label]] of Object.entries(evidence)) {
+    if (available.has(key)) statusSelect.add(new Option(label, key));
+  }
+  statusSelect.value = available.has(previous) ? previous : "";
+}
+
+function order(unit, sort, a, b) {
+  const names = collator.compare(a.name, b.name);
+  if (sort === "name") return names;
+  const [phase, direction] = sort.split("-");
+  const first = a.measurements[unit][phase].value;
+  const second = b.measurements[unit][phase].value;
+  if (first === null && second === null) return names;
+  if (first === null) return 1;
+  if (second === null) return -1;
+  return (direction === "desc" ? second - first : first - second) || names;
+}
+
+function render() {
+  const { unit, sort, status, team: query } = Object.fromEntries(new FormData(form));
+  const visible = data.teams.filter(team => {
+    if (!team.name.toLowerCase().includes(query.trim().toLowerCase())) return false;
+    const measures = Object.values(team.measurements[unit]);
+    return !status || measures.some(measure =>
+      status === "unresolved" ? hasUnresolved(measure) : measure.status === status
+    );
+  }).sort((a, b) => order(unit, sort, a, b));
+
+  document.querySelector("#results").textContent = `${visible.length} of ${data.teams.length} teams · ${units[unit]}`;
+  document.querySelector("#table-caption").textContent = `${units[unit]} by team, with measurement-specific evidence`;
+  rows.replaceChildren();
+  for (const team of visible) {
+    const row = node("tr");
+    const header = node("th");
+    header.scope = "row";
+    const button = node("button", team.name, "team-button");
+    button.type = "button";
+    button.setAttribute("aria-haspopup", "dialog");
+    button.addEventListener("click", () => showTeam(team));
+    header.append(button);
+    row.append(header);
+    for (const phase of Object.keys(phases)) {
+      const cell = node("td");
+      fillMeasurement(cell, team.measurements[unit][phase], phase, scales[unit]);
+      row.append(cell);
+    }
+    rows.append(row);
+  }
+  if (!visible.length) {
+    const row = node("tr");
+    const cell = node("td", "No teams match. Try another name or evidence status.", "empty");
+    cell.colSpan = 4;
+    row.append(cell);
+    rows.append(row);
+  }
+}
+
+function showTeam(team) {
+  const title = node("h2", team.name);
+  title.id = "detail-name";
+  details.replaceChildren(title);
+  const tier = placement(team);
+  if (tier) {
+    const caption = isBound(team)
+      ? "Provisional D placement · Conditional bound under the audit acquisition assumptions. Exact product requirements remain unresolved."
+      : `Tier ${tier} · Provisional ${team.audit.audit_evidence_status === "conditional_point" ? "conditional point" : "documented point"} from the original audit.`;
+    details.append(node("p", caption, "profile-tier"));
+  }
+  const table = node("table", undefined, "detail-table");
+  table.append(node("caption", "Baseline and coverage by unit", "visually-hidden"));
+  const header = table.createTHead().insertRow();
+  for (const label of ["Measure", ...Object.values(units)]) {
+    const cell = node("th", label);
+    cell.scope = "col";
+    header.append(cell);
+  }
+  const body = table.createTBody();
+  for (const [phase, label] of Object.entries(phases)) {
+    const row = body.insertRow();
+    const name = node("th", label);
+    name.scope = "row";
+    row.append(name);
+    for (const unit of Object.keys(units)) {
+      fillMeasurement(row.insertCell(), team.measurements[unit][phase], phase);
+    }
+  }
+  details.append(table, node("h3", "Product and assembly constraints"));
+  const audit = team.audit;
+  const reconciled = audit.reconciliation_note && audit.audit_evidence_status !== "documented_point";
+  details.append(node("p", reconciled ? audit.reconciliation_note : audit.team_rationale_and_uncertainty));
+  if (reconciled && audit.team_rationale_and_uncertainty) {
+    const original = node("details");
+    original.append(
+      node("summary", "Original audit notes before reconciliation"),
+      node("p", team.audit.team_rationale_and_uncertainty),
+    );
+    details.append(original);
+  }
+
+  const photo = presentation.photos[team.id];
+  if (photo) {
+    const credit = node("p", `Team photograph by ${photo.credit} · ${photo.rights}. `, "photo-credit");
+    if (photo.source) credit.append(link("Photo source", photo.source));
+    details.append(credit);
+  }
+  details.append(node("h3", "Team sources"));
+  const sources = node("ul");
+  const entries = [
+    ["Team selection rules", team.sources.rules],
+    ["Product or assembly evidence", team.sources.productOrBuild],
+    ...team.sources.additional.map(url => [new URL(url).hostname, url]),
+  ];
+  for (const [title, url] of entries) {
+    if (!url) continue;
+    const item = node("li");
+    item.append(link(title, url));
+    sources.append(item);
+  }
+  details.append(sources, node("h3", "Eligibility context"));
+  const timing = team.eligibility.status === "effective_event_period_unconfirmed"
+    ? "The effective event period is unconfirmed."
+    : "Application at individual events was unverified.";
+  const eligibility = node("p", `Listed in the December Classified companion · ${team.observationDate}. ${timing} `);
+  eligibility.append(link("Tournament companion", team.eligibility.source));
+  details.append(eligibility);
+  if (team.audit.competitive_context) details.append(node("p", team.audit.competitive_context));
+  dialog.showModal();
+  dialog.scrollTop = 0;
+}
+
+const guide = document.querySelector("#evidence-guide");
+for (const [title, definition] of Object.values(evidence)) {
+  guide.append(node("dt", title), node("dd", definition));
+}
+for (const [title, key] of [
+  ["Retrospective reference and team crosswalk", "reference"],
+  ["Distinct coverage method", "method"], ["Final retrospective research notes", "findings"],
+]) {
+  const item = node("li");
+  item.append(link(title, data.provenance[key]));
+  document.querySelector("#source-list").append(item);
+}
+document.querySelector("#revision").textContent =
+  `Source: ${data.provenance.auditFile} · ${data.teams.length} Classified candidates from ${data.provenance.auditRowCount} audit rows.`;
+
+form.addEventListener("submit", event => event.preventDefault());
+form.addEventListener("input", event => {
+  if (event.target.name === "unit") updateStatuses(form.elements.unit.value);
+  render();
+});
+updateStatuses(form.elements.unit.value);
+render();
+
+const tierDescriptions = {
+  S: "No extra products or models",
+  A: "Extra models, no extra products",
+  B: "One extra retail product",
+  C: "Two extra retail products",
+  D: "Three or more extra retail products",
+};
+function isBound(team) {
+  return team.audit.tier_bound === "D_if_bound_holds";
+}
+
+function placement(team) {
+  return isBound(team) ? "D" : team.audit.provisional_tier;
+}
+
+const monograms = {
+  battleclade: "BC", chaos_cult: "CH", deathwatch: "DW", goremonger: "GM",
+  mandrake: "MD", murderwing: "MW", ratling: "RT", ravener: "RV",
+  sanctifier: "SF", scout_squad: "SC", spectre_squad: "SP", xv26_stealth_suit: "XV",
+};
+const silhouettes = {
+  battleclade: "machine", canoptek: "machine", xv26_stealth_suit: "machine",
+  angel_of_death: "armour", deathwatch: "armour", plague_marine: "armour",
+  nemesis_claw: "armour", wolf_scout: "armour", murderwing: "armour", wrecka_krew: "armour",
+  ravener: "creature", vespid_stingwing: "creature", exodite: "creature",
+  mandrake: "creature", goremonger: "creature",
+};
+function tilePortrait(team, initials) {
+  const portrait = node("span", undefined, "tile-portrait");
+  portrait.dataset.shape = silhouettes[team.id] ?? "operative";
+  portrait.style.setProperty("--hue", (team.ppoTeamId * 137.5) % 360);
+  portrait.append(node("span", monograms[team.id] ?? initials, "portrait-code"));
+  const photo = presentation.photos[team.id];
+  if (photo) {
+    const image = node("img");
+    image.src = photo.image;
+    image.alt = photo.alt;
+    portrait.append(image);
+  } else {
+    portrait.setAttribute("aria-hidden", "true");
+  }
+  return portrait;
+}
+
+const board = document.querySelector("#tier-board");
+const orderedTeams = [...data.teams].sort((a, b) => collator.compare(a.name, b.name));
+for (const [tier, description] of Object.entries(tierDescriptions)) {
+  const row = node("section", undefined, "tier-row");
+  row.dataset.tier = tier;
+  const title = node("h3", tier, "tier-letter");
+  title.id = `tier-${tier}`;
+  title.setAttribute("aria-label", `Tier ${tier}: ${description}`);
+  row.setAttribute("aria-labelledby", title.id);
+  const body = node("div", undefined, "tier-body");
+  body.append(node("p", description, "tier-description"));
+  const tiles = node("ul", undefined, "tiles");
+  for (const team of orderedTeams.filter(team => placement(team) === tier)) {
+    const item = node("li");
+    const button = node("button", undefined, "team-tile");
+    button.type = "button";
+    button.setAttribute("aria-haspopup", "dialog");
+    const initials = team.name.split(" ").filter(word => word !== "of").map(word => word[0]).join("").slice(0, 3);
+    const portrait = tilePortrait(team, initials);
+
+    const label = node("span", team.name, "tile-name");
+    if (isBound(team)) {
+      label.append(node("sup", "†"));
+      label.append(node("span", ", conditional D-tier bound", "visually-hidden"));
+      label.querySelector("sup").setAttribute("aria-hidden", "true");
+    }
+    button.append(portrait, label);
+    button.addEventListener("click", () => showTeam(team));
+    item.append(button);
+    tiles.append(item);
+  }
+  body.append(tiles);
+  row.append(title, body);
+  board.append(row);
+}
+
+const baselineCards = document.querySelector("#baseline-cards");
+for (const [unit, title] of Object.entries(units)) {
+  const points = orderedTeams.map(team => team.measurements[unit].baseline.value).filter(value => value !== null);
+  const card = node("article", undefined, "baseline-card");
+  card.append(
+    node("h3", title),
+    node("p", `${Math.min(...points)}–${Math.max(...points)}`, "baseline-range"),
+    node("p", `Range across ${points.length} reported baseline points, including conditional estimates.`),
+  );
+  baselineCards.append(card);
+}
+document.querySelector("#open-table").addEventListener("click", () => {
+  document.querySelector("#comparison").open = true;
+});
+</script>
+</body>
+</html>
